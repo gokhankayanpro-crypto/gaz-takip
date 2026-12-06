@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gaz Takip</title>
+<meta name="description" content="Doğalgaz sayacını takip et, kademe limitini aşma. 81 ilin BOTAŞ limitleri, hava durumuna göre plan. Verilerin yalnızca telefonunda kalır.">
+<meta name="theme-color" content="#1b5fd0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f2d5e" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gaz Takip">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* VOICE   everyday money tool: calm, exact, plain words
+   IDEA    the gas meter itself: drum digits, black for m3 and red for decimals, on a blue-flame band
+   PICTURE the meter face with the latest reading and the meter number to stay under at the next reading
+   COLOUR  flame-blue band, white ground, charcoal meter body, meter red for overshoot; night: deep blue on near-black
+   TYPE    Barlow Condensed for drum digits and titles, Barlow for text and figures
+   LAYOUT  one phone column up to 560px: band, this bill, next task, chart, weather; fixed tab bar with a raised + */
+:root{color-scheme:light;--bg:#fff;--ink:#141820;--mut:#5a6372;--line:#e1e5ec;--soft:#f1f4f8;--card:#fff;--band:#1b5fd0;--bmut:#d4e2ff;--fab:#1b5fd0;--blue:#257de0;--ghost:rgba(37,125,224,.26);--red:#dc3c3d;--amber:#c98400;--green:#0a8f1f}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0f17;--ink:#e6ebf2;--mut:#9aa5b4;--line:#222b38;--soft:#131b28;--card:#111824;--band:#0f2d5e;--bmut:#aac4ef;--fab:#338ced;--blue:#338ced;--ghost:rgba(51,140,237,.32);--red:#eb6263;--amber:#fbb315;--green:#34c24b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0f17;--ink:#e6ebf2;--mut:#9aa5b4;--line:#222b38;--soft:#131b28;--card:#111824;--band:#0f2d5e;--bmut:#aac4ef;--fab:#338ced;--blue:#338ced;--ghost:rgba(51,140,237,.32);--red:#eb6263;--amber:#fbb315;--green:#34c24b}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+h1,h2,h3,p,ul,ol{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mut{color:var(--mut)}.nw{white-space:nowrap}[hidden]{display:none!important}
+.h2{font-size:21px;font-weight:600;line-height:1.2;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.band{background:var(--band);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 0 24px}
+.top{display:flex;align-items:center;gap:10px;min-height:56px}
+.logo{width:38px;height:38px;flex:none}
+.ttl{font:700 32px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em}
+.per{font-size:14px;color:var(--bmut);margin-top:3px}
+.tr{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.sync{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--bmut);white-space:nowrap}
+.sync i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.sync[data-s=local] i{background:#62e07c}.sync[data-s=err] i{background:#ff7d70}
+.hb{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:700 21px/1 Barlow,sans-serif}
+.meter{margin-top:12px;background:#1a1f27;border-radius:16px;padding:14px 14px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -3px 0 rgba(0,0,0,.35),0 12px 26px -14px rgba(0,0,0,.6)}
+.drums{display:flex;align-items:center;gap:3px}
+.drum{position:relative;flex:none;width:clamp(27px,8.6vw,40px);height:clamp(42px,13vw,56px);background:#0a0c10;border-radius:5px;overflow:hidden}
+.drum::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.6),transparent 32%,transparent 68%,rgba(0,0,0,.6));pointer-events:none}
+.drum.r{background:#c42830}
+.col{display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.ni .col{transition:none}
+.col span{display:flex;height:clamp(42px,13vw,56px);align-items:center;justify-content:center;font:600 clamp(27px,8.4vw,38px)/1 "Barlow Condensed",Barlow,sans-serif;color:#fff}
+.drum.dim span{color:rgba(255,255,255,.42)}
+.comma{color:#fff;font:700 26px/1 Barlow,sans-serif;align-self:flex-end;padding:0 1px 2px}
+.unit{margin-left:auto;padding-left:8px;font-weight:600;font-size:18px;color:#c8d0dc}
+.mcap{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:14px;color:#b7c1d0}
+.mcap .old{color:#ffc94a;font-weight:600}
+.cta{margin-top:12px;width:100%;min-height:48px;border:0;border-radius:12px;background:#fff;color:#123e8c;font-weight:700;font-size:17px}
+.pill{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:5px 14px 5px 5px;border-radius:999px;background:rgba(255,255,255,.15);font-weight:600;font-size:15px}
+.pill b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bmut);color:#0b1b33}
+.pill b svg{width:16px;height:16px}
+.pill[data-s=ok] b,.pill[data-s=done] b{background:#62e07c}.pill[data-s=warn] b,.pill[data-s=bad] b{background:#ffc94a}.pill[data-s=over] b,.pill[data-s=lost] b{background:#ff7d70}
+.hl{margin-top:14px;font-size:15px;color:var(--bmut)}
+.hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:2px}
+.hero strong{font:700 clamp(48px,15vw,72px)/1 Barlow,sans-serif;letter-spacing:-.02em}
+.hero span{font-size:24px;font-weight:600}
+.hcap{font-size:15px;color:var(--bmut);margin-top:6px;max-width:46ch}
+.verdict{margin-top:12px;font-size:17px;line-height:1.45;max-width:44ch}
+</style>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#fff"/><path d="M18 5.5c1.7 4.6 7.4 7.2 7.4 13.9a7.4 7.4 0 0 1-14.8 0c0-3.3 1.6-5.4 3.4-7.3.5 2.3 1.7 3.8 3.3 4.4-.6-3.9-.6-7.5.7-11z" fill="#1b5fd0"/><path d="M18 17c1 2.1 3.5 3.3 3.5 6.2a3.5 3.5 0 0 1-7 0c0-1.7.9-2.8 1.7-3.6.3 1 .8 1.7 1.5 2-.1-1.7 0-3.2.3-4.6z" fill="#8cbcff"/></svg>
+   <div><h1 class="ttl">Gaz Takip</h1><p class="per" id="per"></p></div>
+   <div class="tr"><div class="sync" id="sync" data-s="load" role="status"><i></i><span id="syncT">Bu telefonda</span></div><button class="hb" id="helpB" type="button" aria-label="Nasıl kullanılır?">?</button></div>
+  </div>
+  <div id="bandMain">
+   <div class="meter">
+    <div class="drums ni" id="drums" role="img" aria-label="Sayaç"></div>
+    <div class="mcap"><span id="mlab"></span><span id="mtime" class="nw"></span></div>
+    <button class="cta" id="cta" type="button" hidden>İlk okumanı gir</button>
+   </div>
+   <div class="pill" id="pill" data-s="load"><b id="pillI" aria-hidden="true"></b><span id="pillT">Yükleniyor</span></div>
+   <p class="hl" id="bigL"></p>
+   <div class="hero"><strong id="big">…</strong><span id="bigU">m³</span></div>
+   <p class="hcap" id="bigC"></p>
+   <p class="verdict" id="verdict">Okumaların yükleniyor.</p>
+  </div>
+ </div>
+</header>
+
+<style>
+.ban{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px}
+.sec{padding:20px 0;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.isbad .dep{display:none}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.lab{font-size:14px;color:var(--mut)}
+.bar{position:relative;height:12px;border-radius:6px;background:var(--ghost);margin:14px 0 8px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--blue);transition:width .5s}
+.bar[data-s=warn] i{background:var(--amber)}.bar[data-s=over] i,.bar[data-s=lost] i{background:var(--red)}
+.bar u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+.tk{display:inline-block;width:3px;height:14px;border-radius:2px;background:var(--ink);vertical-align:-2px;margin-right:7px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin-top:14px}
+.figs>div{background:var(--bg);padding:14px 12px 14px 0}
+.figs>div:nth-child(2n){padding-left:14px}
+.fv{font-size:clamp(22px,6.6vw,28px);font-weight:600;line-height:1.15;margin-top:2px;white-space:nowrap}
+.fs{font-size:14px;color:var(--mut)}
+.fs.bad{color:var(--red);font-weight:600}
+.cliff{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px}
+.sl{margin-top:14px}
+.sl label{display:flex;justify-content:space-between;gap:12px;font-weight:500}
+.sl input{width:100%;height:44px;margin:0;accent-color:var(--blue)}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;font-weight:500;cursor:pointer}
+.ck input{width:22px;height:22px;margin:0;accent-color:var(--blue)}
+.wres{margin-top:12px;padding:14px;border-radius:12px;background:var(--soft)}
+.wres .v{font-size:26px;font-weight:600;line-height:1.15}
+.wres .ok{color:var(--green);font-weight:600}.wres .bad{color:var(--red);font-weight:600}
+</style>
+<main id="v-takip" class="view">
+<div class="wrap">
+ <p class="ban" id="ban" role="alert" hidden></p>
+ <section class="sec kurc" id="kurC" aria-labelledby="kch" hidden>
+  <div class="row" style="align-items:center"><h2 class="h2" id="kch">Kurulumu tamamla</h2><button class="ib x" id="kcX" type="button" aria-label="Kapat">×</button></div>
+  <div class="kstep" id="kc-in"><b>Ana ekrana ekle</b><p class="mut" id="kc-inT"></p><button class="btn pri" id="kc-inB" type="button" style="margin-top:10px" hidden>Ana ekrana ekle</button></div>
+  <div class="kstep" id="kc-rem"><b>Her akşam hatırlatsın</b><p class="mut" id="kc-remT"></p><div class="btns"><button class="btn" id="kc-ics" type="button">Takvime ekle</button><a class="btn" id="kc-gc" target="_blank" rel="noopener">Google Takvim</a></div></div>
+ </section>
+ <section class="sec dep" aria-labelledby="fh">
+  <div class="row"><h2 class="h2" id="fh">Bu fatura dönemi</h2><p class="lab nw" id="udays"></p></div>
+  <div class="bar" id="ubar" data-s="ok" role="img" aria-label="Kullanım çubuğu"><i id="ufill" style="width:0"></i><u id="utick" style="left:0"></u></div>
+  <div class="row"><p class="lab"><span class="tk" aria-hidden="true"></span><span id="uplan"></span></p><p class="lab nw" id="lt"></p></div>
+  <div class="figs">
+   <div><p class="lab">Şu ana kadar</p><p class="fv" id="f1">–</p><p class="fs" id="f1s"></p></div>
+   <div><p class="lab">Günlük ortalaman</p><p class="fv" id="f2">–</p><p class="fs" id="f2s"></p></div>
+   <div><p class="lab">Dönem sonu tahmini</p><p class="fv" id="f3">–</p><p class="fs" id="f3s"></p></div>
+   <div><p class="lab">Tahmini fatura</p><p class="fv" id="f4">–</p><p class="fs" id="f4s"></p></div>
+  </div>
+  <p class="cliff" id="cliff"></p>
+ </section>
+ <section class="sec dep" id="wk" aria-labelledby="wkh" hidden>
+  <h2 class="h2" id="wkh">Son 7 gün</h2>
+  <div class="figs">
+   <div><p class="lab" id="w1l">Son 7 gün</p><p class="fv" id="w1">–</p><p class="fs" id="w1s"></p></div>
+   <div><p class="lab">Plana göre</p><p class="fv" id="w2">–</p><p class="fs" id="w2s"></p></div>
+   <div><p class="lab" id="w3l">Önceki 7 gün</p><p class="fv" id="w3">–</p><p class="fs" id="w3s"></p></div>
+   <div><p class="lab">Günlük ortalama</p><p class="fv" id="w4">–</p><p class="fs" id="w4s"></p></div>
+  </div>
+ </section>
+
+<style>
+.nt .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.nt .h2{margin-top:2px}
+.nt p.mut{margin-top:4px}
+</style>
+ <section class="sec nt" id="nt" aria-labelledby="nth" hidden>
+  <p class="lab">Sıradaki görev</p>
+  <h2 class="h2" id="nth"></h2>
+  <p class="mut" id="ntd"></p>
+  <div class="btns"><button class="btn pri" id="ntDone" type="button">Yaptım</button><button class="btn" id="ntGo" type="button">Tüm görevler</button></div>
+ </section>
+ <section class="sec dep" id="wi" aria-labelledby="wih">
+  <h2 class="h2" id="wih">Ya şunu yaparsam?</h2>
+  <p class="mut" style="margin-top:4px">Bundan sonrası için dene; dönem sonu ve fatura hemen değişir.</p>
+  <div class="sl"><label for="wi-t"><span id="wi-tl">Ev sıcaklığını düşür</span><b id="wi-tv">1°C</b></label><input type="range" id="wi-t" min="0" max="3" step="0.5" value="1"></div>
+  <div class="sl"><label for="wi-n"><span id="wi-nl">Gece 2°C daha serin</span><b id="wi-nv">0 saat</b></label><input type="range" id="wi-n" min="0" max="10" step="1" value="0"></div>
+  <label class="ck"><input type="checkbox" id="wi-p">Petek suyunu 55°C’ye indir</label>
+  <div class="wres" aria-live="polite"><p class="lab">Dönem sonu tahmini</p><p class="v" id="wr-v">–</p><p id="wr-s"></p></div>
+  <p class="note" id="wi-note">Her 1°C yaklaşık %5 (kaynaklar %5–6 diyor), petek suyunu 55°C’ye indirmek yaklaşık %4 tasarruf; yalnızca ısıtma payına uygulanır. Bir ayarı gerçekten değiştirince Görevler’de işaretle; uygulama gerçek etkisini ölçer.</p>
+ </section>
+
+<style>
+.read{min-height:46px;margin-top:6px;font-size:15px}
+.fig{position:relative;height:220px;margin-top:4px;touch-action:pan-y;cursor:crosshair;border-radius:8px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:13px Barlow,sans-serif;fill:var(--mut);font-variant-numeric:tabular-nums}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--mut)}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.note{margin-top:8px;font-size:14px;color:var(--mut)}
+details{margin-top:6px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--blue);cursor:pointer}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mut)}
+</style>
+ <section class="sec dep" aria-labelledby="ch">
+  <h2 class="h2" id="ch">Günlük kullanım ve plan</h2>
+  <p class="read" id="read" aria-live="polite"></p>
+  <div class="fig" id="fig" tabindex="0" role="img" aria-label="Günlük kullanım ve plan grafiği. Bir güne dokun ya da ok tuşlarıyla gez."><svg id="svg" aria-hidden="true"></svg></div>
+  <div class="leg"><span><i style="background:var(--blue)"></i>Kullanım (m³)</span><span><i style="background:var(--red)"></i>Planı aşan kısım</span><span><i style="background:var(--ghost)"></i>Plan (hava dahil)</span></div>
+  <p class="note">Bir güne dokun, o günün rakamları üstte yazar. Okumalar arasındaki kullanım günlere hava sıcaklığına göre paylaştırılır; her akşam aynı saatte okursan çubuklar gerçek günlük kullanımı gösterir.</p>
+  <details><summary>Günlük tablo</summary><div class="tw"><table><thead><tr><th>Gün</th><th>Kullanım</th><th>Plan</th><th>Fark</th></tr></thead><tbody id="tb"></tbody></table></div></details>
+ </section>
+
+<style>
+.wxg{margin-top:10px}
+.wr{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.wr .d{font-weight:600;white-space:nowrap}
+.wr .t{font-size:14px;color:var(--mut);white-space:nowrap}
+.pb i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--ghost)}
+.pv{font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+ <section class="sec dep" id="wx" aria-labelledby="wh" hidden>
+  <h2 class="h2" id="wh">Önümüzdeki günlerin planı</h2>
+  <p style="margin-top:8px" id="wxp"></p>
+  <div class="wxg" id="wxg"></div>
+  <p class="note" id="wxn"></p>
+ </section>
+ <section class="sec dep" id="ly" aria-labelledby="lyh" hidden>
+  <h2 class="h2" id="lyh">Geçen yılla karşılaştırma</h2>
+  <p id="lyp" style="margin-top:8px"></p>
+  <p class="note" id="lyn"></p>
+ </section>
+</div>
+</main>
+
+<style>
+.vh{padding:22px 0 10px}
+.vh h2{font:700 34px/1.05 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em}
+.vh p{margin-top:6px}
+.vh .row{align-items:center}
+.list{list-style:none;padding:0}
+.li{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.rowb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;min-height:64px;padding:12px 0;border:0;background:none;text-align:left}
+.rowb:active{background:var(--soft)}
+.li .d{font-weight:600}
+.li .t{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:0 10px}
+.li .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.li .r{font-size:14px;font-weight:400;color:var(--mut)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--mut)}
+.dot.ok{background:var(--green)}.dot.warn{background:var(--amber)}.dot.over,.dot.lost{background:var(--red)}
+.ib{width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--mut);display:grid;place-items:center}
+.ib:hover,.ib:active{background:var(--soft);color:var(--red)}
+.ib svg{width:22px;height:22px}
+.sm{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:600;font-size:15px}
+.gh{margin-top:22px;font-size:15px;font-weight:600;color:var(--mut)}
+</style>
+<main id="v-gecmis" class="view" hidden>
+<div class="wrap">
+ <div class="vh"><div class="row"><h2>Okumalar</h2><button class="sm" id="copyB" type="button">Kopyala</button></div><p class="mut" id="hsum"></p></div>
+ <ul class="list" id="hl"></ul>
+ <div id="pastBox"><div class="row" style="margin-top:22px"><h3 class="gh" style="margin:0">Önceki faturalar</h3><button class="sm" id="pastAdd" type="button">Eski fatura ekle</button></div><p class="hint" style="margin-top:6px">Geçen kışın faturalarını eklersen geçen yılla karşılaştırma açılır. Eski faturalarını e-Devlet’te gaz dağıtım şirketinin “Doğal Gaz Faturası Sorgulama” hizmetinde bulabilirsin.</p><ul class="list" id="pl"></ul></div>
+</div>
+</main>
+
+<style>
+.prog{height:8px;border-radius:4px;background:var(--ghost);overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;width:0;background:var(--green);border-radius:4px;transition:width .4s}
+.task{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.task input{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin:8px;border:2px solid var(--mut);border-radius:8px;background:var(--card);cursor:pointer}
+.task input:checked{border-color:var(--green);background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/18px no-repeat}
+.task label{padding-top:7px;cursor:pointer}
+.task b{display:block;font-weight:600}
+.task span{display:block;margin-top:2px;font-size:15px;color:var(--mut)}
+.task input:checked+label b{color:var(--mut);text-decoration:line-through}
+.eff{display:block;margin-top:4px;font-size:14px;color:var(--blue);font-weight:500}
+</style>
+<main id="v-gorev" class="view" hidden>
+<div class="wrap">
+ <div class="vh"><h2>Görevler</h2><p class="mut" id="ysum">Kombi ve termostat için yapılacaklar</p><div class="prog"><i id="yprog"></i></div><p class="hint" style="margin-top:10px">Bir ayarı gerçekten değiştirdiğin an işaretle ve sayacı oku. Uygulama öncesi ve sonrasındaki tüketimi hava farkını çıkararak karşılaştırır. Aynı günlerde birden fazla ayarı değiştirirsen etkileri karışır.</p><p class="hint" id="thNote" style="margin-top:6px"></p></div>
+ <div id="yl">
+  <h3 class="gh">Önce bunlar</h3>
+  <div class="task" data-th="smart"><input type="checkbox" id="k-kalib" data-k="kalib"><label for="k-kalib"><b>Termostat doğru ölçüyor mu?</b><span>Termostatın yanına ayrı bir termometre koy, 1 saat bekle. Arada 1°C’den fazla fark varsa termostat uygulamasındaki sıcaklık düzeltme (kalibrasyon) ayarını bu farka göre değiştir.</span></label></div>
+  <div class="task" data-th="normal"><input type="checkbox" id="k-kalibn" data-k="kalibn"><label for="k-kalibn"><b>Termostat doğru ölçüyor mu?</b><span>Yanına ayrı bir termometre koy, 1 saat bekle. İkisi arasında 1°C’den fazla fark varsa termostatın ayarını bu farka göre düzelt ya da yerini değiştir.</span></label></div>
+  <div class="task" data-th="none"><input type="checkbox" id="k-petekn" data-k="petekn"><label for="k-petekn"><b>Petek suyunu 55°C’ye indir</b><span>Termostat olmadığı için ev sıcaklığını kombideki petek (kalorifer) ayarıyla yönetirsin. Ev fazla ısınıyorsa 50°C’ye in; çok soğuk günlerde 55–60°C.</span></label></div>
+  <div class="task" data-th="smart"><input type="checkbox" id="k-ev21" data-k="ev21"><label for="k-ev21"><b>Ev sıcaklığını 21°C yap</b><span>Termostat doğru ölçüyorsa. Her 1°C düşüş ısınma gazını yaklaşık %5–6 azaltır.</span></label></div>
+  <div class="task" data-th="normal"><input type="checkbox" id="k-ev21n" data-k="ev21n"><label for="k-ev21n"><b>Termostatı 21°C’ye ayarla</b><span>Her 1°C düşüş ısınma gazını yaklaşık %5–6 azaltır.</span></label></div>
+  <div class="task" data-th="none"><input type="checkbox" id="k-gecekis" data-k="gecekis"><label for="k-gecekis"><b>Gece ve evde yokken kıs</b><span>Yatarken ve evden çıkarken petek ayarını en düşüğe al, dönünce geri aç. Isıtmayı tamamen kapatma; ev çok soğumasın.</span></label></div>
+  <div class="task" data-th="smart"><input type="checkbox" id="k-uyku" data-k="uyku"><label for="k-uyku"><b>Gece 18–19°C</b><span>Uyku programı gerçek yatış saatinde başlasın; sabah kalkıştan 30 dakika önce normal sıcaklığa dönsün.</span></label></div>
+  <div class="task" data-th="normal"><input type="checkbox" id="k-uykun" data-k="uykun"><label for="k-uykun"><b>Gece termostatı 18–19°C’ye indir</b><span>Yatarken indir, sabah kalkınca geri al. Termostat programlanabiliyorsa saatini kur.</span></label></div>
+  <div class="task" data-th="smart"><input type="checkbox" id="k-tel" data-k="tel"><label for="k-tel"><b>Evden çıkınca kıssın</b><span>Termostat uygulamasında konuma göre otomatik mod (evde yok / uzakta) varsa aç. Uygulamanın konum izni “Her zaman”, pil kullanımı “Kısıtlanmamış” olsun.</span></label></div>
+  <div class="task" data-th="smart normal"><input type="checkbox" id="k-petek" data-k="petek"><label for="k-petek"><b>Petek suyu 55°C</b><span>Soğuk haftada 55°C, hava ılınınca 50°C. Su ne kadar düşükse kombi o kadar çok yoğuşur ve verimli çalışır.</span></label></div>
+  <div class="task" data-th="normal none"><input type="checkbox" id="k-trv" data-k="trv"><label for="k-trv"><b>Peteklere termostatik vana taktır</b><span>Her odayı ayrı ayrı istediğin sıcaklıkta tutar; güneş alan ya da az kullanılan odalar boşuna ısınmaz.</span></label></div>
+  <div class="task" data-th="none"><input type="checkbox" id="k-termostat" data-k="termostat"><label for="k-termostat"><b>Oda termostatı taktırmayı düşün</b><span>Evi seçtiğin sıcaklıkta tutar, ev ısınınca kombiyi durdurur. Kombinin termostat girişine yetkili servis bağlar.</span></label></div>
+  <div class="task" data-th="smart normal none"><input type="checkbox" id="k-basinc" data-k="basinc"><label for="k-basinc"><b>Kombi basıncı 1,0–1,5 bar</b><span>Kombi soğukken bak. Düşükse doldur, 3 barı geçmesin.</span></label></div>
+  <div class="task" data-th="smart normal none"><input type="checkbox" id="k-servis" data-k="servis"><label for="k-servis"><b>Yıllık bakım</b><span>Yetkili servise kombinin ısıtma gücünü (kısmi yük) evinin ihtiyacına göre ayarlat. Kombi gereğinden güçlü çalışırsa sık yanıp söner ve boşa yakar.</span></label></div>
+  <h3 class="gh">Ek tasarruf</h3>
+  <div class="task" data-th="smart normal none"><input type="checkbox" id="k-sicaksu" data-k="sicaksu"><label for="k-sicaksu"><b>Sıcak suyu 45–50°C yap</b><span>Kombinin musluk suyu ayarı. Duşta soğuk suyla karıştırmaya gerek kalmaz, kombi daha az yakar.</span></label></div>
+  <div class="task" data-th="smart normal none"><input type="checkbox" id="k-havaal" data-k="havaal"><label for="k-havaal"><b>Peteklerin havasını al</b><span>Üstü soğuk kalan petek varsa havasını al; sonra kombi basıncını 1,0–1,5 bara tamamla.</span></label></div>
+  <div class="task" data-th="smart normal"><input type="checkbox" id="k-yer" data-k="yer"><label for="k-yer"><b>Termostatın yerini kontrol et</b><span>Termostat güneş alan yerde, peteğin ya da kapının yanında, koridorda olmasın; yerden 0,5–1,5 m yükseklikte dursun.</span></label></div>
+  <div class="task" data-th="smart normal none"><input type="checkbox" id="k-havalandir" data-k="havalandir"><label for="k-havalandir"><b>Kısa ve tam havalandır</b><span>Pencereyi saatlerce aralık bırakma; günde 2–3 kez 5–10 dakika tam aç, sonra kapat.</span></label></div>
+  <div class="task" data-th="smart normal none"><input type="checkbox" id="k-odalar" data-k="odalar"><label for="k-odalar"><b>Kullanılmayan odaları kıs</b><span>Peteğini en düşüğe al ama tamamen kapatma, nem ve küf yapmasın; kapısını kapalı tut.</span></label></div>
+  <div class="task" data-th="smart normal none"><input type="checkbox" id="k-perde" data-k="perde"><label for="k-perde"><b>Peteklerin önünü aç</b><span>Perde, koltuk ya da kurutmalık peteği kapatmasın; yoksa ısı odaya yayılmaz.</span></label></div>
+ </div>
+</div>
+</main>
+
+<style>
+.grp{padding:18px 0;border-bottom:1px solid var(--line)}
+.grp h3{font-size:18px;font-weight:600}
+.grp>summary{font-size:18px;color:var(--ink)}
+.fld{display:grid;gap:4px;margin-top:12px}
+.fld label{font-weight:500}
+.fld input{width:100%;min-height:48px;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.fld input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--ghost)}
+.hint{font-size:14px;color:var(--mut)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;font-weight:600}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.dan{background:var(--red);border-color:var(--red);color:#fff}
+.btn.wide{width:100%}
+.err{color:var(--red);font-weight:500}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;margin:10px 0 0}
+.kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right;font-weight:600;white-space:nowrap}
+.store{padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:flex;flex-direction:column;gap:2px;height:100%;min-height:64px;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.seg b{font-weight:600}
+.seg small{font-size:13px;line-height:1.3;color:var(--mut)}
+.seg input:checked+span{border-color:var(--blue);background:var(--ghost)}
+.seg input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.how{padding-left:20px;font-size:15px;color:var(--mut)}
+.how li{margin-top:6px}
+</style>
+<main id="v-ayar" class="view" hidden>
+<div class="wrap">
+ <div class="vh"><h2>Ayarlar</h2><p class="mut">Rakamlar son faturandan ve ilinin BOTAŞ limitlerinden geliyor.</p></div>
+ <div class="grp"><button class="btn pri wide" id="newB" type="button">Yeni fatura geldi</button><p class="hint" style="margin-top:8px">Faturadaki son endeksi girince yeni dönem başlar; eski dönem Geçmiş’te kalır.</p></div>
+ <div class="grp"><div class="fld" style="margin-top:0"><label for="s-il" class="gl">İlin</label><select id="s-il"></select><span class="hint">Kademe limitleri (BOTAŞ) ve hava durumu bu ile göre gelir.</span></div></div>
+ <div class="grp" id="thGrp"><h3 id="thh">Evin ısıtması</h3><p class="hint" style="margin-top:4px">Oda termostatın var mı? Görevler ve öneriler buna göre değişir.</p><div class="seg" role="radiogroup" aria-labelledby="thh"><label><input type="radio" name="th" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen, Cosa gibi</small></span></label><label><input type="radio" name="th" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla çalışıyor</small></span></label></div></div>
+ <form id="sf" novalidate>
+  <div class="grp"><h3>Sayacın</h3>
+   <div class="fld"><label for="s-ser">Sayaç seri no</label><input id="s-ser" autocomplete="off" inputmode="numeric"><span class="hint">İsteğe bağlı. Sayacın etiketinde “Seri No” yazar; yardım ekranında görünür, apartmanda yanlış sayacı okumazsın.</span></div>
+   <div class="fld"><label for="s-rt">Her gün okuma saatin</label><input id="s-rt" type="time"><span class="hint">Sonraki okuma hedefi bu saate göre hesaplanır.</span></div>
+  </div>
+  <div class="grp"><h3>Dönem</h3>
+   <div class="fld"><label for="s-st">Fatura okuma zamanı</label><input id="s-st" type="datetime-local"></div>
+   <div class="fld"><label for="s-sv">Faturadaki son endeks (m³)</label><input id="s-sv" inputmode="decimal" autocomplete="off"></div>
+   <div class="fld"><label for="s-et">Sonraki okuma (tahmini)</label><input id="s-et" type="datetime-local"></div>
+  </div>
+  <details class="grp" id="adv"><summary>Gelişmiş: limit, hedef ve fiyat</summary>
+   <p class="hint" id="advNote" style="margin-top:2px"></p>
+   <div id="s-lims"></div>
+   <div class="fld"><label for="s-f">Dönüşüm katsayısı (Sm³ / m³)</label><input id="s-f" inputmode="decimal" autocomplete="off"><span class="hint">Faturada hem m³ hem Sm³ yazar: Sm³ ÷ m³. Genelde 1,02 civarıdır.</span></div>
+   <div class="fld"><label for="s-tg">Günlük hedefin (m³)</label><input id="s-tg" inputmode="decimal" autocomplete="off"><span class="hint">Limitin biraz altında tut: okuma günü ve gazın ısıl değeri oynayabilir.</span></div>
+   <div class="fld"><label for="s-k1">1. kademe (TL / Sm³, KDV hariç)</label><input id="s-k1" inputmode="decimal" autocomplete="off"></div>
+   <div class="fld"><label for="s-k2">2. kademe (TL / Sm³, KDV hariç)</label><input id="s-k2" inputmode="decimal" autocomplete="off"></div>
+   <div class="fld"><label for="s-kdv">KDV (%)</label><input id="s-kdv" inputmode="decimal" autocomplete="off"></div>
+  </details>
+  <p class="err" id="serr" role="alert" style="margin-top:12px"></p>
+  <div class="btns"><button class="btn pri" type="submit">Kaydet</button><button class="btn" type="button" id="sreset">Varsayılanlara dön</button></div>
+ </form>
+ <div class="grp"><h3>Bu ayarlarla</h3><dl class="kv" id="kv"></dl></div>
+ <div class="grp"><h3>Hatırlatıcı</h3><p class="hint" id="remT" style="margin-top:4px"></p>
+  <div class="btns"><button class="btn" id="remIcs" type="button">Takvime ekle</button><a class="btn" id="remGc" target="_blank" rel="noopener">Google Takvim’e ekle</a></div>
+  <p class="hint" style="margin-top:10px">“Takvime ekle” bir takvim dosyası indirir; açıp eklediğinde telefonunun takvimi her gün aynı saatte hatırlatır. İstersen saat uygulamasında her güne alarm da kurabilirsin.</p></div>
+ <div class="grp"><h3>Uygulama</h3><p class="hint" id="inT" style="margin-top:4px"></p><button class="btn pri" id="inB" type="button" style="margin-top:12px" hidden>Ana ekrana ekle</button></div>
+ <div class="grp"><h3>Yedek</h3><p class="hint" style="margin-top:4px">Okumaların yalnızca bu telefonda durur. Telefon değiştirirken ya da tarayıcı verilerini silmeden önce yedek al; yeni telefonda “Yedekten yükle” ile kaldığın yerden devam edersin.</p>
+  <div class="btns"><button class="btn" id="bkDl" type="button">Yedeği indir</button><button class="btn" id="bkSh" type="button" hidden>Yedeği gönder</button><button class="btn" id="bkUp" type="button">Yedekten yükle</button></div>
+  <input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" hidden>
+  <p class="hint" id="bkT" style="margin-top:8px"></p>
+  <div class="btns"><button class="btn" id="wipe" type="button" style="color:var(--red)">Tüm verileri sil</button></div></div>
+ <div class="grp" style="border:0">
+  <p class="store" id="store"></p>
+  <details><summary>Hesap nasıl yapılıyor?</summary>
+   <ul class="how">
+    <li id="howLim"></li>
+    <li>Günlük sınır, aylık limit bölü ayın gün sayısıdır ve iki haneye yuvarlanır. İki aya yayılan faturada her ayın günleri o ayın sınırıyla ayrı ayrı karşılaştırılır; aşan ayın payının tamamı 2. kademeden hesaplanır.</li>
+    <li>Sayaçtaki m³, faturadaki Sm³’e katsayıyla çevrilir (genelde 1,02).</li>
+    <li>Plan, hedef toplamını günlere hava sıcaklığına göre dağıtır: soğuk güne daha çok, ılık güne daha az pay düşer. Önümüzdeki 16 gün için hava tahmini, sonrası için ilinin aylık normalleri kullanılır.</li>
+    <li>Sonraki okuma hedefi, kalan hedefini kalan günlere aynı kuralla böler ve her okumada yeniden hesaplanır.</li>
+    <li>Hava verisi: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Uygulama internete yalnızca hava için bağlanır; okumaların hiçbir yere gönderilmez.</li>
+   </ul>
+  </details>
+ </div>
+</div>
+</main>
+
+<style>
+.fld select{width:100%;min-height:48px;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.fld input[type=date],.fld input[type=time],.fld input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
+.gl{font-size:18px;font-weight:600!important}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+a{color:var(--blue)}
+body.setup{padding-bottom:28px}
+body.setup .band,body.setup .tabs{display:none}
+.kur{padding-top:calc(22px + env(safe-area-inset-top,0px))}
+.khead svg{width:56px;height:56px;display:block}
+.khead h2{margin-top:12px;font:700 40px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em}
+.khead p{margin-top:8px;font-size:17px}
+.kgrp{margin-top:22px}
+.klab{font-weight:600;font-size:17px}
+.kfoot{margin-top:22px}
+.kurc .kstep{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.kurc .kstep p{margin-top:2px}
+.kurc .kstep .btns{margin-top:10px}
+.kurc .kstep.done b::after{content:" ✓";color:var(--green)}
+.kurc .x{font-size:28px;line-height:1}
+</style>
+<main id="v-kur" class="view" hidden>
+<div class="wrap kur">
+ <div class="khead">
+  <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#1b5fd0"/><path d="M18 5.5c1.7 4.6 7.4 7.2 7.4 13.9a7.4 7.4 0 0 1-14.8 0c0-3.3 1.6-5.4 3.4-7.3.5 2.3 1.7 3.8 3.3 4.4-.6-3.9-.6-7.5.7-11z" fill="#fff"/><path d="M18 17c1 2.1 3.5 3.3 3.5 6.2a3.5 3.5 0 0 1-7 0c0-1.7.9-2.8 1.7-3.6.3 1 .8 1.7 1.5 2-.1-1.7 0-3.2.3-4.6z" fill="#9cc5ff"/></svg>
+  <h2>Gaz Takip</h2>
+  <p>Doğalgaz sayacını her akşam oku. Uygulama, kademe limitini aşmaman için bir sonraki okumada sayacın en fazla kaç olabileceğini söyler.</p>
+ </div>
+ <form id="kf" novalidate>
+  <div class="fld kgrp"><label class="klab" for="k-il">İlin</label><select id="k-il"><option value="">İlini seç</option></select><span class="hint">Kademe limiti (BOTAŞ) ve hava durumu bu ile göre gelir.</span></div>
+  <div class="kgrp"><p class="klab" id="k-thh">Evinde oda termostatı var mı?</p><div class="seg" role="radiogroup" aria-labelledby="k-thh"><label><input type="radio" name="th3" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen</small></span></label><label><input type="radio" name="th3" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th3" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla</small></span></label></div></div>
+  <div class="kgrp"><p class="klab">Son doğalgaz faturan</p><p class="hint" style="margin-top:2px">Faturada “Son Okuma Tarihi” ve “Son Endeks” yazar.</p>
+   <div class="fld"><label for="k-st">Son okuma tarihi</label><input id="k-st" type="date"></div>
+   <div class="fld"><label for="k-sv">Son endeks (m³)</label><input id="k-sv" inputmode="decimal" autocomplete="off" placeholder="ör. 12345"></div>
+   <p class="hint" style="margin-top:8px">Faturan yanında değilse bugünü seç ve sayaçtaki siyah rakamları yaz. Fatura gelince Ayarlar’daki “Yeni fatura geldi” ile düzeltirsin.</p>
+  </div>
+  <div class="fld kgrp"><label class="klab" for="k-rt">Her gün sayacı okuyacağın saat</label><input id="k-rt" type="time" value="21:00"><span class="hint">Her akşam aynı saatte okumak en doğru sonucu verir.</span></div>
+  <p class="err" id="k-err" role="alert" style="margin-top:14px"></p>
+  <div class="btns"><button class="btn pri wide" type="submit">Başla</button></div>
+ </form>
+ <p class="hint kfoot">Verilerin yalnızca bu telefonda kalır, hiçbir yere gönderilmez. Eski telefondan mı geçiyorsun? <button type="button" class="lnk" id="k-imp">Yedekten yükle</button></p>
+</div>
+</main>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center}
+.tab{min-height:62px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 0;font-size:13px;font-weight:600;color:var(--mut)}
+.tab svg{width:24px;height:24px}
+.tab[aria-current=page]{color:var(--blue)}
+.add{justify-self:center;width:60px;height:60px;margin-top:-24px;border:4px solid var(--card);border-radius:50%;background:var(--fab);color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px -6px rgba(27,95,208,.7)}
+.add svg{width:28px;height:28px}
+</style>
+<nav class="tabs" aria-label="Bölümler"><div class="in">
+ <button class="tab" type="button" data-v="takip" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 17a8 8 0 1 1 15 0"/><path d="M12 15.5l3.6-4.6"/><circle cx="12" cy="15.8" r="1.4" fill="currentColor"/></svg>Takip</button>
+ <button class="tab" type="button" data-v="gecmis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg>Geçmiş</button>
+ <button class="add" type="button" id="addB" aria-label="Sayaç okuması ekle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+ <button class="tab" type="button" data-v="gorev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>Görevler</button>
+ <button class="tab" type="button" data-v="ayar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17.4 7H20M4 17h2.6M11.4 17H20"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>Ayarlar</button>
+</div></nav>
+
+<style>
+dialog{width:calc(100% - 24px);max-width:520px;margin:12px auto auto;padding:16px;border:0;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 24px 60px -12px rgba(0,0,0,.5)}
+dialog.mid{margin:auto}
+dialog::backdrop{background:rgba(5,9,16,.6)}
+dialog h2{font:700 26px/1.1 "Barlow Condensed",Barlow,sans-serif}
+.me{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;color:var(--mut)}
+.phb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:12px;border:1.5px dashed var(--blue);border-radius:12px;background:transparent;color:var(--blue);font-weight:600;font-size:16px}
+.phb svg{width:22px;height:22px}
+.phs{margin-top:8px;font-size:15px}
+.phs:empty{display:none}
+.phs.err{color:var(--red)}.phs.warn{color:var(--amber);font-weight:500}.phs.ok{color:var(--green);font-weight:500}
+.big{display:flex;align-items:center;gap:8px;margin-top:12px;padding:2px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg)}
+.big:focus-within{border-color:var(--blue)}
+.big input{flex:1;width:100%;padding:8px 0;border:0;outline:none;background:transparent;font:600 36px/1.2 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.02em}
+.big span{font-size:20px;font-weight:600;color:var(--mut)}
+.mini{display:inline-flex;align-items:flex-end;gap:2px;vertical-align:middle;margin-left:4px}
+.mini i{font:600 15px/1 "Barlow Condensed",Barlow,sans-serif;font-style:normal;color:#fff;background:#0a0c10;border-radius:3px;padding:4px 3px}
+.mini i.r{background:#c42830}
+.when{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.lnk{min-height:44px;padding:0 4px;border:0;background:none;color:var(--blue);font-weight:600}
+#a-t{width:100%;min-height:48px;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.prev{min-height:50px;margin-top:10px;font-size:15px}
+.prev.err{color:var(--red)}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px;margin-top:12px}
+.how2{padding-left:22px;margin-top:10px}
+.how2 li{margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:8px 8px 8px 16px;min-height:44px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:500;opacity:0;transform:translate(-50%,12px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.tact{min-height:36px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:inherit;font-weight:700;text-decoration:underline;pointer-events:auto}
+</style>
+<dialog id="dlg" aria-labelledby="dh">
+ <form id="af" novalidate>
+  <h2 id="dh">Sayaç okuması</h2>
+  <p class="me" id="a-me"></p>
+  <div class="big"><input id="a-v" inputmode="decimal" autocomplete="off" enterkeyhint="done" autofocus aria-label="Sayaçtaki değer, m³" aria-describedby="a-h"><span aria-hidden="true">m³</span></div>
+  <p class="hint" id="a-h" style="margin-top:6px">Siyah 5 rakam, virgül, kırmızının ilk 2 rakamı: <span class="mini" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i>,<i class="r">6</i><i class="r">7</i></span></p>
+  <p class="hint" id="a-last"></p>
+  <div class="when"><span id="a-wt">Zaman: şimdi</span><button type="button" class="lnk" id="a-wb">Değiştir</button></div>
+  <input id="a-t" type="datetime-local" hidden aria-label="Okuma zamanı">
+  <div class="prev" id="a-p" aria-live="polite"></div>
+  <div class="acts"><button type="button" class="btn" id="a-c">Vazgeç</button><button type="submit" class="btn pri" id="a-s">Kaydet</button></div>
+ </form>
+</dialog>
+<dialog id="bdlg" aria-labelledby="bh">
+ <form id="bf" novalidate>
+  <h2 id="bh">Yeni fatura</h2>
+  <p class="hint" id="b-info" style="margin-top:6px"></p>
+  <div class="fld" id="b-svf"><label for="b-sv">İlk endeks (m³)</label><input id="b-sv" inputmode="decimal" autocomplete="off"></div>
+  <div class="fld" id="b-stf"><label for="b-st">İlk okuma tarihi ve saati</label><input id="b-st" type="datetime-local"></div>
+  <div class="fld"><label for="b-v">Son endeks (m³)</label><input id="b-v" inputmode="decimal" autocomplete="off"></div>
+  <div class="fld"><label for="b-t" id="b-tlab">Okuma tarihi ve saati</label><input id="b-t" type="datetime-local"></div>
+  <div class="fld"><label for="b-tl">Fatura tutarı (TL, isteğe bağlı)</label><input id="b-tl" inputmode="decimal" autocomplete="off"></div>
+  <p class="err" id="b-err" role="alert" style="margin-top:10px"></p>
+  <div class="acts"><button type="button" class="btn" id="b-c">Vazgeç</button><button type="submit" class="btn pri" id="b-s">Yeni dönemi başlat</button></div>
+ </form>
+</dialog>
+<dialog id="hdlg" aria-labelledby="hh">
+ <h2 id="hh">Nasıl kullanılır?</h2>
+ <ol class="how2">
+  <li><b>Doğru sayacı bul.</b> Apartmanda birden çok sayaç olabilir; etiketteki “Seri No”ya bak<span id="h-serw">, seninki <b id="h-ser"></b></span>. Komşunun sayacını okursan rakamlar tutmaz.</li>
+  <li><b>Rakamları oku.</b> Siyah 5 rakam, virgül, sonra kırmızı çerçevedeki ilk 2 rakam. Üçüncü küçük çarkı yazma. <span class="mini" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i>,<i class="r">6</i><i class="r">7</i></span></li>
+  <li><b>Her gün aynı saatte gir.</b> Alttaki + ile yaz. Okuma saatin: <b id="h-rt">21:00</b>. Ayarlar’dan telefonunun takvimine hatırlatıcı ekleyebilirsin.</li>
+  <li><b>Üstteki büyük sayıya bak.</b> Sonraki okumada sayacın bu sayıyı geçmesin.</li>
+  <li><b>Renkler:</b> yeşil iyi gidiyorsun, sarı hedefin biraz üstünde, kırmızı limit riski var.</li>
+  <li><b>Kural şu:</b> <span id="h-rule">Bir ayın payı o ayın günlük sınırını aşarsa o ayın tamamı pahalı 2. kademeden hesaplanır.</span></li>
+  <li><b>Plan hava durumuna göre.</b> Soğuk günlere daha çok, ılık günlere daha az pay ayrılır; her okumada yeniden hesaplanır.</li>
+  <li><b>Fatura gelince:</b> Ayarlar’da “Yeni fatura geldi”ye bas; yeni dönem başlar.</li>
+ </ol>
+ <h3 class="gh" id="thh2" style="margin-top:16px;color:var(--ink)">Evinde oda termostatı var mı?</h3><div class="seg" role="radiogroup" aria-labelledby="thh2"><label><input type="radio" name="th2" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen, Cosa gibi</small></span></label><label><input type="radio" name="th2" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th2" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla çalışıyor</small></span></label></div>
+ <p class="hint" id="h-price" style="margin-top:10px"></p>
+ <div class="btns"><button type="button" class="btn pri wide" id="h-ok">Anladım</button></div>
+</dialog>
+<dialog id="cdlg" class="mid" aria-labelledby="cd-h">
+ <h2 id="cd-h">Emin misin?</h2>
+ <p id="cd-t" style="margin-top:8px"></p>
+ <div class="acts"><button type="button" class="btn" id="cd-n">Vazgeç</button><button type="button" class="btn dan" id="cd-y">Evet</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const H = 36e5, D = 864e5, TZ = 3 * H;
+/* BOTAŞ monthly tier limits per province (Sm³), Jan–Dec: Jan–Oct from the April 2026 table, Nov–Dec from the 30 Oct 2026 update.
+   Each entry: [latitude, longitude, limits]. Checked against two independent copies of the same tables. */
+const PROV = {
+'Adana':[37,35.32,[263.74,289.96,222.81,147.7,36.58,22.4,8.91,24.54,17.03,19.51,36.02,155.93]],
+'Adıyaman':[37.76,38.28,[325.54,274.42,319.66,169.09,100.59,28.91,16.12,24.12,19.9,21.89,148.26,307.74]],
+'Afyonkarahisar':[38.76,30.54,[303.5,328.6,288.8,251.13,116.32,50.42,15.28,31.08,20.65,37.45,283.85,421.66]],
+'Ağrı':[39.72,43.05,[411.97,428.28,361.76,288.52,129.19,68.13,25.29,46.17,32.2,46.9,435.72,607.6]],
+'Aksaray':[38.37,34.03,[268.33,288.65,278.15,154.28,92.14,33.44,24.97,21.63,22.14,27.98,265.79,411.69]],
+'Amasya':[40.65,35.83,[303.14,325.85,267.21,215.93,104.88,44.78,19.2,39.88,27.3,39.2,252.21,366.63]],
+'Ankara':[39.93,32.86,[344.73,326.8,302.09,180.69,109.01,46.2,35.19,31.03,40.69,76.86,283.78,420]],
+'Antalya':[36.9,30.71,[221.24,230.02,220.43,124.95,55.37,21.61,16.33,14.09,14.93,16.94,41.86,157.94]],
+'Ardahan':[41.11,42.7,[390.39,404.02,359.49,308.72,175.07,108.24,46.97,36.07,35.23,65.26,520.45,732.29]],
+'Artvin':[41.18,41.82,[279.62,283.38,319.71,195.2,127.37,60.62,22.73,17.89,18.92,35.4,243.22,385.61]],
+'Aydın':[37.85,27.84,[273.05,296.22,268.08,160.65,66.24,20.84,16.54,14.54,15.23,16.75,86.42,206.5]],
+'Balıkesir':[39.65,27.88,[264.22,305.38,257.65,211.21,90.7,35.14,12.62,26.64,17.83,24.97,193.1,313.16]],
+'Bartın':[41.63,32.34,[272.09,285.93,318.85,191.59,144.22,50.35,25.36,21.16,22.51,44.36,216.51,318.06]],
+'Batman':[37.88,41.13,[332.9,343.12,256.76,177.17,60.53,38.06,17.69,38.01,27.46,32.32,232.33,402.94]],
+'Bayburt':[40.26,40.22,[345.85,358.82,313.41,274.33,128.47,71.1,24.8,46.87,31.92,50.75,428.05,600.08]],
+'Bilecik':[40.14,29.98,[292.39,323.16,277.24,217.75,124.48,48.34,17.75,37.52,27.02,47.16,232.12,356.39]],
+'Bingöl':[38.88,40.5,[303.01,308.89,274.91,228.52,94.5,43.87,19.06,21.61,19.44,24.03,306.08,462.79]],
+'Bitlis':[38.4,42.11,[367.22,355.81,326.95,297.94,161.86,77.44,38.33,34.53,34.28,40.44,413.32,588.61]],
+'Bolu':[40.74,31.61,[304.85,328.37,287.65,259.23,133.49,64.96,21.86,38.76,26.78,57.02,318.92,420.7]],
+'Burdur':[37.72,30.29,[296.73,318.34,267.02,236.6,109.67,39.74,20.63,17.22,16.84,25.13,228.1,368.81]],
+'Bursa':[40.19,29.06,[273.84,287.54,256.13,177.5,92.75,38.66,27.18,25.6,25.55,41.81,183.3,281.66]],
+'Çanakkale':[40.15,26.41,[256.76,295.16,249.67,210.89,93.52,33.78,11.92,26.58,19.15,25.59,108.47,223.39]],
+'Çankırı':[40.6,33.61,[295.44,311.27,271.5,237.18,125.14,48.41,32.95,25.66,24.26,32.95,317.63,436.63]],
+'Çorum':[40.55,34.95,[280.93,300.49,261.7,227.76,115.64,51.15,33.83,29.23,27.79,33.44,312.13,437.06]],
+'Denizli':[37.78,29.09,[310.77,307.46,316.4,185.61,93.94,31.05,21.21,18.88,19.95,25.48,128.03,260.93]],
+'Diyarbakır':[37.91,40.23,[396.53,399.53,303.05,207.76,61.25,42.23,28.6,27.63,27.74,31.69,239.16,415.54]],
+'Düzce':[40.84,31.16,[285.93,321.32,282.31,232.89,139.16,52.59,17.43,35.47,23.56,48.48,213.43,301.53]],
+'Edirne':[41.68,26.56,[291.88,278.88,316,181.53,100.43,36.17,19.81,16.8,17.61,41.9,195.06,334.43]],
+'Elazığ':[38.67,39.22,[372.94,376.53,305.76,247.49,73.66,35.3,13.18,34.84,21.82,26.71,283.57,439.69]],
+'Erzincan':[39.75,39.49,[326.06,328.83,291.95,185.29,106.16,45.87,29.52,25.32,25.74,36.21,350.56,509.43]],
+'Erzurum':[39.9,41.27,[420.4,410.06,358.73,262.97,154.02,63.3,40.65,33.57,34.42,62.83,507.05,696.94]],
+'Eskişehir':[39.78,30.52,[290.29,299.15,247.47,215.51,113.02,40.67,22.96,21.23,21.32,46.74,284.83,413]],
+'Gaziantep':[37.07,37.38,[322.46,382.62,408.17,201.02,63.4,32.41,22.19,20.9,21.14,28.32,193.69,346.68]],
+'Giresun':[40.91,38.39,[247.1,278.11,265.34,225.21,134.8,53.85,17.57,31.47,20.84,36.02,108.85,204.58]],
+'Gümüşhane':[40.46,39.48,[332.26,354.22,312.1,268.05,132.07,67.83,19.32,37.59,25.08,43.68,344.05,486.68]],
+'Hakkari':[37.58,43.74,[427.61,429.59,487.55,292.32,192.99,73.43,33.18,27.07,27.81,45.19,351.82,527.1]],
+'Hatay':[36.2,36.16,[288,312.11,242.85,158.99,34.55,18.01,8.3,20.18,13.9,14.88,82.6,234.41]],
+'Iğdır':[39.92,44.05,[391.84,407.44,322.79,214.48,73.8,39.74,25.99,23.31,22.24,29.37,330.37,502.08]],
+'Isparta':[37.76,30.55,[321.02,352.12,298.64,269.15,128.59,48.3,23.56,18.78,18.41,29.65,221.62,358.66]],
+'İstanbul':[41.01,28.98,[260.54,286.77,278.29,192.55,119.96,45.45,31.1,26.72,29.23,43.73,136.01,259.35]],
+'İzmir':[38.42,27.14,[276.68,308.75,257.97,157.9,66.1,26.81,19.09,17.71,18.92,25.11,67.97,196.23]],
+'Kahramanmaraş':[37.58,36.94,[345.77,343.25,271.58,209.84,66.38,28.19,21.6,24.45,27.11,29.52,159.22,317.71]],
+'Karabük':[41.2,32.62,[277.85,286.6,251.06,220.26,133.3,46.94,31.43,25.45,24.01,34.21,285.43,395.41]],
+'Karaman':[37.18,33.22,[275.47,298.24,300.65,178.9,101.17,36.72,22.98,20.62,21.35,29.82,264.15,406.18]],
+'Kars':[40.6,43.1,[359.89,381.99,321.3,273.26,154.6,84.89,41.28,35.84,32.03,53.39,499.66,682.06]],
+'Kastamonu':[41.38,33.78,[306.06,319.48,281.37,251.42,147.39,63.07,35.21,27.79,26.39,43.49,361.17,470.75]],
+'Kayseri':[38.73,35.48,[302.33,341.44,284.27,235.87,107.05,43.75,33.55,30.66,29.42,35.4,358.19,489.21]],
+'Kırıkkale':[39.85,33.51,[283.26,299.93,254.14,209.86,96.62,40.44,26.99,23.01,21.88,27.86,275.42,410.64]],
+'Kırklareli':[41.73,27.22,[280.18,268.85,341.29,183.89,101.62,38.31,20.39,18.6,19.02,39.88,219.35,348.86]],
+'Kırşehir':[39.15,34.16,[262.01,280.77,247.66,208.71,94.45,36.07,24.1,21.72,20.83,26.22,304.57,446.86]],
+'Kilis':[36.72,37.12,[279.83,401.12,376.99,214.39,55.14,28.19,19.2,19.23,18.95,21.53,115.47,280.44]],
+'Kocaeli':[40.77,29.92,[270.62,301.53,272.9,213.68,127.26,47.15,32.67,26.36,27.34,41.04,136.71,231.09]],
+'Konya':[37.87,32.49,[348.34,381.4,357.33,233.08,124.71,44.4,29.23,26.3,26.06,37.15,301.56,454.56]],
+'Kütahya':[39.42,29.98,[287.93,277.1,247.8,180.32,111.95,40.85,26.44,23.17,29.72,70.93,307.69,431.81]],
+'Malatya':[38.35,38.31,[397.11,405.88,319.88,251.53,81.9,40.95,17.12,46.08,29.23,35.89,276.05,435.31]],
+'Manisa':[38.61,27.43,[297.34,336.61,267.54,187.04,72.12,25.29,11.59,25.73,17.9,24.13,128.84,262.59]],
+'Mardin':[37.31,40.74,[310.5,275.8,331.08,142.28,68.32,29.61,19.5,19.92,22.44,24.54,164.22,335.91]],
+'Mersin':[36.8,34.63,[234.43,278.04,193.97,120.75,32.94,19.78,9.5,19.67,14.25,16.24,24.71,106.4]],
+'Muğla':[37.22,28.36,[345,342,370.86,213.57,129.17,35.18,19.9,15.8,18.64,24.8,189.74,318.59]],
+'Muş':[38.74,41.49,[413.32,416.03,379.86,308.91,134.96,61.88,38.06,32.22,31.68,36.3,365.82,543.9]],
+'Nevşehir':[38.62,34.71,[296.07,306.37,313.06,192.29,118.95,42.33,25.22,20.86,22.38,36.96,297.43,437.94]],
+'Niğde':[37.97,34.68,[347.66,342.02,364.58,221.13,128.01,39.94,25.73,22.87,24.5,33.37,312.17,445.73]],
+'Ordu':[40.98,37.88,[242.27,281.82,258.98,217.11,124.97,50.26,17.66,30.57,19.65,36.42,122.4,222.69]],
+'Osmaniye':[37.07,36.25,[274.3,294.7,230.28,163.05,38.55,22.26,9.7,23.96,16.15,19.13,59.92,192.06]],
+'Rize':[41.02,40.52,[263.36,288.94,270.67,237.84,127.12,59.13,17.55,34.88,24.66,34.18,141.96,255.41]],
+'Sakarya':[40.78,30.4,[263.2,285.85,289.73,198.24,133.16,56.47,25.88,22.94,30.59,38.97,158.24,251.3]],
+'Samsun':[41.29,36.33,[245.12,276.19,283.17,240.52,162.7,65.12,30.14,26.9,24.92,32.57,122.57,219.1]],
+'Siirt':[37.93,41.94,[331.5,349.44,268.14,198.15,68.58,38.01,16.15,30.21,20.67,26.71,184.45,359.63]],
+'Sinop':[42.03,35.15,[242.46,227.75,285.15,191.15,141.3,45.78,27,22.82,22.77,32.94,100.1,206.59]],
+'Sivas':[39.75,37.02,[311.08,333.62,283.45,230.79,109.73,53.17,22.66,44.08,30.29,43.17,373.42,510.74]],
+'Şanlıurfa':[37.16,38.79,[345.07,344.37,272.63,194.44,45.17,26.74,9.92,25.53,15.75,22.14,100.52,267.49]],
+'Şırnak':[37.52,42.46,[327.93,324.78,358.54,210.07,105.53,47.9,27.39,24.75,27.74,28.58,185.22,349.91]],
+'Tekirdağ':[40.98,27.51,[253,256.31,284.32,179.25,108.89,36.14,25.08,24.12,23.24,35.11,172.17,294.96]],
+'Tokat':[40.31,36.55,[296.92,318.96,266.35,215.85,96.22,43.42,18.9,39.24,26.72,36.59,269.33,391.13]],
+'Trabzon':[41,39.72,[260.63,287.12,267.07,237.69,140.72,57.44,17.76,35.28,23.94,34.88,120.4,214.99]],
+'Tunceli':[39.11,39.55,[347.6,348.58,326.76,202.14,89.76,33.76,17.22,14.81,18.11,21.53,306.22,459.9]],
+'Uşak':[38.68,29.41,[292.34,296.99,252.67,199.05,106.21,43.1,25.73,21.47,21.49,38.41,250.32,378.18]],
+'Van':[38.5,43.38,[381.61,400.75,352.29,271.2,134.16,60.69,23.8,45.4,33.06,45.17,360.5,514.5]],
+'Yalova':[40.65,29.27,[213.06,244.86,228.71,197.89,111.14,31.62,42.91,33.72,25.78,27.74,156.63,250.86]],
+'Yozgat':[39.82,34.81,[272.07,289.4,267.31,242.17,128.57,53.88,32.53,27.62,25.67,33.78,352.87,481.86]],
+'Zonguldak':[41.46,31.8,[254.75,287.63,288.68,205.73,145.65,54.23,22.56,27.58,23.68,41.91,150.5,243.51]]
+};
+const DEF = { il: '', st: null, sv: null, et: null, lim: {}, f: 1.02, tg: 8, k1: 13.907, k2: 21.205, kdv: 20, ser: '', rt: 1260, th: 'normal', past: [], pv: 3 };
+let FCX = {}, wxUpd = 0;
+const NORM_DZ = { 1: 6, 2: 7.2, 3: 10.3, 4: 14.8, 5: 19.7, 6: 24.4, 7: 27.5, 8: 27.1, 9: 22.7, 10: 17.1, 11: 11.7, 12: 7.7 };
+let NORM = NORM_DZ, normSrc = 'mgm';
+const MN = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const KEYS = ['kalib', 'kalibn', 'petekn', 'ev21', 'ev21n', 'gecekis', 'uyku', 'uykun', 'tel', 'petek', 'trv', 'termostat', 'basinc', 'servis', 'sicaksu', 'havaal', 'yer', 'havalandir', 'odalar', 'perde'];
+const TH = { smart: 'akıllı termostat', normal: 'normal termostat', none: 'termostat yok' };
+const NOEFF = ['basinc', 'servis'];
+const TIERED = Date.UTC(2026, 3, 4);
+const PILL = { load: 'Yükleniyor', bad: 'Ayar eksik', none: 'İlk okumayı bekliyor', ok: 'İyi gidiyorsun', warn: 'Hedefin biraz üstünde', over: 'Limit riski var', lost: 'Limit aşıldı', done: 'Dönem bitti' };
+const ROW = { ok: 'Hedefte', warn: 'Hedef üstü', over: 'Limit riski', lost: 'Limit aşıldı' };
+const SV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" ';
+const IC = { ok: SV + 'stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', warn: SV + 'stroke-width="3"><path d="M12 6v8M12 18.5v.5"/></svg>', over: SV + 'stroke-width="3"><path d="M12 19V6M6 11.5l6-6 6 6"/></svg>', none: SV + 'stroke-width="2.6"><circle cx="12" cy="12" r="7"/><path d="M12 8.5V12l2.5 1.5"/></svg>', trash: SV + 'stroke-width="2"><path d="M4 7h16M10 7V4.5h4V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>' };
+IC.lost = IC.over; IC.done = IC.ok; IC.bad = IC.warn; IC.load = IC.none;
+
+const clone = o => JSON.parse(JSON.stringify(o));
+const pad = n => String(n).padStart(2, '0');
+const sod = t => Math.floor((t + TZ) / D) * D - TZ;
+const dk = t => { const d = new Date(t + TZ); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); };
+const temp = t => { const f = FCX[dk(t)]; if (f) return (f[0] + f[1]) / 2; return NORM[new Date(t + TZ).getUTCMonth() + 1]; };
+const wd = t => Math.max(0, 21 - temp(t)) + 4.5;
+const integ = (a, b, fn) => { let s = 0, t = a; while (t < b) { const e = Math.min(b, sod(t) + D); s += fn(t) * (e - t) / D; t = e; } return s; };
+const W = (a, b) => integ(a, b, wd);
+const WH = (a, b) => integ(a, b, t => Math.max(0, 21 - temp(t)));
+const dim = k => new Date(Date.UTC(+k.slice(0, 4), +k.slice(5, 7), 0)).getUTCDate();
+const mName = k => MN[+k.slice(5, 7) - 1];
+const okn = (x, lo, hi) => typeof x === 'number' && isFinite(x) && x >= lo && x <= hi;
+const okR = r => !!r && okn(r.v, 0, 1e7) && okn(r.t, 1.5e12, 2.5e12);
+const tlim = (S, k) => { const p = PROV[S.il]; return p ? p[2][+k.slice(5, 7) - 1] : NaN; };
+const limOf = (S, k) => okn(S.lim[k], 1, 1e5) ? S.lim[k] : tlim(S, k);
+const dl = (S, k) => { const v = limOf(S, k); return okn(v, 1, 1e5) ? Math.round(v / dim(k) * 100) / 100 : NaN; };
+
+const NFc = {};
+const nf = (x, d = 1) => (NFc[d] || (NFc[d] = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }))).format(x);
+const m3 = (x, d = 1) => nf(x, d) + ' m³';
+const tl = x => nf(Math.round(x), 0) + ' TL';
+const tf = x => (x < 0 ? '−' : '') + nf(Math.abs(x), Math.abs(x) % 1 ? 1 : 0);
+const sg = x => (x > 0.049 ? '+' : x < -0.049 ? '−' : '') + nf(Math.abs(x), 1);
+const pct = x => '%' + nf(Math.abs(x) * 100, 0);
+const decOf = v => Math.min(3, (String(v).split('.')[1] || '').length);
+const DF = o => { try { return new Intl.DateTimeFormat('tr-TR', Object.assign({ timeZone: 'Europe/Istanbul' }, o)); } catch (e) { const f = new Intl.DateTimeFormat('tr-TR', Object.assign({ timeZone: 'UTC' }, o)); return { format: t => f.format(new Date(+t + TZ)) }; } };
+const fLong = DF({ day: 'numeric', month: 'long', weekday: 'long' });
+const fDT = DF({ day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+const fDM = DF({ day: 'numeric', month: 'long' });
+const fDMY = DF({ day: 'numeric', month: 'long', year: 'numeric' });
+const fSh = DF({ day: 'numeric', month: 'short' });
+const fWk = DF({ weekday: 'short' });
+const fT = DF({ hour: '2-digit', minute: '2-digit' });
+const num = s => { s = String(s == null ? '' : s).trim().replace(/\s/g, ''); if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); return /^\d*\.?\d+$/.test(s) ? parseFloat(s) : NaN; };
+const numIdx = s => /^\s*\d{1,3}(\.\d{3})+\s*$/.test(String(s)) ? parseFloat(String(s).replace(/[.\s]/g, '')) : num(s);
+const parseReading = (s, lo) => { const raw = String(s).trim().replace(/\s/g, ''); if (!raw) return NaN; if (raw.includes(',')) return num(raw); const a = /^\d*\.?\d+$/.test(raw) ? parseFloat(raw) : NaN; const b = /^\d{1,3}(\.\d{3})+$/.test(raw) ? parseFloat(raw.replace(/\./g, '')) : NaN; return isFinite(b) && !(a >= lo - 0.001) && b >= lo - 0.001 ? b : a; };
+const inp = x => String(x).replace('.', ',');
+const toIn = t => new Date(t + TZ).toISOString().slice(0, 16);
+const fromIn = s => { const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(s || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) - TZ : NaN; };
+const pDate = (d, tm) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || '')); if (!m) return NaN; const t = /^(\d{1,2}):(\d{2})$/.exec(String(tm || '')); return Date.UTC(+m[1], +m[2] - 1, +m[3], t ? +t[1] : 15, t ? +t[2] : 0) - TZ; };
+const rtStr = m => pad(Math.floor(m / 60)) + ':' + pad(m % 60);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const el = (tag, a, ...kids) => { const n = document.createElement(tag); if (a) for (const k in a) { if (k === 'class') n.className = a[k]; else n.setAttribute(k, a[k]); } for (const c of kids) if (c != null && c !== false) n.append(c); return n; };
+const rel = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 2 ? 'az önce' : m < 60 ? m + ' dk önce' : m < 36 * 60 ? Math.round(m / 60) + ' saat önce' : Math.round(m / 1440) + ' gün önce'; };
+const whenLabel = t => { const h = new Date(t + TZ).getUTCHours(), k = dk(t); const p = k === dk(Date.now()) ? (h >= 17 ? 'bu akşam' : 'bugün') : k === dk(Date.now() + D) ? (h >= 17 ? 'yarın akşam' : 'yarın') : fDM.format(t); return p + ' saat ' + fT.format(t); };
+const addMonth = t => { const d = new Date(t + TZ), y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, day = Math.min(d.getUTCDate(), new Date(Date.UTC(y, m + 1, 0)).getUTCDate()); return Date.UTC(y, m, day, d.getUTCHours(), d.getUTCMinutes()) - TZ; };
+
+const okP = p => !!p && okn(p.st, 1.5e12, 2.5e12) && okn(p.et, 1.5e12, 2.5e12) && p.et > p.st && okn(p.sv, 0, 1e7) && okn(p.ev, 0, 1e7) && p.ev >= p.sv;
+const cleanS = o => {
+  const S = clone(DEF); if (!o || typeof o !== 'object') return S;
+  if (typeof o.il === 'string' && PROV[o.il]) S.il = o.il;
+  if (okn(o.st, 1.5e12, 2.5e12)) S.st = o.st;
+  if (okn(o.et, 1.5e12, 2.5e12)) S.et = o.et;
+  for (const [k, lo, hi] of [['sv', 0, 1e7], ['f', 0.8, 1.3], ['tg', 0.1, 100], ['k1', 0.01, 1000], ['k2', 0.01, 1000], ['kdv', 0, 100], ['rt', 0, 1439]]) if (okn(o[k], lo, hi)) S[k] = o[k];
+  if (o.th in TH) S.th = o.th;
+  if (o.ser === '' || (typeof o.ser === 'string' && /^[0-9A-Za-z-]{3,24}$/.test(o.ser))) S.ser = o.ser;
+  if (o.lim && typeof o.lim === 'object') for (const k of Object.keys(o.lim)) if (/^\d{4}-\d{2}$/.test(k) && okn(o.lim[k], 1, 1e5)) S.lim[k] = o.lim[k];
+  if (Array.isArray(o.past)) {
+    S.past = o.past.filter(okP).map(p => ({ st: p.st, et: p.et, sv: p.sv, ev: p.ev, tl: okn(p.tl, 0, 1e6) ? p.tl : null }));
+    if (o.pv !== 3) for (const dp of DEF.past) if (!S.past.some(p => Math.abs(p.st - dp.st) < D)) S.past.push(clone(dp));
+    S.past = S.past.sort((a, b) => a.st - b.st).slice(-24);
+  }
+  S.pv = 3;
+  if (okn(S.st, 1.5e12, 2.5e12) && !(S.et >= S.st + D && S.et <= S.st + 62 * D)) S.et = addMonth(S.st);
+  return S;
+};
+const cleanDone = o => { const d = {}; if (o && typeof o === 'object') for (const k of KEYS) if (o[k] === true || okn(o[k], 1.5e12, 2.5e12)) d[k] = o[k]; return d; };
+
+const st = { S: clone(DEF), R: [], done: {}, mode: 'load', ready: false, slow: false, err: '', lsOK: true, view: 'takip', sel: null, dirty: false, M: null };
+
+/* ---- model: limits, weather-shaped plan, bill ---- */
+const build = (S, R, now) => {
+  const t0 = S.st, t1 = S.et, v0 = S.sv;
+  const M = { t0, t1, v0, now, months: [], cnt: {} };
+  for (let t = sod(t0); t < sod(t1); t += D) { const k = dk(t).slice(0, 7); if (!M.cnt[k]) { M.cnt[k] = 0; M.months.push(k); } M.cnt[k]++; }
+  M.dc = M.months.reduce((a, k) => a + M.cnt[k], 0);
+  const have = M.months.filter(k => isFinite(dl(S, k)));
+  M.miss = M.months.filter(k => !have.includes(k));
+  if (!have.length || M.miss.length || M.dc < 1) { M.bad = true; return M; }
+  M.pdS = Math.min(...have.map(k => dl(S, k)));
+  M.pd = M.pdS / S.f; M.LTS = M.pdS * M.dc; M.LT = M.LTS / S.f;
+  M.TT = Math.min(S.tg * (t1 - t0) / D, M.LT);
+  M.Wt = W(t0, t1);
+  const fr = t => W(t0, Math.min(Math.max(t, t0), t1)) / M.Wt;
+  M.planAt = t => M.TT * fr(t);
+  M.limAt = t => M.LT * fr(t);
+  M.bill = sm => { const pd = sm / M.dc; let c = 0; for (const k of M.months) c += sm * M.cnt[k] / M.dc * (pd > dl(S, k) + 1e-9 ? S.k2 : S.k1); return c * (1 + S.kdv / 100); };
+  M.bind = have.filter(k => Math.abs(dl(S, k) - M.pdS) < 1e-9);
+  M.cliff = M.bind.reduce((a, k) => a + M.LTS * M.cnt[k] / M.dc, 0) * (S.k2 - S.k1) * (1 + S.kdv / 100);
+  M.billLim = M.bill(M.LTS);
+  M.pts = [{ t: t0, v: v0, start: 1 }].concat(R.filter(r => r.t > t0 && r.t <= t1));
+  const L = M.L = M.pts[M.pts.length - 1];
+  M.none = M.pts.length < 2;
+  M.days = [];
+  for (let ds = sod(t0); ds < t1; ds += D) { const a = Math.max(ds, t0), b = Math.min(ds + D, t1); M.days.push({ ds, a, b, plan: M.TT * W(a, b) / M.Wt, act: 0, cov: 0 }); }
+  for (let i = 1; i < M.pts.length; i++) {
+    const p = M.pts[i - 1], q = M.pts[i], Wi = W(p.t, q.t);
+    if (Wi <= 0) continue;
+    for (const d of M.days) { const a = Math.max(d.a, p.t), b = Math.min(d.b, q.t); if (b > a) { d.act += (q.v - p.v) * W(a, b) / Wi; d.cov += b - a; } }
+  }
+  for (const d of M.days) { d.has = d.cov > 0; d.full = d.cov >= d.b - d.a - 6e4; d.pc = d.full ? d.plan : M.TT * W(d.a, d.a + d.cov) / M.Wt; }
+  const ref = M.none ? Math.min(Math.max(now, t0), t1) : L.t;
+  M.ref = ref;
+  M.used = M.none ? NaN : L.v - v0;
+  M.plan = M.planAt(ref); M.lim = M.limAt(ref);
+  M.remD = Math.max(0, (t1 - ref) / D); M.el = (ref - t0) / D;
+  M.end = now >= t1;
+  if (M.none) M.s = M.end ? 'done' : 'none';
+  else if (M.used > M.LT + 1e-6) M.s = 'lost';
+  else if (M.end || L.t >= t1 - H) M.s = 'done';
+  else M.s = M.used <= M.plan + 1e-6 ? 'ok' : M.used <= M.lim + 1e-6 ? 'warn' : 'over';
+  if (!M.none) {
+    M.remL = M.LT - M.used; M.remT = M.TT - M.used;
+    M.avgAllow = M.remD > 0.01 ? M.remL / M.remD : NaN;
+    M.avg = M.el > 0.25 ? M.used / M.el : NaN;
+    M.planAvg = M.el > 0.25 ? M.plan / M.el : NaN;
+    const f = W(t0, L.t) / M.Wt;
+    M.proj = f > 0.03 ? M.used / f : NaN;
+    M.projBill = isFinite(M.proj) ? M.bill(M.proj * S.f) : NaN;
+    if (!M.end && L.t < t1) {
+      let tn = sod(Math.max(L.t, now)) + S.rt * 6e4;
+      while (tn < Math.max(L.t + 6 * H, now)) tn += D;
+      tn = Math.min(tn, t1);
+      const Wn = W(L.t, tn), Wr = W(L.t, t1);
+      M.tn = tn;
+      M.allowT = Wr > 0 ? Math.max(0, M.remT) * Wn / Wr : 0;
+      M.allowL = Wr > 0 ? Math.max(0, M.remL) * Wn / Wr : 0;
+      M.hot = Wr > 0 && tn > L.t ? (Wn / ((tn - L.t) / D)) / (Wr / ((t1 - L.t) / D)) : 1;
+    }
+  }
+  return M;
+};
+
+/* every known meter value: past bills, period start, readings; interpolated by weather weight */
+const allPts = () => {
+  const S = st.S, m = new Map(), add = (t, v) => { if (okn(t, 1.5e12, 2.5e12) && okn(v, 0, 1e7)) m.set(t, v); };
+  for (const p of S.past || []) { add(p.st, p.sv); add(p.et, p.ev); }
+  add(S.st, S.sv);
+  for (const r of st.R) add(r.t, r.v);
+  return [...m.entries()].map(e => ({ t: e[0], v: e[1] })).sort((a, b) => a.t - b.t);
+};
+const valueAt = (P, t) => {
+  if (!P.length || !(t >= P[0].t) || t > P[P.length - 1].t) return NaN;
+  let i = 0; while (i < P.length - 1 && P[i + 1].t < t) i++;
+  const a = P[i], b = P[Math.min(i + 1, P.length - 1)];
+  if (t <= a.t || b.t <= a.t) return a.v;
+  const w = W(a.t, b.t); return w > 0 ? a.v + (b.v - a.v) * W(a.t, t) / w : a.v;
+};
+const effectOf = (P, ts) => {
+  if (P.length < 2) return '';
+  const first = P[0].t, last = P[P.length - 1].t;
+  const aEnd = Math.min(ts + 7 * D, last), aDays = (aEnd - ts) / D, bStart = Math.max(ts - 7 * D, first), bDays = (ts - bStart) / D;
+  if (aDays < 2) return 'Etkisi sonraki ' + Math.max(1, Math.ceil(2 - Math.max(0, aDays))) + ' günün okumalarıyla ölçülecek.';
+  if (bDays < 2) return 'Öncesine ait okuma az; etkisi ölçülemiyor.';
+  const vT = valueAt(P, ts), ia = (valueAt(P, aEnd) - vT) / W(ts, aEnd), ib = (vT - valueAt(P, bStart)) / W(bStart, ts);
+  if (!(ia >= 0) || !(ib > 0)) return '';
+  const ch = ia / ib - 1;
+  return 'Ölçülen etki: hava farkı çıkarılınca ' + (Math.abs(ch) < 0.01 ? 'değişiklik yok.' : pct(ch) + (ch < 0 ? ' daha az gaz.' : ' daha fazla gaz.')) + (aDays < 5 ? ' Sonuç ' + nf(aDays, 0) + ' güne dayanıyor; birkaç gün sonra daha kesinleşir.' : '');
+};
+
+/* ---- views ---- */
+const drums = v => {
+  const box = $('drums');
+  if (!box.firstChild) {
+    let h = '';
+    for (let i = 0; i < 8; i++) { if (i === 5) h += '<span class="comma" aria-hidden="true">,</span>'; h += '<span class="drum' + (i > 4 ? ' r' : '') + '" aria-hidden="true"><span class="col">' + '0123456789'.split('').map(x => '<span>' + x + '</span>').join('') + '</span></span>'; }
+    box.innerHTML = h + '<span class="unit" aria-hidden="true">m³</span>';
+  }
+  const x = Math.min(99999.999, Math.max(0, v)), parts = x.toFixed(3).split('.'), dg = parts[0].padStart(5, '0').slice(-5) + parts[1], sig = parts[1].replace(/0+$/, '').length;
+  box.querySelectorAll('.drum').forEach((d, i) => { d.firstChild.style.transform = 'translateY(' + (-10 * +dg[i]) + '%)'; d.classList.toggle('dim', i > 4 + sig); });
+  box.setAttribute('aria-label', 'Sayaç ' + nf(x, sig) + ' m³');
+  if (box.classList.contains('ni')) requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove('ni')));
+};
+
+const renderTop = M => {
+  const S = st.S, L = M.L || { t: S.st, v: S.sv, start: 1 }, age = Date.now() - L.t;
+  $('per').textContent = fDM.format(S.st) + ' – ' + fDM.format(S.et) + ' dönemi';
+  drums(L.v);
+  $('mlab').textContent = L.start ? 'Fatura okuması' : 'Son okuma';
+  $('mtime').textContent = fDT.format(L.t) + (L.start ? '' : ', ' + rel(L.t));
+  $('mtime').classList.toggle('old', !L.start && age > 30 * H);
+  const s = !st.ready ? 'load' : M.bad ? 'bad' : M.s;
+  $('pill').dataset.s = s; $('pillI').innerHTML = IC[s]; $('pillT').textContent = PILL[s];
+  const cta = $('cta');
+  cta.hidden = !(s === 'none' || s === 'done' || (['ok', 'warn', 'over', 'lost'].includes(s) && age > 12 * H));
+  cta.textContent = s === 'none' ? 'İlk okumanı gir' : s === 'done' ? 'Yeni faturayı gir' : 'Sayacı oku';
+  cta.dataset.act = s === 'done' ? 'bill' : 'add';
+  let lab = '', big = '…', unit = 'm³', cap = '', v = 'Okumaların yükleniyor.';
+  if (s === 'bad') { big = '–'; unit = ''; v = (M.miss.map(mName).join(', ') || 'Dönem') + ' limiti eksik. Ayarlar › Gelişmiş bölümünden gir.'; }
+  else if (s === 'none') { lab = 'Plana göre şu an sayaç en fazla'; big = nf(M.v0 + M.plan, 1); cap = 'Sayacı oku ve + ile gir; sonraki okuma hedefin hemen hesaplanır.'; v = ''; }
+  else if (s === 'done') { lab = 'Dönem toplamı'; big = M.none ? '–' : nf(M.used, 1); v = 'Dönem bitti. Yeni faturadaki son endeksi gir; yeni dönem başlasın.'; }
+  else if (s === 'lost') { lab = 'Dönem limitinin üstünde'; big = '+' + nf(M.used - M.LT, 1); v = M.bind.map(mName).join(' ve ') + ' payı 2. kademeden hesaplanacak. Yine de her m³ yaklaşık ' + tl(S.k2 * S.f * (1 + S.kdv / 100)) + '; az yakmak faturayı düşürür.'; }
+  else if (s !== 'load') {
+    const useT = M.remT > 0.05, al = useT ? M.allowT : M.allowL;
+    lab = useT ? 'Sonraki okumada sayaç en fazla' : 'Limit için sonraki okumada en fazla';
+    big = nf(L.v + al, 1);
+    cap = 'Hedef zaman: ' + whenLabel(M.tn) + '. Son okumadan sonra ' + m3(al) + ' payın var' + (M.hot > 1.1 ? '; hava soğuk, pay normalden fazla.' : M.hot < 0.9 ? '; hava ılık, pay normalden az.' : '.');
+    const save = isFinite(M.avg) ? 0.05 * M.avg : NaN;
+    if (s === 'ok') v = M.plan - M.used < 0.05 ? 'Tam hedef çizgisindesin.' : 'Hedefinin ' + m3(M.plan - M.used) + ' altındasın. Böyle devam.';
+    else if (s === 'warn') v = 'Hedefini ' + m3(M.used - M.plan) + ' aştın ama limitin altındasın. ' + (S.th === 'none' ? 'Petek ayarını biraz kısman yeter.' : 'Termostatı yarım derece düşürmen yeter.');
+    else if (isFinite(M.proj) && isFinite(save)) { const gain = save * M.remD, gap = M.proj - M.LT; v = 'Bu hızla dönem sonunda ' + m3(M.proj, 0) + ' olur; limit ' + m3(M.LT) + '. ' + (S.th === 'none' ? 'Petek ayarını kısıp evi 1°C serin tutmak' : 'Termostatı 1°C düşürmek') + ' günde yaklaşık ' + m3(save) + ' kazandırır' + (gain >= gap ? '; bu, açığı kapatmaya yeter.' : '; tek başına yetmez, Görevler’deki ayarları da yap.'); }
+    else v = 'Limit hızının üstündesin. Dönem sonuna kadar günde ortalama en fazla ' + (isFinite(M.avgAllow) ? m3(M.avgAllow) : '–') + ' kullan.';
+  }
+  $('bigL').textContent = lab; $('bigL').hidden = !lab;
+  $('big').textContent = big; $('bigU').textContent = unit;
+  $('bigC').textContent = cap; $('bigC').hidden = !cap;
+  $('verdict').textContent = v; $('verdict').hidden = !v;
+};
+
+const renderBill = M => {
+  if (M.bad) return;
+  const S = st.S, k1m = S.f * S.k1 * (1 + S.kdv / 100), hb = isFinite(M.projBill) ? M.projBill : M.bill(M.TT * S.f), k2 = isFinite(M.projBill) && M.proj > M.LT + 1e-6;
+  $('fh').textContent = (isFinite(M.projBill) ? 'Bu gidişle fatura yaklaşık ' : 'Hedefte kalırsan fatura yaklaşık ') + tl(hb);
+  const rd = Math.round(M.remD);
+  $('udays').textContent = M.end ? 'Dönem bitti' : rd >= 1 ? rd + ' gün kaldı' : 'Son gün';
+  $('ubar').dataset.s = M.none ? 'ok' : M.s;
+  $('ufill').style.width = (M.none ? 0 : Math.min(100, Math.max(0, M.used / M.LT * 100))) + '%';
+  $('utick').style.left = Math.min(100, M.plan / M.LT * 100) + '%';
+  $('ubar').setAttribute('aria-label', (M.none ? 'Henüz okuma yok' : 'Kullanılan ' + m3(M.used)) + ', hedef ' + m3(M.plan) + ', dönem limiti ' + m3(M.LT));
+  $('uplan').textContent = (M.none ? 'Şu anki hedef ' : 'Okumadaki hedef ') + m3(M.plan);
+  $('lt').textContent = 'Limit ' + m3(M.LT);
+  $('f1').textContent = M.none ? '–' : m3(M.used);
+  $('f1s').textContent = M.none ? 'İlk okumadan sonra' : 'yaklaşık ' + tl(M.used * k1m);
+  $('f2').textContent = M.none || !isFinite(M.avg) ? '–' : m3(M.avg);
+  $('f2s').textContent = isFinite(M.planAvg) ? 'hedef ' + nf(M.planAvg, 1) + ' m³' : 'hedef günde ' + nf(S.tg, 1) + ' m³';
+  $('f3').textContent = isFinite(M.proj) ? m3(M.proj, 0) : '–';
+  $('f3s').textContent = 'limit ' + m3(M.LT);
+  $('f4').textContent = tl(hb);
+  $('f4s').textContent = isFinite(M.projBill) ? (k2 ? '2. kademe' : '1. kademe') : 'hedefte kalırsan';
+  $('f4s').classList.toggle('bad', k2);
+  $('cliff').textContent = 'Limit 1 m³ bile aşılırsa ' + M.bind.map(mName).join(' ve ') + ' payı 2. kademeden hesaplanır; fatura yaklaşık ' + tl(M.cliff) + ' artar.';
+};
+
+const renderWeek = M => {
+  const sec = $('wk');
+  if (M.bad || M.none) { sec.hidden = true; return; }
+  const P = allPts(), S = st.S, end = M.L.t, start = Math.max(end - 7 * D, M.t0), days = (end - start) / D;
+  if (days < 1) { sec.hidden = true; return; }
+  sec.hidden = false;
+  const k1m = S.f * S.k1 * (1 + S.kdv / 100), u = M.L.v - valueAt(P, start), pl = M.planAt(end) - M.planAt(start), d = u - pl;
+  const span = days > 6.95 ? '7 gün' : nf(days, 1) + ' gün';
+  $('wkh').textContent = 'Son ' + span + ': ' + (Math.abs(d) < 0.05 ? 'tam plana uygun' : 'plandan ' + m3(Math.abs(d)) + (d > 0 ? ' fazla' : ' az'));
+  $('w1l').textContent = 'Son ' + span;
+  $('w1').textContent = m3(u); $('w1s').textContent = 'yaklaşık ' + tl(u * k1m);
+  $('w2').textContent = sg(d) + ' m³'; $('w2s').textContent = 'plan ' + m3(pl);
+  const ps = start - (end - start), pv0 = valueAt(P, ps), pv1 = valueAt(P, start), pu = pv1 - pv0;
+  $('w3l').textContent = 'Önceki ' + span;
+  if (isFinite(pu) && pu > 0) { const ch = (u / W(start, end)) / (pu / W(ps, start)) - 1; $('w3').textContent = m3(pu); $('w3s').textContent = 'bu hafta hava farkıyla ' + (Math.abs(ch) < 0.01 ? 'aynı' : pct(ch) + (ch < 0 ? ' az' : ' fazla')); }
+  else { $('w3').textContent = '–'; $('w3s').textContent = 'öncesine ait okuma yok'; }
+  $('w4').textContent = m3(u / days); $('w4s').textContent = 'plan günde ' + nf(pl / days, 1) + ' m³';
+};
+
+const renderWhatIf = M => {
+  const sec = $('wi');
+  sec.hidden = !!M.bad || !!M.end;
+  if (sec.hidden) return;
+  const S = st.S, dT = +$('wi-t').value, nh = +$('wi-n').value, pk = $('wi-p').checked;
+  const none = S.th === 'none';
+  $('wi-tl').textContent = none ? 'Evi kaç derece serin tut (petek ayarıyla)' : 'Ev sıcaklığını düşür';
+  $('wi-nl').textContent = none ? 'Gece kombiyi kıs' : 'Gece 2°C daha serin';
+  $('wi-note').textContent = (none ? 'Termostat olmadığı için ev sıcaklığını kombinin petek ayarıyla düşürürsün; gece kısınca evin yaklaşık 2°C serinlediği varsayılır. ' : '') + 'Her 1°C yaklaşık %5 (kaynaklar %5–6 diyor), petek suyunu 55°C’ye indirmek yaklaşık %4 tasarruf; yalnızca ısıtma payına uygulanır. Bir ayarı gerçekten değiştirince Görevler’de işaretle; uygulama gerçek etkisini ölçer.';
+  $('wi-tv').textContent = nf(dT, dT % 1 ? 1 : 0) + '°C'; $('wi-nv').textContent = nh + ' saat';
+  const usedE = M.none ? M.plan : M.used, base = M.none ? M.TT : isFinite(M.proj) ? M.proj : M.TT, rem = Math.max(0, base - usedE);
+  const Wr = W(M.ref, M.t1), hs = Wr > 0 ? WH(M.ref, M.t1) / Wr : 0;
+  const p = Math.min(0.4, 0.05 * dT + 0.05 * 2 * nh / 24 + (pk ? 0.04 : 0));
+  const np = usedE + rem * (1 - p * hs), b0 = M.bill(base * S.f), b1 = M.bill(np * S.f), under = np <= M.LT + 1e-6;
+  $('wr-v').textContent = m3(np, 0);
+  $('wr-s').replaceChildren(p > 0 ? 'Şimdiki gidişle ' + m3(base, 0) + '. ' : '', el('span', { class: under ? 'ok' : 'bad' }, under ? 'Limitin altında kalırsın. ' : 'Limit yine aşılır. '), 'Fatura yaklaşık ' + tl(b1) + (b0 - b1 >= 1 ? '; şimdiki gidişe göre ' + tl(b0 - b1) + ' daha az.' : '.'));
+};
+
+const renderLastYear = M => {
+  const sec = $('ly'), S = st.S;
+  const mid = (M.t0 + M.t1) / 2 - 365 * D, p = M.bad || M.none || !isFinite(M.avg) ? null : (S.past || []).filter(x => Math.abs((x.st + x.et) / 2 - mid) < 20 * D).sort((a, b) => Math.abs((a.st + a.et) / 2 - mid) - Math.abs((b.st + b.et) / 2 - mid))[0];
+  sec.hidden = !p;
+  if (!p) return;
+  const u = p.ev - p.sv, days = (p.et - p.st) / D, ch = (M.used / W(M.t0, M.L.t)) / (u / W(p.st, p.et)) - 1, raw = M.avg / (u / days) - 1;
+  const why = raw > 0.01 && ch < 0 ? ' Ama bu günler daha soğuk geçti.' : raw < -0.01 && ch > 0 ? ' Ama bu günler daha ılık geçti.' : '';
+  $('lyh').textContent = 'Geçen yıla göre ' + (Math.abs(ch) < 0.01 ? 'aynı' : pct(ch) + (ch < 0 ? ' daha az' : ' daha fazla')) + ' yakıyorsun';
+  $('lyp').textContent = 'Geçen yıl ' + fDMY.format(p.st) + ' – ' + fDMY.format(p.et) + ' arasında ' + m3(u, 0) + ', günde ' + m3(u / days) + ' yakmışsın' + (p.tl != null ? '; fatura ' + tl(p.tl) + ' gelmiş' : '') + '. Bu dönem şu ana kadar günde ' + m3(M.avg) + '.' + why + ' Hava farkı çıkarılınca bu yıl ' + (Math.abs(ch) < 0.01 ? 'aynı yakıyorsun.' : pct(ch) + (ch < 0 ? ' daha az yakıyorsun.' : ' daha fazla yakıyorsun.'));
+  $('lyn').textContent = wxCover(p.st, p.et) > 0.8 ? 'Hava farkı, o günlerin gerçek hava verisiyle (Open-Meteo) çıkarıldı.' : 'O günlerin hava verisi yok; mevsim farkı ' + S.il + ' aylık normallerine göre düzeltildi.';
+};
+
+const PL = 28, PR = 6, PT = 12, PB = 26;
+const selIdx = M => { const n = M.days.length; if (st.sel != null && st.sel < n) return st.sel; const ti = M.days.findIndex(d => d.ds === sod(Date.now())); if (ti >= 0) return ti; let li = 0; M.days.forEach((d, i) => { if (d.has) li = i; }); return li; };
+const bar = (x, y, w, h, f, round) => {
+  if (!(h > 0.4)) return '';
+  const r = round ? Math.min(3, w / 2, h) : 0, X = x.toFixed(1), Y = y.toFixed(1), X2 = (x + w).toFixed(1), Y2 = (y + h).toFixed(1);
+  if (!r) return '<rect x="' + X + '" y="' + Y + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" style="fill:' + f + '"/>';
+  const Yr = (y + r).toFixed(1);
+  return '<path d="M' + X + ' ' + Y2 + 'V' + Yr + 'Q' + X + ' ' + Y + ' ' + (x + r).toFixed(1) + ' ' + Y + 'H' + (x + w - r).toFixed(1) + 'Q' + X2 + ' ' + Y + ' ' + X2 + ' ' + Yr + 'V' + Y2 + 'Z" style="fill:' + f + '"/>';
+};
+const draw = () => {
+  const s = $('svg'), M = st.M, Wd = s.clientWidth, Hd = s.clientHeight;
+  if (!Wd || !Hd || !M || M.bad || !M.days || !M.days.length) { s.innerHTML = ''; return; }
+  const n = M.days.length, pw = Wd - PL - PR, ph = Hd - PT - PB;
+  const top = Math.ceil(Math.max(10, ...M.days.map(d => Math.max(d.plan, d.act))) / 5) * 5;
+  const y = v => PT + ph - Math.max(0, v) / top * ph;
+  const sw = pw / n, bw = Math.max(3, Math.min(18, sw - 2)), si = selIdx(M), ti = M.days.findIndex(d => d.ds === sod(Date.now()));
+  let g = '<rect x="' + (PL + si * sw).toFixed(1) + '" y="' + (PT - 8) + '" width="' + sw.toFixed(1) + '" height="' + (ph + 8).toFixed(1) + '" rx="4" style="fill:var(--soft)"/>';
+  for (let v = 0; v <= top; v += 5) { const yy = y(v); g += '<line x1="' + PL + '" x2="' + (Wd - PR) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" style="stroke:' + (v ? 'var(--line)' : 'var(--mut)') + ';stroke-width:1"/><text x="' + (PL - 7) + '" y="' + (yy + 4.5).toFixed(1) + '" text-anchor="end">' + v + '</text>'; }
+  M.days.forEach((d, i) => {
+    const x = PL + i * sw + (sw - bw) / 2, base = y(0);
+    g += bar(x, y(d.plan), bw, base - y(d.plan), 'var(--ghost)', 1);
+    if (d.has) {
+      const a = Math.max(0, d.act), p = d.plan, over = a > p + 0.05, bt = y(over ? p : a);
+      g += bar(x, bt, bw, base - bt, 'var(--blue)', !over);
+      if (over) { const yt = y(a), hh = y(p) - yt - 2; if (hh > 0.5) g += bar(x, yt, bw, hh, 'var(--red)', 1); }
+    }
+  });
+  M.days.forEach((d, i) => { if (i % 7 === 0) g += '<text x="' + (PL + i * sw + sw / 2).toFixed(1) + '" y="' + (Hd - 5) + '" text-anchor="middle">' + esc(fSh.format(d.ds + 12 * H)) + '</text>'; });
+  if (ti >= 0) g += '<circle cx="' + (PL + ti * sw + sw / 2).toFixed(1) + '" cy="' + (PT + ph + 5).toFixed(1) + '" r="3" style="fill:var(--ink)"/>';
+  s.innerHTML = g;
+};
+const readout = () => {
+  const M = st.M, box = $('read');
+  if (!M || M.bad || !M.days || !M.days.length) { box.textContent = ''; return; }
+  const d = M.days[selIdx(M)], today = d.ds === sod(Date.now());
+  let name = today ? 'Bugün' : fLong.format(d.ds + 12 * H);
+  if (d.a > d.ds) name += ', ' + fT.format(d.a) + ' sonrası';
+  if (d.b < d.ds + D) name += ', ' + fT.format(d.b) + ' öncesi';
+  const f = FCX[dk(d.ds)], wx = f ? 'hava ' + tf(f[0]) + ' / ' + tf(f[1]) + '°C' : 'mevsim normali ' + tf(temp(d.ds)) + '°C';
+  const txt = !d.has ? 'plan ' + m3(d.plan) + ', ' + wx : d.full ? m3(d.act) + ' kullanıldı, plan ' + m3(d.plan) : m3(d.act) + ' kullanıldı, son okumaya kadarki plan ' + m3(d.pc);
+  box.replaceChildren(el('b', null, name), ': ' + txt);
+};
+const renderChart = M => {
+  if (M.bad) return;
+  const tb = $('tb'); tb.replaceChildren();
+  for (const d of M.days) tb.append(el('tr', null, el('td', null, fSh.format(d.ds + 12 * H) + (d.has && !d.full ? ' (sürüyor)' : '')), el('td', null, d.has ? nf(d.act, 1) : '–'), el('td', null, nf(d.has ? d.pc : d.plan, 1)), el('td', null, d.has ? sg(d.act - d.pc) : '–')));
+  readout(); draw();
+};
+
+const renderWx = M => {
+  const today = dk(Date.now()), keys = Object.keys(FCX).filter(k => k >= today).sort().slice(0, 10), sec = $('wx');
+  const dayPlan = k => { const t = Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)) - TZ; return { k, t, p: M.bad ? 0 : M.TT * W(Math.max(t, M.t0), Math.min(t + D, M.t1)) / M.Wt }; };
+  const rows = M.bad ? [] : keys.map(dayPlan).filter(r => r.p > 0.05);
+  sec.hidden = !rows.length || !!M.end;
+  if (sec.hidden) return;
+  const mx = Math.max(...rows.map(r => r.p)), tmid = r => temp(r.t + 12 * H), nm = r => r.k === today ? 'bugün' : fLong.format(r.t + 12 * H);
+  const cold = rows.reduce((a, r) => tmid(r) < tmid(a) ? r : a), warm = rows.reduce((a, r) => tmid(r) > tmid(a) ? r : a), cf = FCX[cold.k];
+  $('wh').textContent = tmid(cold) < 3 ? 'Soğuk günler var: plan o günlere fazla ayırıyor' : 'Önümüzdeki günlerin planı';
+  $('wxp').textContent = 'En soğuk gün ' + nm(cold) + ' (' + tf(cf[0]) + ' / ' + tf(cf[1]) + '°C): plan ' + m3(cold.p) + '. ' + (warm.k !== cold.k ? 'En ılık gün ' + nm(warm) + ': plan ' + m3(warm.p) + '. ' : '') + 'Soğukta evi üşütme, farkı ılık günlerde kapat.';
+  $('wxn').textContent = wxNote();
+  const g = $('wxg'); g.replaceChildren();
+  for (const r of rows) { const f = FCX[r.k], i = el('i'); i.style.width = (r.p / mx * 100).toFixed(1) + '%'; g.append(el('div', { class: 'wr' }, el('div', null, el('p', { class: 'd' }, (r.k === today ? 'Bugün' : fWk.format(r.t + 12 * H)) + ' ' + fSh.format(r.t + 12 * H)), el('p', { class: 't' }, tf(f[0]) + ' / ' + tf(f[1]) + '°C')), el('div', { class: 'pb', 'aria-hidden': 'true' }, i), el('p', { class: 'pv' }, 'plan ' + m3(r.p)))); }
+};
+
+const renderHist = M => {
+  const ul = $('hl'), S = st.S; ul.replaceChildren();
+  const asc = st.R.concat([{ t: S.st, v: S.sv, start: 1, id: '' }]).sort((a, b) => a.t - b.t || (a.start ? -1 : 1));
+  $('hsum').textContent = st.R.length ? st.R.length + ' okuma. Düzeltmek için okumaya dokun.' : 'Henüz okuma yok. Alttaki + ile ilk okumanı ekle.';
+  for (let i = asc.length - 1; i >= 0; i--) {
+    const r = asc[i], p = asc[i - 1], dec = decOf(r.v);
+    let cls = '', stt = r.start ? 'Fatura okuması' : 'Bu dönemin dışında';
+    if (!r.start && !M.bad && r.t > M.t0 && r.t <= M.t1) { const u = r.v - M.v0; cls = u > M.LT + 1e-6 ? 'lost' : u <= M.planAt(r.t) + 1e-6 ? 'ok' : u <= M.limAt(r.t) + 1e-6 ? 'warn' : 'over'; stt = ROW[cls]; }
+    const right = el('div', { class: 'v' }, m3(r.v, dec));
+    if (p) { const dv = r.v - p.v, dd = (r.t - p.t) / D; right.append(el('p', { class: 'r' }, (dv >= 0 ? '+' : '−') + m3(Math.abs(dv)) + (dd > 0.1 ? ', günde ' + nf(dv / dd, 1) : ''))); }
+    const left = el('div', null, el('p', { class: 'd' }, el('i', { class: 'dot ' + cls, 'aria-hidden': 'true' }), fLong.format(r.t)), el('p', { class: 't' }, el('span', null, fT.format(r.t)), el('span', null, stt)));
+    let main, act;
+    if (r.start) { main = el('div', { class: 'rowb' }, left, right); act = el('span'); }
+    else {
+      main = el('button', { class: 'rowb', type: 'button', 'aria-label': 'Okumayı düzelt: ' + fDT.format(r.t) + ', ' + m3(r.v, dec) }, left, right);
+      main.addEventListener('click', () => openAdd(r));
+      act = el('button', { class: 'ib', type: 'button', 'aria-label': 'Okumayı sil: ' + fDT.format(r.t) }); act.innerHTML = IC.trash;
+      act.addEventListener('click', () => delR(r));
+    }
+    ul.append(el('li', { class: 'li' }, main, act));
+  }
+  const pl = $('pl'); pl.replaceChildren();
+  for (const p of (S.past || []).slice().sort((a, b) => b.st - a.st)) {
+    let est = NaN;
+    if (p.st >= TIERED) { try { const Mp = build(Object.assign(clone(S), { st: p.st, et: p.et, sv: p.sv }), [], p.et); if (!Mp.bad) est = Mp.bill((p.ev - p.sv) * S.f); } catch (e) { } }
+    const sub = (p.tl != null ? 'fatura ' + tl(p.tl) : '') + (isFinite(est) ? (p.tl != null ? ', ' : '') + 'hesap ' + tl(est) : '');
+    const del = el('button', { class: 'ib', type: 'button', 'aria-label': 'Faturayı sil: ' + fDM.format(p.st) + ' – ' + fDM.format(p.et) }); del.innerHTML = IC.trash;
+    del.addEventListener('click', () => { const S2 = clone(st.S); S2.past = (S2.past || []).filter(x => !(x.st === p.st && x.et === p.et)); setS(S2); toast('Fatura silindi', 'Geri al', () => { const S3 = clone(st.S); S3.past = (S3.past || []).concat([p]).sort((a, b) => a.st - b.st); setS(S3); }); });
+    pl.append(el('li', { class: 'li' }, el('div', { class: 'rowb' }, el('div', null, el('p', { class: 'd' }, fDMY.format(p.st) + ' – ' + fDM.format(p.et)), el('p', { class: 't' }, el('span', null, nf(p.sv, decOf(p.sv)) + ' → ' + nf(p.ev, decOf(p.ev))))), el('div', { class: 'v' }, m3(p.ev - p.sv), sub ? el('p', { class: 'r' }, sub) : null)), del));
+  }
+};
+
+const renderTasks = () => {
+  const th = st.S.th || 'smart', all = [...document.querySelectorAll('#yl input')], P = allPts(); let n = 0;
+  for (const b of all) b.closest('.task').hidden = !(b.closest('.task').dataset.th || '').split(' ').includes(th);
+  const bs = all.filter(b => !b.closest('.task').hidden);
+  renderTh();
+  bs.forEach(b => {
+    const k = b.dataset.k, v = st.done[k], lab = b.nextElementSibling;
+    b.checked = !!v; if (b.checked) n++;
+    let e = lab.querySelector('.eff'); if (!e) { e = el('small', { class: 'eff' }); lab.append(e); }
+    e.textContent = typeof v === 'number' ? 'Yapıldı: ' + fDT.format(v) + '. ' + (NOEFF.includes(k) ? '' : effectOf(P, v)) : '';
+    e.hidden = !e.textContent;
+  });
+  $('ysum').textContent = n + '/' + bs.length + ' tamamlandı';
+  $('yprog').style.width = (n / bs.length * 100) + '%';
+  const nx = bs.find(b => !b.checked), sec = $('nt');
+  sec.hidden = !nx || !st.ready;
+  if (nx) { const lab = nx.nextElementSibling; $('nth').textContent = lab.querySelector('b').textContent; $('ntd').textContent = lab.querySelector('span').textContent; sec.dataset.k = nx.dataset.k; }
+};
+
+const thLink = el('button', { type: 'button', class: 'lnk' }, 'Değiştir');
+const renderTh = () => { for (const r of document.querySelectorAll('input[name=th],input[name=th2]')) r.checked = r.value === (st.S.th || 'smart'); $('thNote').replaceChildren('Görevler evine göre seçildi: ' + TH[st.S.th || 'smart'] + '. ', thLink); };
+const renderKV = M => {
+  const kv = $('kv'), S = st.S; kv.replaceChildren();
+  if (M.bad) { kv.append(el('dt', null, 'Eksik'), el('dd', null, M.miss.map(mName).join(', ') + ' limiti')); return; }
+  const rows = [['Günlük limit (' + M.bind.map(mName).join(', ') + ')', nf(M.pd, 2) + ' m³ (' + nf(M.pdS, 2) + ' Sm³)'], ['Dönem limiti', m3(M.LT)], ['Hedefle dönem toplamı', m3(M.TT)], ['Gün dağılımı', M.months.map(k => mName(k) + ' ' + M.cnt[k]).join(', ') + ' gün'], ['1 m³ fiyatı, KDV dahil', tl(S.f * S.k1 * (1 + S.kdv / 100)).replace(' TL', '') + ' / ' + tl(S.f * S.k2 * (1 + S.kdv / 100))], ['Limitte fatura', tl(M.billLim)], ['Limit aşılırsa ek', '+' + tl(M.cliff)]];
+  for (const [a, b] of rows) kv.append(el('dt', null, a), el('dd', null, b));
+};
+
+const renderHelp = M => {
+  const S = st.S;
+  $('h-ser').textContent = S.ser || ''; $('h-serw').hidden = !S.ser;
+  $('h-rt').textContent = rtStr(S.rt);
+  if (!M.bad) $('h-rule').textContent = M.bind.map(mName).join(' ve ') + ' payın günde ' + nf(M.pdS, 2) + ' Sm³ (sayaçta yaklaşık ' + nf(M.pd, 2) + ' m³) sınırını aşarsa o ayın tamamı pahalı 2. kademeden hesaplanır.';
+  $('h-price').textContent = 'Sayaçta 1 m³ yaklaşık ' + nf(S.f * S.k1 * (1 + S.kdv / 100), 0) + ' TL; 2. kademede yaklaşık ' + nf(S.f * S.k2 * (1 + S.kdv / 100), 0) + ' TL.';
+  $('a-me').textContent = S.ser ? 'Senin sayacın: Seri No ' + S.ser : '';
+};
+
+const renderSync = () => {
+  const ok = st.lsOK !== false;
+  $('sync').dataset.s = ok ? 'local' : 'err'; $('syncT').textContent = ok ? 'Bu telefonda' : 'Kayıt kapalı';
+  $('store').textContent = ok ? 'Okumaların, ayarların ve görevlerin yalnızca bu telefonda saklanır; hiçbir yere gönderilmez. Uygulama internete yalnızca hava tahmini için bağlanır.' : 'Bu tarayıcıda kayıt yapılamıyor (gizli sekme olabilir); sayfayı kapatınca okumalar silinir. Uygulamayı normal sekmede aç ya da ana ekrana ekle.';
+};
+
+const render = () => {
+  if (!isSet(st.S)) { enterSetup(); renderSync(); return; }
+  if (st.view === 'kur') leaveSetup();
+  const M = build(st.S, st.R, Date.now()); st.M = M;
+  $('v-takip').classList.toggle('isbad', !!M.bad);
+  renderTop(M); renderBill(M); renderWeek(M); renderWhatIf(M); renderChart(M); renderWx(M); renderLastYear(M); renderHist(M); renderTasks(); renderKV(M); renderHelp(M); renderSync(); renderExtras();
+  const bt = st.err || (st.slow ? 'Veriler henüz gelmedi; bağlantını kontrol et. Gösterilenler eski olabilir.' : '');
+  $('ban').hidden = !bt; $('ban').textContent = bt;
+  if (st.view === 'ayar' && !st.dirty) fillForm();
+};
+
+/* ---- storage: everything stays in this phone's browser storage ---- */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const LK = 'gaz-takip-v1';
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+const lsDel = k => { try { localStorage.removeItem(k); } catch (e) { } };
+const saveLocal = () => { try { localStorage.setItem(LK, JSON.stringify({ S: st.S, R: st.R, done: st.done })); st.lsOK = true; st.err = ''; } catch (e) { st.lsOK = false; st.err = 'Kaydedilemedi: telefonda yer kalmamış ya da tarayıcının kayıt izni kapalı olabilir.'; } };
+const cleanR = a => (Array.isArray(a) ? a : []).filter(okR).map(r => ({ id: String(r.id || 'l' + r.t), v: r.v, t: r.t, c: okn(r.c, 1.5e12, 2.5e12) ? r.c : 0 })).sort((a, b) => a.t - b.t);
+const loadLocal = () => { try { const o = JSON.parse(localStorage.getItem(LK) || 'null'); if (o) { st.S = cleanS(o.S); st.R = cleanR(o.R); st.done = cleanDone(o.done); } st.lsOK = true; } catch (e) { st.lsOK = false; } };
+const isSet = S => !!PROV[S.il] && okn(S.st, 1.5e12, 2.5e12) && okn(S.sv, 0, 1e7) && okn(S.et, 1.5e12, 2.5e12);
+const autoTg = S => { const M = build(S, [], S.st); return M.bad ? S.tg : Math.max(0.1, Math.floor(M.pd * 0.97 * 10) / 10); };
+const onReady = () => { if (!st.helpChecked && st.ready && isSet(st.S)) { st.helpChecked = true; if (!st.R.length && !lsGet('gt-help')) openHelp(); } };
+
+const putR = async (id, rec) => {
+  st.R = st.R.filter(r => r.id !== id).concat([Object.assign({ id: id || 'l' + Date.now().toString(36) }, rec)]).sort((a, b) => a.t - b.t);
+  saveLocal(); render(); return st.lsOK;
+};
+const delR = async r => {
+  st.R = st.R.filter(x => x.id !== r.id); saveLocal(); render();
+  toast('Okuma silindi', 'Geri al', () => { putR(r.id, { v: r.v, t: r.t, c: r.c || Date.now() }); });
+};
+const setS = S => { st.S = cleanS(S); st.sel = null; saveLocal(); render(); };
+const saveDone = () => saveLocal();
+
+/* ---- weather: Open-Meteo (free, no account), fetched straight from this phone ---- */
+const WXK = 'gt-wx';
+let wx = null, wxBusy = false, wxErr = 0;
+const okDay = v => Array.isArray(v) && v.length === 2 && okn(v[0], -60, 60) && okn(v[1], -60, 60);
+const wxApply = () => {
+  const il = st.S.il, same = !!wx && wx.il === il;
+  FCX = same ? Object.assign({}, wx.days) : {};
+  wxUpd = same ? wx.fc || 0 : 0;
+  if (!il || il === 'Denizli') { NORM = NORM_DZ; normSrc = 'mgm'; }
+  else if (same && wx.norm) { NORM = wx.norm; normSrc = 'om'; }
+  else { NORM = NORM_DZ; normSrc = 'dz'; }
+};
+const wxLoad = () => {
+  try {
+    const o = JSON.parse(lsGet(WXK) || 'null');
+    if (o && typeof o === 'object' && typeof o.il === 'string' && o.days && typeof o.days === 'object') {
+      for (const k of Object.keys(o.days)) if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !okDay(o.days[k])) delete o.days[k];
+      if (o.norm && !(Object.keys(o.norm).length === 12 && Object.values(o.norm).every(v => okn(v, -40, 45)))) o.norm = null;
+      wx = o;
+    }
+  } catch (e) { }
+  wxApply();
+};
+const getJSON = async (url, ms) => {
+  const c = new AbortController(), tm = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(url, { signal: c.signal, cache: 'no-store' }); if (!r.ok) throw new Error('http ' + r.status); return await r.json(); }
+  finally { clearTimeout(tm); }
+};
+const wxMerge = (j, days) => {
+  const d = j && j.daily; let n = 0;
+  if (!d || !Array.isArray(d.time) || !Array.isArray(d.temperature_2m_min) || !Array.isArray(d.temperature_2m_max)) return 0;
+  d.time.forEach((k, i) => { const a = d.temperature_2m_min[i], b = d.temperature_2m_max[i]; if (/^\d{4}-\d{2}-\d{2}$/.test(k) && okn(a, -60, 60) && okn(b, -60, 60)) { days[k] = [Math.round(Math.min(a, b) * 10) / 10, Math.round(Math.max(a, b) * 10) / 10]; n++; } });
+  return n;
+};
+/* monthly normals from past full years of daily data */
+const normOf = j => {
+  const d = j && j.daily, s = {}, c = {}, y0 = new Date(Date.now() + TZ).getUTCFullYear();
+  if (!d || !Array.isArray(d.time) || !Array.isArray(d.temperature_2m_min) || !Array.isArray(d.temperature_2m_max)) return null;
+  d.time.forEach((k, i) => { const a = d.temperature_2m_min[i], b = d.temperature_2m_max[i]; if (+String(k).slice(0, 4) >= y0 || !okn(a, -60, 60) || !okn(b, -60, 60)) return; const m = +k.slice(5, 7); s[m] = (s[m] || 0) + (a + b) / 2; c[m] = (c[m] || 0) + 1; });
+  const o = {}; for (let m = 1; m <= 12; m++) { if (!(c[m] >= 60)) return null; o[m] = Math.round(s[m] / c[m] * 10) / 10; }
+  return o;
+};
+const wxFetch = async force => {
+  const il = st.S.il, P = PROV[il];
+  if (!P || wxBusy || navigator.onLine === false) return;
+  if (!wx || wx.il !== il) wx = { il, fc: 0, ar: 0, days: {}, norm: null };
+  const now = Date.now(), full = il !== 'Denizli' && !wx.norm;
+  const needF = force || now - (wx.fc || 0) > 3 * H, needA = full || now - (wx.ar || 0) > 20 * D;
+  if (!needF && !needA) return;
+  if (!force && now - wxErr < 10 * 6e4) return;
+  wxBusy = true;
+  const q = 'latitude=' + P[0] + '&longitude=' + P[1] + '&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FIstanbul';
+  const a0 = full ? '2016-01-01' : dk(now - 800 * D), a1 = dk(now - 6 * D);
+  try {
+    const [ra, rf] = await Promise.allSettled([
+      needA ? getJSON('https://archive-api.open-meteo.com/v1/archive?' + q + '&start_date=' + a0 + '&end_date=' + a1, 45000) : Promise.resolve(null),
+      needF ? getJSON('https://api.open-meteo.com/v1/forecast?' + q + '&past_days=31&forecast_days=16', 20000) : Promise.resolve(null)]);
+    if (!wx || wx.il !== il || st.S.il !== il) return;
+    const days = Object.assign({}, wx.days);
+    if (needA && ra.status === 'fulfilled' && ra.value) { if (full) { const n = normOf(ra.value); if (n) wx.norm = n; } if (wxMerge(ra.value, days)) wx.ar = Date.now(); }
+    if (needF && rf.status === 'fulfilled' && rf.value && wxMerge(rf.value, days)) wx.fc = Date.now();
+    if ((needA && ra.status === 'rejected') || (needF && rf.status === 'rejected')) wxErr = Date.now();
+    const cut = dk(now - 800 * D);
+    for (const k of Object.keys(days)) if (k < cut) delete days[k];
+    wx.days = days; lsSet(WXK, JSON.stringify(wx)); wxApply(); render();
+  } catch (e) { wxErr = Date.now(); }
+  finally { wxBusy = false; }
+};
+const wxNote = () => {
+  const il = st.S.il, off = navigator.onLine === false;
+  const ns = normSrc === 'mgm' ? 'Denizli aylık normali (MGM)' : normSrc === 'om' ? il + ' aylık normali (Open-Meteo, son 10 yıl)' : 'şimdilik Denizli aylık normali (' + il + ' verisi internet gelince iner)';
+  return (wxUpd ? 'Hava tahmini ' + rel(wxUpd) + ' güncellendi (Open-Meteo), ' + il + '.' : 'Hava tahmini henüz alınamadı.') + ' Tahmin olmayan günler için ' + ns + ' kullanılır.' + (off ? ' Şu an internet yok; internet gelince kendiliğinden güncellenir.' : '');
+};
+const wxCover = (a, b) => { let n = 0, h = 0; for (let t = sod(a); t < b; t += D) { n++; if (FCX[dk(t)]) h++; } return n ? h / n : 0; };
+
+const boot = () => {
+  st.mode = 'local'; loadLocal(); wxLoad(); st.ready = true;
+  render();
+  if (isSet(st.S)) { onReady(); wxFetch(); }
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) navigator.serviceWorker.register('sw.js').catch(() => { });
+};
+addEventListener('online', () => { renderSync(); wxFetch(); });
+addEventListener('offline', () => { renderSync(); if (st.M && !st.M.bad && st.view !== 'kur') $('wxn').textContent = wxNote(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && st.ready) { render(); if (isSet(st.S)) wxFetch(); } });
+
+/* ---- interactions ---- */
+let tt = 0;
+const toast = (m, act, fn) => {
+  const t = $('toast'); t.replaceChildren(el('span', null, m));
+  if (act) { const b = el('button', { type: 'button', class: 'tact' }, act); b.addEventListener('click', () => { t.classList.remove('on'); fn(); }); t.append(b); }
+  t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), act ? 6000 : 2600);
+};
+const openD = d => { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); };
+const closeD = d => { if (d.close) d.close(); else d.removeAttribute('open'); };
+let onYes = null;
+const ask = (title, text, yes, fn) => { $('cd-h').textContent = title; $('cd-t').textContent = text; $('cd-y').textContent = yes; onYes = fn; openD($('cdlg')); };
+$('cd-y').addEventListener('click', () => { closeD($('cdlg')); const f = onYes; onYes = null; if (f) f(); });
+$('cd-n').addEventListener('click', () => closeD($('cdlg')));
+for (const d of [$('dlg'), $('cdlg'), $('bdlg'), $('hdlg')]) d.addEventListener('click', e => { if (e.target !== d) return; const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeD(d); });
+const openHelp = () => { renderHelp(st.M || build(st.S, st.R, Date.now())); openD($('hdlg')); };
+$('helpB').addEventListener('click', openHelp);
+$('h-ok').addEventListener('click', () => closeD($('hdlg')));
+$('hdlg').addEventListener('close', () => lsSet('gt-help', '1'));
+
+const views = { takip: 'v-takip', gecmis: 'v-gecmis', gorev: 'v-gorev', ayar: 'v-ayar' };
+const show = v => {
+  st.view = v;
+  for (const k in views) $(views[k]).hidden = k !== v;
+  $('bandMain').hidden = v !== 'takip';
+  document.querySelectorAll('.tab').forEach(b => { if (b.dataset.v === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  if (v === 'ayar' && !st.dirty) fillForm();
+  if (v === 'takip') requestAnimationFrame(draw);
+  window.scrollTo(0, 0);
+};
+document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => show(b.dataset.v)));
+
+const fig = $('fig');
+const pick = e => { const M = st.M; if (!M || M.bad || !M.days) return; const r = fig.getBoundingClientRect(), n = M.days.length; const i = Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left - PL) / ((r.width - PL - PR) / n)))); if (i !== st.sel) { st.sel = i; readout(); draw(); } };
+fig.addEventListener('pointerdown', pick);
+fig.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) pick(e); });
+fig.addEventListener('keydown', e => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; const M = st.M; if (!M || M.bad) return; e.preventDefault(); st.sel = Math.max(0, Math.min(M.days.length - 1, selIdx(M) + (e.key === 'ArrowLeft' ? -1 : 1))); readout(); draw(); });
+const chartRO = new ResizeObserver(() => draw());
+chartRO.observe($('svg'));
+for (const id of ['wi-t', 'wi-n', 'wi-p']) $(id).addEventListener('input', () => { if (st.M) renderWhatIf(st.M); });
+
+const toggleTask = (k, on) => { const d = Object.assign({}, st.done); if (on) d[k] = Date.now(); else delete d[k]; st.done = d; renderTasks(); saveDone(); };
+const doneToast = k => { if (NOEFF.includes(k)) toast('Görev tamamlandı'); else toast('Görev tamamlandı. Etkisini ölçmek için sayacı şimdi oku.', 'Oku', () => openAdd()); };
+$('yl').addEventListener('change', e => { const b = e.target; if (!b.dataset || !b.dataset.k) return; if (!st.ready) { b.checked = !b.checked; toast('Bağlantı bekleniyor'); return; } toggleTask(b.dataset.k, b.checked); if (b.checked) doneToast(b.dataset.k); });
+$('ntDone').addEventListener('click', () => { const k = $('nt').dataset.k; if (!k || !st.ready) return; toggleTask(k, true); doneToast(k); });
+$('ntGo').addEventListener('click', () => show('gorev'));
+thLink.addEventListener('click', () => { show('ayar'); $('thGrp').scrollIntoView({ block: 'center' }); });
+document.querySelectorAll('input[name=th],input[name=th2]').forEach(r => r.addEventListener('change', () => {
+  if (!r.checked) return;
+  if (!st.ready) { toast('Bağlantı bekleniyor'); renderTh(); return; }
+  if (r.value === st.S.th) return;
+  setS(Object.assign(clone(st.S), { th: r.value })); toast('Kaydedildi: ' + TH[r.value]);
+}));
+
+$('copyB').addEventListener('click', async () => {
+  const S = st.S, lines = ['Doğalgaz sayaç okumaları' + (S.ser ? ', Seri No ' + S.ser : ''), fDT.format(S.st) + ': ' + nf(S.sv, decOf(S.sv)) + ' m³ (fatura)'];
+  for (const r of st.R.slice().sort((a, b) => a.t - b.t)) lines.push(fDT.format(r.t) + ': ' + nf(r.v, decOf(r.v)) + ' m³');
+  try { await navigator.clipboard.writeText(lines.join('\n')); toast('Okumalar kopyalandı'); } catch (e) { toast('Kopyalanamadı'); }
+});
+
+/* add or edit a reading */
+const av = $('a-v'), at = $('a-t');
+let tEdited = false, warned = false, editId = null;
+const others = () => st.R.filter(r => r.id !== editId);
+const prevPt = t => others().concat([{ t: st.S.st, v: st.S.sv, start: 1 }]).filter(r => r.t <= t).sort((a, b) => b.t - a.t)[0];
+const nextPt = t => others().filter(r => r.t > t).sort((a, b) => a.t - b.t)[0];
+const evalAdd = () => {
+  const t = tEdited ? fromIn(at.value) : Date.now(), p = prevPt(t), nx = nextPt(t), raw = av.value.trim();
+  const v = parseReading(raw, p ? p.v : 0), res = { t, v, p, err: '', warn: '', info: null, empty: !raw };
+  if (!raw) res.err = 'Sayaçtaki değeri yaz.';
+  else if (!isFinite(t)) res.err = 'Zamanı kontrol et.';
+  else if (t > Date.now() + 10 * 6e4) res.err = 'İleri bir zaman seçilemez.';
+  else if (t <= st.S.st) res.err = 'Okuma zamanı fatura okumasından sonra olmalı.';
+  else if (!isFinite(v)) res.err = 'Sadece rakam yaz, ör. 12345 ya da 12345,67.';
+  else if (p && v < p.v - 0.0005) res.err = v < 1000 && p.v >= 10000 ? 'Sayaçtaki siyah rakamların hepsini yaz, ör. ' + Math.round(p.v) + '.' : 'Bu değer önceki okumadan (' + nf(p.v, decOf(p.v)) + ') küçük; sayaç geri gitmez. Doğru sayacı okuduğundan emin ol.';
+  else if (nx && v > nx.v + 0.0005) res.err = 'Bu değer sonraki okumadan (' + nf(nx.v, decOf(nx.v)) + ') büyük olamaz.';
+  else if (p) {
+    const dd = (t - p.t) / D, dv = v - p.v, rate = dd > 0 ? dv / dd : 0; res.info = { dv, dd, rate };
+    if (dv > 1 + 2.6 * dd * 24) res.warn = dd < 0.1 ? 'Son okumadan bu yana çok kısa süre geçti; +' + m3(dv) + ' fazla görünüyor. Rakamları kontrol et.' : 'Bu, günde ' + nf(rate, 0) + ' m³ demek; kombi bu kadar yakamaz. Rakamları kontrol et.';
+    else if (dd >= 0.5 && rate > 40) res.warn = 'Bu, günde ' + nf(rate, 0) + ' m³ demek; bir rakam fazla olmasın?';
+  }
+  return res;
+};
+const preview = () => {
+  const r = evalAdd(), box = $('a-p');
+  box.className = 'prev'; $('a-s').textContent = editId ? 'Güncelle' : 'Kaydet';
+  if (r.err) { box.textContent = r.empty ? '' : r.err; if (!r.empty) box.classList.add('err'); return; }
+  if (r.warn) { box.textContent = r.warn; box.classList.add('err'); if (warned) $('a-s').textContent = 'Yine de kaydet'; return; }
+  const M = st.M; if (!M || M.bad) { box.textContent = ''; return; }
+  const u = r.v - M.v0, s = r.t > M.t1 ? '' : u > M.LT + 1e-6 ? 'lost' : u <= M.planAt(r.t) + 1e-6 ? 'ok' : u <= M.limAt(r.t) + 1e-6 ? 'warn' : 'over', i = r.info;
+  box.replaceChildren(el('i', { class: 'dot ' + s, 'aria-hidden': 'true' }), el('b', null, s ? PILL[s] : 'Bu dönemin dışında'), el('br'), i ? 'Önceki okumadan beri +' + m3(i.dv) + (i.dd > 0.1 ? ', günde ' + nf(i.rate, 1) + ' m³' : '') : '');
+};
+const openAdd = r => {
+  if (!st.ready) { toast('Okumalar yükleniyor, birazdan tekrar dene'); return; }
+  const M = st.M, edit = r && r.id ? r : null;
+  editId = edit ? edit.id : null; warned = false;
+  $('dh').textContent = edit ? 'Okumayı düzelt' : 'Sayaç okuması';
+  av.value = edit ? inp(edit.v) : '';
+  tEdited = !!edit; at.hidden = !edit; $('a-wb').hidden = !!edit; $('a-wt').textContent = edit ? 'Okuma zamanı' : 'Zaman: şimdi';
+  if (edit) at.value = toIn(edit.t);
+  const L = M && M.L && !M.L.start && !edit ? M.L : null;
+  $('a-last').textContent = L ? 'Son okuma: ' + nf(L.v, decOf(L.v)) + ' m³, ' + fDT.format(L.t) + '.' : '';
+  const now = Date.now(), exp = !M || M.bad ? NaN : M.none ? M.v0 + M.planAt(now) : M.L.v + Math.max(0, M.remT) * W(M.L.t, Math.min(now, M.t1)) / Math.max(1e-9, W(M.L.t, M.t1));
+  av.placeholder = !edit && isFinite(exp) ? 'ör. ' + Math.round(exp) : '';
+  preview(); openD($('dlg')); av.focus();
+};
+$('addB').addEventListener('click', () => openAdd());
+$('cta').addEventListener('click', () => { if ($('cta').dataset.act === 'bill') openBill('new'); else openAdd(); });
+$('a-c').addEventListener('click', () => closeD($('dlg')));
+$('a-wb').addEventListener('click', () => { tEdited = true; at.value = toIn(Date.now()); at.hidden = false; $('a-wb').hidden = true; $('a-wt').textContent = 'Okuma zamanı'; preview(); at.focus(); });
+av.addEventListener('input', () => { warned = false; preview(); });
+at.addEventListener('input', () => { warned = false; preview(); });
+$('af').addEventListener('submit', async e => {
+  e.preventDefault();
+  const r = evalAdd();
+  if (r.err) { $('a-p').className = 'prev err'; $('a-p').textContent = r.err; av.focus(); return; }
+  if (r.warn && !warned) { warned = true; preview(); return; }
+  const id = editId, old = id ? st.R.find(x => x.id === id) : null;
+  closeD($('dlg'));
+  const ok = await putR(id, { v: Math.round(r.v * 1000) / 1000, t: Math.round(r.t), c: old && old.c ? old.c : Date.now() });
+  if (ok) toast(id ? 'Okuma düzeltildi' : 'Okuma kaydedildi');
+});
+
+/* bills: start the next period, or add an old bill for comparisons */
+let billMode = 'new';
+const openBill = mode => {
+  if (!st.ready) { toast('Bağlantı bekleniyor'); return; }
+  billMode = mode === 'past' ? 'past' : 'new';
+  const past = billMode === 'past', now = Date.now(), end = Math.min(now, st.S.et);
+  $('bh').textContent = past ? 'Eski fatura ekle' : 'Yeni fatura';
+  $('b-info').textContent = past ? 'Eski bir faturadaki ilk ve son endeksi, okuma tarihlerini gir. Geçen yılla karşılaştırma ve haftalık özet için kullanılır.' : 'Faturadaki “son endeks” ve okuma tarihini gir. Yeni dönem bu okumayla başlar, sonraki okuma bir ay sonrasına ayarlanır.';
+  $('b-svf').hidden = !past; $('b-stf').hidden = !past;
+  $('b-tlab').textContent = past ? 'Son okuma tarihi ve saati' : 'Okuma tarihi ve saati';
+  $('b-s').textContent = past ? 'Faturayı ekle' : 'Yeni dönemi başlat';
+  for (const id of ['b-v', 'b-tl', 'b-sv', 'b-st']) $(id).value = '';
+  $('b-t').value = past ? '' : toIn(end - (end % 6e4));
+  $('b-err').textContent = '';
+  openD($('bdlg')); (past ? $('b-sv') : $('b-v')).focus();
+};
+$('newB').addEventListener('click', () => openBill('new'));
+$('pastAdd').addEventListener('click', () => openBill('past'));
+$('b-c').addEventListener('click', () => closeD($('bdlg')));
+$('bf').addEventListener('submit', e => {
+  e.preventDefault();
+  const S = st.S, v = numIdx($('b-v').value), t = fromIn($('b-t').value), tv = $('b-tl').value.trim() ? num($('b-tl').value) : null;
+  if (billMode === 'past') {
+    const sv = numIdx($('b-sv').value), s0 = fromIn($('b-st').value);
+    const err = !okn(sv, 0, 1e7) ? 'İlk endeksi rakamla yaz.' : !okn(v, 0, 1e7) ? 'Son endeksi rakamla yaz.' : v < sv ? 'Son endeks ilk endeksten küçük olamaz.' : !isFinite(s0) || !isFinite(t) ? 'Okuma tarihlerini kontrol et.' : t < s0 + 7 * D || t > s0 + 70 * D ? 'İki okuma arasında 1 hafta ile 70 gün olmalı.' : t > S.st + D ? 'Bu, şimdiki dönemden önceki bir fatura olmalı.' : tv !== null && !okn(tv, 0, 1e6) ? 'Fatura tutarını rakamla yaz.' : (S.past || []).some(p => Math.abs(p.st - s0) < 5 * D) ? 'Bu döneme ait bir fatura zaten var.' : '';
+    $('b-err').textContent = err;
+    if (err) return;
+    const past = (S.past || []).concat([{ st: s0, et: t, sv, ev: v, tl: tv }]).sort((a, b) => a.st - b.st).slice(-24);
+    closeD($('bdlg')); st.dirty = false; setS(Object.assign(clone(S), { past })); toast('Fatura eklendi');
+    return;
+  }
+  const err = !okn(v, 0, 1e7) ? 'Son endeksi rakamla yaz, ör. 12400.' : v < S.sv ? 'Yeni endeks önceki faturadakinden (' + nf(S.sv, decOf(S.sv)) + ') küçük olamaz.' : !isFinite(t) ? 'Okuma tarihini kontrol et.' : t <= S.st + 7 * D ? 'Okuma tarihi önceki fatura okumasından en az bir hafta sonra olmalı.' : t > Date.now() + D ? 'İleri bir tarih seçilemez.' : tv !== null && !okn(tv, 0, 1e6) ? 'Fatura tutarını rakamla yaz.' : '';
+  $('b-err').textContent = err;
+  if (err) return;
+  const tg = autoTg(cleanS(Object.assign(clone(S), { st: t, sv: v, et: addMonth(t) })));
+  const nS = Object.assign(clone(S), { st: t, sv: v, et: addMonth(t), tg, past: (S.past || []).concat([{ st: S.st, et: t, sv: S.sv, ev: v, tl: tv }]).sort((a, b) => a.st - b.st).slice(-24) });
+  closeD($('bdlg')); st.dirty = false; setS(nS); fillForm();
+  toast(st.M.bad ? st.M.miss.map(mName).join(', ') + ' limiti eksik; Ayarlar › Gelişmiş bölümünden gir.' : 'Yeni dönem başladı; günlük hedef ' + m3(tg));
+});
+
+/* settings */
+const limFields = (S, reset) => {
+  const box = $('s-lims'), keep = {};
+  if (!reset) box.querySelectorAll('input').forEach(i => { keep[i.dataset.k] = i.value; });
+  const a = fromIn($('s-st').value), b = fromIn($('s-et').value), ks = [];
+  if (isFinite(a) && isFinite(b) && b > a && b - a <= 62 * D) for (let t = sod(a); t < sod(b); t += D) { const k = dk(t).slice(0, 7); if (!ks.includes(k)) ks.push(k); }
+  box.replaceChildren();
+  for (const k of ks) {
+    const id = 's-l-' + k, tv = tlim(S, k), own = okn(S.lim[k], 1, 1e5) && !(okn(tv, 1, 1e5) && Math.abs(S.lim[k] - tv) < 0.005), cur = limOf(S, k);
+    const v = k in keep ? keep[k] : okn(cur, 1, 1e5) ? inp(cur) : '';
+    const i = el('input', { id, inputmode: 'decimal', autocomplete: 'off' }); i.dataset.k = k; i.value = v;
+    const hint = !okn(tv, 1, 1e5) ? 'Bu ayın limitini gir.' : own ? 'BOTAŞ tablosunda ' + nf(tv, 2) + '; senin yazdığın kullanılıyor. Kutuyu boşaltırsan tabloya döner.' : 'BOTAŞ tablosu, ' + S.il + '.';
+    box.append(el('div', { class: 'fld' }, el('label', { for: id }, mName(k) + ' ' + k.slice(0, 4) + ' limiti (Sm³)'), i, el('span', { class: 'hint' }, hint)));
+  }
+};
+const ADVNOTE = 'Limitler BOTAŞ’ın il tablosundan kendiliğinden gelir (Kasım ve Aralık için 30 Ekim 2026 güncellemesi). BOTAŞ değiştirirse buradan düzeltebilirsin. Fiyatlar Denizli (Enerya) faturasına göre; ilinde farklıysa faturandaki birim fiyatları yaz.';
+const fillForm = () => {
+  const S = st.S;
+  ilOpts($('s-il')); $('s-il').value = S.il;
+  $('s-ser').value = S.ser || ''; $('s-rt').value = rtStr(S.rt);
+  $('s-st').value = toIn(S.st); $('s-et').value = toIn(S.et); $('s-sv').value = inp(S.sv); $('s-f').value = inp(S.f); $('s-tg').value = inp(S.tg); $('s-k1').value = inp(S.k1); $('s-k2').value = inp(S.k2); $('s-kdv').value = inp(S.kdv);
+  $('advNote').textContent = ADVNOTE;
+  limFields(S, true); $('serr').textContent = ''; st.dirty = false;
+};
+$('sf').addEventListener('input', () => { st.dirty = true; });
+$('s-st').addEventListener('change', () => limFields(st.S));
+$('s-et').addEventListener('change', () => limFields(st.S));
+$('sf').addEventListener('submit', e => {
+  e.preventDefault();
+  const a = fromIn($('s-st').value), b = fromIn($('s-et').value), sv = numIdx($('s-sv').value), f = num($('s-f').value), tg = num($('s-tg').value), k1 = num($('s-k1').value), k2 = num($('s-k2').value), kdv = num($('s-kdv').value);
+  const ser = $('s-ser').value.trim().replace(/\s/g, ''), rtm = /^(\d{1,2}):(\d{2})/.exec($('s-rt').value || ''), rt = rtm ? +rtm[1] * 60 + +rtm[2] : NaN;
+  const lim = Object.assign({}, st.S.lim); let miss = false;
+  $('s-lims').querySelectorAll('input').forEach(i => {
+    const k = i.dataset.k, v = num(i.value), tv = tlim(st.S, k);
+    if (!i.value.trim() && okn(tv, 1, 1e5)) { delete lim[k]; return; }
+    if (!okn(v, 1, 1e5)) { miss = true; return; }
+    if (okn(tv, 1, 1e5) && Math.abs(v - tv) < 0.005) delete lim[k]; else lim[k] = v;
+  });
+  const adv = miss || !okn(f, 0.8, 1.3) || !okn(tg, 0.1, 100) || !okn(k1, 0.01, 1000) || !okn(k2, 0.01, 1000) || !okn(kdv, 0, 100);
+  const err = ser && !/^[0-9A-Za-z-]{3,24}$/.test(ser) ? 'Seri no sadece rakam ve harf olmalı.' : !okn(rt, 0, 1439) ? 'Okuma saatini seç, ör. 21:00.' : !isFinite(a) || !isFinite(b) ? 'Tarih ve saatleri kontrol et.' : b < a + D ? 'Sonraki okuma, fatura okumasından en az bir gün sonra olmalı.' : b > a + 62 * D ? 'Dönem en fazla 62 gün olabilir.' : !okn(sv, 0, 1e7) ? 'Son endeksi rakamla yaz, ör. 12345.' : miss ? 'Gelişmiş bölümünde her ay için limit gir.' : !okn(f, 0.8, 1.3) ? 'Katsayı 0,8 ile 1,3 arasında olmalı.' : !okn(tg, 0.1, 100) ? 'Günlük hedefi rakamla yaz, ör. 8.' : !okn(k1, 0.01, 1000) || !okn(k2, 0.01, 1000) ? 'Birim fiyatları kontrol et.' : !okn(kdv, 0, 100) ? 'KDV 0 ile 100 arasında olmalı.' : '';
+  $('serr').textContent = err;
+  if (err) { if (adv) $('adv').open = true; return; }
+  const rtCh = rt !== st.S.rt;
+  st.dirty = false; setS(Object.assign(clone(st.S), { st: a, sv, et: b, lim, f, tg, k1, k2, kdv, ser, rt })); fillForm();
+  toast(rtCh && lsGet('gt-rem') ? 'Kaydedildi. Okuma saatin değişti; takvim hatırlatıcısını yeniden ekle.' : 'Ayarlar kaydedildi');
+});
+$('sreset').addEventListener('click', () => ask('Varsayılanlara dönülsün mü?', 'Limitler BOTAŞ tablosuna, günlük hedef ve fiyatlar varsayılana döner. Okumaların, dönem bilgilerin ve faturaların silinmez.', 'Dön', () => {
+  const S = cleanS(Object.assign(clone(st.S), { lim: {}, f: DEF.f, k1: DEF.k1, k2: DEF.k2, kdv: DEF.kdv })); S.tg = autoTg(S);
+  setS(S); fillForm(); toast('Varsayılan ayarlar yüklendi');
+}));
+$('s-il').addEventListener('change', () => {
+  const il = $('s-il').value;
+  if (!PROV[il] || il === st.S.il) return;
+  const S = cleanS(Object.assign(clone(st.S), { il, lim: {} })); S.tg = autoTg(S);
+  wx = null; lsDel(WXK); st.S = S; wxApply(); setS(S); fillForm(); wxFetch(true);
+  toast(il + ' seçildi; limitler ve hava buna göre.');
+});
+
+/* ---- first run: ask only what the app needs ---- */
+const ilOpts = sel => { if (sel.options.length > 1) return; for (const n of Object.keys(PROV)) sel.append(el('option', { value: n }, n)); };
+const enterSetup = () => {
+  if (st.view === 'kur') return;
+  st.view = 'kur';
+  for (const k in views) $(views[k]).hidden = true;
+  $('v-kur').hidden = false; document.body.classList.add('setup');
+  ilOpts($('k-il')); $('k-st').max = dk(Date.now()); $('k-err').textContent = '';
+  window.scrollTo(0, 0);
+};
+const leaveSetup = () => { document.body.classList.remove('setup'); $('v-kur').hidden = true; show('takip'); };
+$('kf').addEventListener('submit', e => {
+  e.preventDefault();
+  const il = $('k-il').value, thR = document.querySelector('input[name=th3]:checked'), ds = $('k-st').value, sv = numIdx($('k-sv').value);
+  const rtm = /^(\d{1,2}):(\d{2})/.exec($('k-rt').value || ''), rt = rtm ? +rtm[1] * 60 + +rtm[2] : NaN;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ds || ''), now = Date.now(), today = dk(now);
+  const t = !m ? NaN : ds === today ? now - now % 6e4 : Date.UTC(+m[1], +m[2] - 1, +m[3], 12) - TZ;
+  const err = !PROV[il] ? 'İlini seç.' : !thR ? 'Evinde oda termostatı olup olmadığını seç.' : !isFinite(t) ? 'Son okuma tarihini seç.' : ds > today ? 'İleri bir tarih seçilemez.' : t < now - 45 * D ? 'Bu tarih eski görünüyor. En son faturandaki okuma tarihini gir; faturan yanında değilse bugünü seç.' : !okn(sv, 0, 1e7) ? 'Son endeksi rakamla yaz, ör. 12345.' : !okn(rt, 0, 1439) ? 'Okuma saatini seç, ör. 21:00.' : '';
+  $('k-err').textContent = err;
+  if (err) return;
+  const S = cleanS(Object.assign(clone(DEF), { il, th: thR.value, st: t, sv, et: addMonth(t), rt }));
+  S.tg = autoTg(S);
+  wx = null; lsDel(WXK); st.S = S; wxApply();
+  setS(S); wxFetch(true);
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); } catch (e2) { }
+  st.helpChecked = false; onReady();
+});
+$('k-imp').addEventListener('click', () => $('bkFile').click());
+$('kf').addEventListener('input', () => { $('k-err').textContent = ''; });
+
+/* ---- daily reminder in the phone's own calendar ---- */
+const icsT = t => { const d = new Date(t + TZ); return '' + d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + '00'; };
+const nextRead = () => { let t = sod(Date.now()) + st.S.rt * 6e4; if (t < Date.now() + 2 * 6e4) t += D; return t; };
+const appUrl = () => location.href.split('#')[0].split('?')[0];
+const icsEsc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+const fold = line => { const enc = new TextEncoder(); let out = '', cur = '', n = 0; for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 75) { out += cur + '\r\n '; cur = ''; n = 1; } cur += ch; n += b; } return out + cur; };
+const makeIcs = () => {
+  const t = nextRead(), url = appUrl();
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Gaz Takip//TR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VTIMEZONE', 'TZID:Europe/Istanbul', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0300', 'TZOFFSETTO:+0300', 'TZNAME:+03', 'END:STANDARD', 'END:VTIMEZONE',
+    'BEGIN:VEVENT', 'UID:gaz-takip-' + Date.now().toString(36) + '@gaz-takip', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
+    'DTSTART;TZID=Europe/Istanbul:' + icsT(t), 'DURATION:PT10M', 'RRULE:FREQ=DAILY', 'SUMMARY:' + icsEsc('Gaz sayacını oku'),
+    'DESCRIPTION:' + icsEsc('Sayaçtaki rakamı Gaz Takip uygulamasına gir: ' + url), 'URL:' + url, 'TRANSP:TRANSPARENT',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc('Gaz sayacını oku'), 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
+};
+const gcalUrl = () => { const t = nextRead(); return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Gaz sayacını oku') + '&dates=' + icsT(t) + '/' + icsT(t + 10 * 6e4) + '&ctz=Europe%2FIstanbul&recur=' + encodeURIComponent('RRULE:FREQ=DAILY') + '&details=' + encodeURIComponent('Sayaçtaki rakamı Gaz Takip uygulamasına gir: ' + appUrl()); };
+const saveFile = (name, text, type) => { const b = new Blob([text], { type }), u = URL.createObjectURL(b), a = el('a', { href: u, download: name }); a.style.display = 'none'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); };
+const addIcs = () => { saveFile('gaz-sayaci-hatirlatici.ics', makeIcs(), 'text/calendar;charset=utf-8'); lsSet('gt-rem', String(Date.now())); render(); toast('Takvim dosyası indi. Açıp “Ekle”ye bas; her gün ' + rtStr(st.S.rt) + '’de hatırlatır.'); };
+const onGc = () => { lsSet('gt-rem', String(Date.now())); setTimeout(render, 300); };
+for (const id of ['remIcs', 'kc-ics']) $(id).addEventListener('click', addIcs);
+for (const id of ['remGc', 'kc-gc']) $(id).addEventListener('click', onGc);
+
+/* ---- install to the home screen ---- */
+let bip = null;
+const isStandalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); bip = e; if (st.ready) render(); });
+addEventListener('appinstalled', () => { bip = null; lsSet('gt-inst', '1'); render(); toast('Gaz Takip ana ekrana eklendi'); });
+const doInstall = async () => { if (!bip) return; const p = bip; bip = null; try { p.prompt(); const r = await p.userChoice; if (r && r.outcome === 'accepted') lsSet('gt-inst', '1'); } catch (e) { } render(); };
+for (const id of ['inB', 'kc-inB']) $(id).addEventListener('click', doInstall);
+const instText = () => isStandalone() || lsGet('gt-inst') ? 'Uygulama bu telefonda yüklü; simgesinden açabilirsin, internetsiz de çalışır.' : bip ? 'Ana ekrana ekle; simgesinden açılsın ve internetsiz de çalışsın.' : isIOS ? 'Safari’de alttaki Paylaş düğmesine (kare ve yukarı ok) bas, sonra “Ana Ekrana Ekle”yi seç.' : 'Tarayıcının menüsünden (⋮) “Ana ekrana ekle” ya da “Uygulamayı yükle”yi seç.';
+
+/* ---- backup: one small file the user keeps ---- */
+const bkObj = () => ({ app: 'gaz-takip', v: 1, at: Date.now(), S: st.S, R: st.R, done: st.done });
+const bkName = ext => 'gaz-takip-yedek-' + dk(Date.now()) + ext;
+const bkMark = () => { lsSet('gt-bk', String(Date.now())); render(); };
+const shareOK = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.txt', { type: 'text/plain' })] })); } catch (e) { return false; } };
+$('bkDl').addEventListener('click', () => { saveFile(bkName('.json'), JSON.stringify(bkObj()), 'application/json'); bkMark(); toast('Yedek dosyası indirildi (İndirilenler)'); });
+$('bkSh').addEventListener('click', async () => { try { await navigator.share({ files: [new File([JSON.stringify(bkObj())], bkName('.txt'), { type: 'text/plain' })], title: 'Gaz Takip yedeği' }); bkMark(); } catch (e) { if (!e || e.name !== 'AbortError') toast('Gönderilemedi; “Yedeği indir”i dene'); } });
+$('bkUp').addEventListener('click', () => $('bkFile').click());
+const applyBackup = o => {
+  const S = cleanS(o.S), R = cleanR(o.R), done = cleanDone(o.done);
+  if (!wx || S.il !== wx.il) { wx = null; lsDel(WXK); }
+  st.S = S; st.R = R; st.done = done; st.sel = null; st.dirty = false; st.helpChecked = true; lsSet('gt-help', '1');
+  wxApply(); saveLocal(); render();
+  if (isSet(st.S)) { wxFetch(true); toast('Yedek yüklendi: ' + R.length + ' okuma'); }
+  else toast('Yedekte dönem bilgisi eksik; kurulumu tamamla');
+};
+$('bkFile').addEventListener('change', async () => {
+  const f = $('bkFile').files && $('bkFile').files[0]; $('bkFile').value = '';
+  if (!f) return;
+  let o = null; try { o = JSON.parse(await f.text()); } catch (e) { }
+  if (!o || o.app !== 'gaz-takip' || !o.S || typeof o.S !== 'object') { toast('Bu dosya Gaz Takip yedeği değil'); return; }
+  const n = Array.isArray(o.R) ? o.R.filter(okR).length : 0, has = isSet(st.S) && (st.R.length > 0 || (st.S.past || []).length > 0);
+  if (!has) { applyBackup(o); return; }
+  ask('Yedek yüklensin mi?', 'Bu telefondaki okumaların ve ayarların yerine yedektekiler gelir (' + n + ' okuma' + (okn(o.at, 1.5e12, 2.5e12) ? ', ' + fDT.format(o.at) + ' tarihli' : '') + ').', 'Yükle', () => applyBackup(o));
+});
+$('wipe').addEventListener('click', () => ask('Tüm veriler silinsin mi?', 'Okumaların, ayarların ve görevlerin bu telefondan silinir. Önce yedek almak istersen Vazgeç’e bas.', 'Sil', () => {
+  for (const k of [LK, WXK, 'gt-help', 'gt-kur', 'gt-rem', 'gt-bk']) lsDel(k);
+  wx = null; st.S = clone(DEF); st.R = []; st.done = {}; st.sel = null; st.helpChecked = false; st.dirty = false;
+  wxApply(); $('kf').reset();
+  render(); toast('Tüm veriler silindi');
+}));
+
+/* ---- setup card on the main screen, install and reminder texts, backup status ---- */
+$('kcX').addEventListener('click', () => { lsSet('gt-kur', '1'); render(); });
+const renderExtras = () => {
+  const S = st.S, inst = isStandalone() || !!lsGet('gt-inst'), rem = !!lsGet('gt-rem'), it = instText(), gc = gcalUrl();
+  $('remGc').href = gc; $('kc-gc').href = gc;
+  $('inT').textContent = it; $('inB').hidden = !bip || inst;
+  $('remT').textContent = 'Her gün ' + rtStr(S.rt) + '’de telefonunun takvimi “Gaz sayacını oku” diye hatırlatsın.' + (rem ? ' Daha önce ekledin; okuma saatini değiştirirsen yenisini ekleyip eskisini takvimden sil.' : '');
+  const lb = +lsGet('gt-bk') || 0;
+  $('bkT').textContent = lb ? 'Son yedek: ' + fDT.format(lb) + '.' : st.R.length >= 5 ? 'Henüz yedek almadın. Ayda bir yedek almak iyi olur.' : 'Henüz yedek almadın.';
+  $('bkSh').hidden = !shareOK();
+  const ml = [], d0 = new Date(Date.now() + TZ);
+  for (let i = 0; i < 6; i++) { const m0 = d0.getUTCMonth() + i, k = (d0.getUTCFullYear() + Math.floor(m0 / 12)) + '-' + pad(m0 % 12 + 1); ml.push(mName(k) + ' ' + nf(limOf(S, k), 2)); }
+  $('howLim').textContent = S.il + ' için aylık limitler (BOTAŞ il tablosu, Sm³): ' + ml.join(', ') + '. Kasım ve Aralık, BOTAŞ’ın 30 Ekim 2026 güncellemesinden. BOTAŞ yeniden değiştirirse Gelişmiş bölümünden düzeltebilirsin.';
+  const kc = $('kurC'), hide = !!lsGet('gt-kur') || (inst && rem);
+  kc.hidden = hide;
+  if (!hide) {
+    $('kch').textContent = inst || rem ? 'Bir adım kaldı' : 'Kurulumu tamamla';
+    $('kc-in').hidden = inst; $('kc-inT').textContent = it; $('kc-inB').hidden = !bip;
+    $('kc-rem').classList.toggle('done', rem);
+    $('kc-remT').textContent = rem ? 'Takvime ekledin. Hatırlatma gelmezse yeniden ekleyebilirsin.' : 'Her gün ' + rtStr(S.rt) + '’de telefonunun takvimi hatırlatsın.';
+  }
+};
+
+boot();
+setInterval(() => { if (!st.ready) return; render(); if (isSet(st.S)) wxFetch(); }, 5 * 6e4);
+}
+</script>
+</body>
+</html>
