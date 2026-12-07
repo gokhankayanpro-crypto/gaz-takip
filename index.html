@@ -359,9 +359,7 @@ th{font-weight:600;color:var(--mut)}
    <div id="s-lims"></div>
    <div class="fld"><label for="s-f">Dönüşüm katsayısı (Sm³ / m³)</label><input id="s-f" inputmode="decimal" autocomplete="off"><span class="hint">Faturada hem m³ hem Sm³ yazar: Sm³ ÷ m³. Genelde 1,02 civarıdır.</span></div>
    <div class="fld"><label for="s-tg">Günlük hedefin (m³)</label><input id="s-tg" inputmode="decimal" autocomplete="off"><span class="hint">Limitin biraz altında tut: okuma günü ve gazın ısıl değeri oynayabilir.</span></div>
-   <div class="fld"><label for="s-k1">1. kademe (TL / Sm³, KDV hariç)</label><input id="s-k1" inputmode="decimal" autocomplete="off"></div>
-   <div class="fld"><label for="s-k2">2. kademe (TL / Sm³, KDV hariç)</label><input id="s-k2" inputmode="decimal" autocomplete="off"></div>
-   <div class="fld"><label for="s-kdv">KDV (%)</label><input id="s-kdv" inputmode="decimal" autocomplete="off"></div>
+   <div class="fld"><label for="s-k1">1. kademe birim fiyatın (TL / Sm³, KDV hariç)</label><input id="s-k1" inputmode="decimal" autocomplete="off"><span class="hint" id="s-k1h"></span></div>
   </details>
   <p class="err" id="serr" role="alert" style="margin-top:12px"></p>
   <div class="btns"><button class="btn pri" type="submit">Kaydet</button><button class="btn" type="button" id="sreset">Varsayılanlara dön</button></div>
@@ -385,6 +383,7 @@ th{font-weight:600;color:var(--mut)}
     <li>Sayaçtaki m³, faturadaki Sm³’e katsayıyla çevrilir (genelde 1,02).</li>
     <li>Plan, hedef toplamını günlere hava sıcaklığına göre dağıtır: soğuk güne daha çok, ılık güne daha az pay düşer. Önümüzdeki 16 gün için hava tahmini, sonrası için ilinin aylık normalleri kullanılır.</li>
     <li>Sonraki okuma hedefi, kalan hedefini kalan günlere aynı kuralla böler ve her okumada yeniden hesaplanır.</li>
+    <li id="howSrc"></li>
     <li>Hava verisi: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Uygulama internete yalnızca hava için bağlanır; okumaların hiçbir yere gönderilmez.</li>
    </ul>
   </details>
@@ -518,7 +517,7 @@ dialog h2{font:700 26px/1.1 "Barlow Condensed",Barlow,sans-serif}
   <div class="fld" id="b-stf"><label for="b-st">İlk okuma tarihi ve saati</label><input id="b-st" type="datetime-local"></div>
   <div class="fld"><label for="b-v">Son endeks (m³)</label><input id="b-v" inputmode="decimal" autocomplete="off"></div>
   <div class="fld"><label for="b-t" id="b-tlab">Okuma tarihi ve saati</label><input id="b-t" type="datetime-local"></div>
-  <div class="fld"><label for="b-tl">Fatura tutarı (TL, isteğe bağlı)</label><input id="b-tl" inputmode="decimal" autocomplete="off"></div>
+  <div class="fld"><label for="b-tl">Fatura tutarı (TL)</label><input id="b-tl" inputmode="decimal" autocomplete="off"><span class="hint">İsteğe bağlı. Yazarsan fiyat hesabı senin iline göre düzelir.</span></div>
   <p class="err" id="b-err" role="alert" style="margin-top:10px"></p>
   <div class="acts"><button type="button" class="btn" id="b-c">Vazgeç</button><button type="submit" class="btn pri" id="b-s">Yeni dönemi başlat</button></div>
  </form>
@@ -647,7 +646,7 @@ const PROV = {
 'Yozgat':[39.82,34.81,[272.07,289.4,267.31,242.17,128.57,53.88,32.53,27.62,25.67,33.78,352.87,481.86]],
 'Zonguldak':[41.46,31.8,[254.75,287.63,288.68,205.73,145.65,54.23,22.56,27.58,23.68,41.91,150.5,243.51]]
 };
-const DEF = { il: '', st: null, sv: null, et: null, lim: {}, f: 1.02, tg: 8, k1: 13.907, k2: 21.205, kdv: 20, ser: '', rt: 1260, th: 'normal', past: [], pv: 3 };
+const DEF = { il: '', st: null, sv: null, et: null, lim: {}, f: 1.02, tg: 8, k1: 13.907, k2: 21.205, kdv: 20, fee: null, feeSrc: null, feeAt: null, ser: '', rt: 1260, th: 'normal', past: [], pv: 3 };
 let FCX = {}, wxUpd = 0;
 const NORM_DZ = { 1: 6, 2: 7.2, 3: 10.3, 4: 14.8, 5: 19.7, 6: 24.4, 7: 27.5, 8: 27.1, 9: 22.7, 10: 17.1, 11: 11.7, 12: 7.7 };
 let NORM = NORM_DZ, normSrc = 'mgm';
@@ -675,7 +674,7 @@ const dim = k => new Date(Date.UTC(+k.slice(0, 4), +k.slice(5, 7), 0)).getUTCDat
 const mName = k => MN[+k.slice(5, 7) - 1];
 const okn = (x, lo, hi) => typeof x === 'number' && isFinite(x) && x >= lo && x <= hi;
 const okR = r => !!r && okn(r.v, 0, 1e7) && okn(r.t, 1.5e12, 2.5e12);
-const tlim = (S, k) => { const p = PROV[S.il]; return p ? p[2][+k.slice(5, 7) - 1] : NaN; };
+const tlim = (S, k) => { const L = TAR.limit || {}, y = L.ym && L.ym[k]; if (y && okn(y[S.il], 1, 1e5)) return y[S.il]; const a = L.ay && L.ay[S.il]; return a ? a[+k.slice(5, 7) - 1] : NaN; };
 const limOf = (S, k) => okn(S.lim[k], 1, 1e5) ? S.lim[k] : tlim(S, k);
 const dl = (S, k) => { const v = limOf(S, k); return okn(v, 1, 1e5) ? Math.round(v / dim(k) * 100) / 100 : NaN; };
 
@@ -713,6 +712,7 @@ const okP = p => !!p && okn(p.st, 1.5e12, 2.5e12) && okn(p.et, 1.5e12, 2.5e12) &
 const cleanS = o => {
   const S = clone(DEF); if (!o || typeof o !== 'object') return S;
   if (typeof o.il === 'string' && PROV[o.il]) S.il = o.il;
+  if (okn(o.fee, -5, 30)) S.fee = o.fee; if (o.feeSrc === 'fatura' || o.feeSrc === 'elle') S.feeSrc = o.feeSrc; if (okn(o.feeAt, 1.5e12, 2.5e12)) S.feeAt = o.feeAt;
   if (okn(o.st, 1.5e12, 2.5e12)) S.st = o.st;
   if (okn(o.et, 1.5e12, 2.5e12)) S.et = o.et;
   for (const [k, lo, hi] of [['sv', 0, 1e7], ['f', 0.8, 1.3], ['tg', 0.1, 100], ['k1', 0.01, 1000], ['k2', 0.01, 1000], ['kdv', 0, 100], ['rt', 0, 1439]]) if (okn(o[k], lo, hi)) S[k] = o[k];
@@ -733,11 +733,13 @@ const cleanDone = o => { const d = {}; if (o && typeof o === 'object') for (cons
 const st = { S: clone(DEF), R: [], done: {}, mode: 'load', ready: false, slow: false, err: '', lsOK: true, view: 'takip', sel: null, dirty: false, M: null };
 
 /* ---- model: limits, weather-shaped plan, bill ---- */
-const build = (S, R, now) => {
+const build = (S, R, now, Fo) => {
   const t0 = S.st, t1 = S.et, v0 = S.sv;
   const M = { t0, t1, v0, now, months: [], cnt: {} };
   for (let t = sod(t0); t < sod(t1); t += D) { const k = dk(t).slice(0, 7); if (!M.cnt[k]) { M.cnt[k] = 0; M.months.push(k); } M.cnt[k]++; }
   M.dc = M.months.reduce((a, k) => a + M.cnt[k], 0);
+  const Fx = Fo == null ? feeOf(S) : Fo; M.kdv = TAR.kdv; M.pk1 = {}; M.pk2 = {};
+  for (let t = sod(t0); t < sod(t1); t += D) { const k = dk(t).slice(0, 7), w = Wat(t + 12 * H); M.pk1[k] = (M.pk1[k] || 0) + (w.k1 + Fx) / M.cnt[k]; M.pk2[k] = (M.pk2[k] || 0) + (w.k2 + Fx) / M.cnt[k]; }
   const have = M.months.filter(k => isFinite(dl(S, k)));
   M.miss = M.months.filter(k => !have.includes(k));
   if (!have.length || M.miss.length || M.dc < 1) { M.bad = true; return M; }
@@ -748,9 +750,9 @@ const build = (S, R, now) => {
   const fr = t => W(t0, Math.min(Math.max(t, t0), t1)) / M.Wt;
   M.planAt = t => M.TT * fr(t);
   M.limAt = t => M.LT * fr(t);
-  M.bill = sm => { const pd = sm / M.dc; let c = 0; for (const k of M.months) c += sm * M.cnt[k] / M.dc * (pd > dl(S, k) + 1e-9 ? S.k2 : S.k1); return c * (1 + S.kdv / 100); };
+  M.bill = sm => { const pd = sm / M.dc; let c = 0; for (const k of M.months) c += sm * M.cnt[k] / M.dc * (pd > dl(S, k) + 1e-9 ? M.pk2[k] : M.pk1[k]); return c * (1 + M.kdv / 100); };
   M.bind = have.filter(k => Math.abs(dl(S, k) - M.pdS) < 1e-9);
-  M.cliff = M.bind.reduce((a, k) => a + M.LTS * M.cnt[k] / M.dc, 0) * (S.k2 - S.k1) * (1 + S.kdv / 100);
+  M.cliff = M.bind.reduce((a, k) => a + M.LTS * M.cnt[k] / M.dc * (M.pk2[k] - M.pk1[k]), 0) * (1 + M.kdv / 100);
   M.billLim = M.bill(M.LTS);
   M.pts = [{ t: t0, v: v0, start: 1 }].concat(R.filter(r => r.t > t0 && r.t <= t1));
   const L = M.L = M.pts[M.pts.length - 1];
@@ -1036,7 +1038,7 @@ const renderHist = M => {
     if (p.st >= TIERED) { try { const Mp = build(Object.assign(clone(S), { st: p.st, et: p.et, sv: p.sv }), [], p.et); if (!Mp.bad) est = Mp.bill((p.ev - p.sv) * S.f); } catch (e) { } }
     const sub = (p.tl != null ? 'fatura ' + tl(p.tl) : '') + (isFinite(est) ? (p.tl != null ? ', ' : '') + 'hesap ' + tl(est) : '');
     const del = el('button', { class: 'ib', type: 'button', 'aria-label': 'Faturayı sil: ' + fDM.format(p.st) + ' – ' + fDM.format(p.et) }); del.innerHTML = IC.trash;
-    del.addEventListener('click', () => { const S2 = clone(st.S); S2.past = (S2.past || []).filter(x => !(x.st === p.st && x.et === p.et)); setS(S2); toast('Fatura silindi', 'Geri al', () => { const S3 = clone(st.S); S3.past = (S3.past || []).concat([p]).sort((a, b) => a.st - b.st); setS(S3); }); });
+    del.addEventListener('click', () => { const S2 = clone(st.S); S2.past = (S2.past || []).filter(x => !(x.st === p.st && x.et === p.et)); setS(recal(S2)); toast('Fatura silindi', 'Geri al', () => { const S3 = clone(st.S); S3.past = (S3.past || []).concat([p]).sort((a, b) => a.st - b.st); setS(recal(S3)); }); });
     pl.append(el('li', { class: 'li' }, el('div', { class: 'rowb' }, el('div', null, el('p', { class: 'd' }, fDMY.format(p.st) + ' – ' + fDM.format(p.et)), el('p', { class: 't' }, el('span', null, nf(p.sv, decOf(p.sv)) + ' → ' + nf(p.ev, decOf(p.ev))))), el('div', { class: 'v' }, m3(p.ev - p.sv), sub ? el('p', { class: 'r' }, sub) : null)), del));
   }
 };
@@ -1066,6 +1068,7 @@ const renderKV = M => {
   const kv = $('kv'), S = st.S; kv.replaceChildren();
   if (M.bad) { kv.append(el('dt', null, 'Eksik'), el('dd', null, M.miss.map(mName).join(', ') + ' limiti')); return; }
   const rows = [['Günlük limit (' + M.bind.map(mName).join(', ') + ')', nf(M.pd, 2) + ' m³ (' + nf(M.pdS, 2) + ' Sm³)'], ['Dönem limiti', m3(M.LT)], ['Hedefle dönem toplamı', m3(M.TT)], ['Gün dağılımı', M.months.map(k => mName(k) + ' ' + M.cnt[k]).join(', ') + ' gün'], ['1 m³ fiyatı, KDV dahil', tl(S.f * S.k1 * (1 + S.kdv / 100)).replace(' TL', '') + ' / ' + tl(S.f * S.k2 * (1 + S.kdv / 100))], ['Limitte fatura', tl(M.billLim)], ['Limit aşılırsa ek', '+' + tl(M.cliff)]];
+  rows.push(...priceRows());
   for (const [a, b] of rows) kv.append(el('dt', null, a), el('dd', null, b));
 };
 
@@ -1087,10 +1090,11 @@ const renderSync = () => {
 const render = () => {
   if (!isSet(st.S)) { enterSetup(); renderSync(); return; }
   if (st.view === 'kur') leaveSetup();
+  Object.assign(st.S, pricesAt(st.S, Date.now()));
   const M = build(st.S, st.R, Date.now()); st.M = M;
   $('v-takip').classList.toggle('isbad', !!M.bad);
   renderTop(M); renderBill(M); renderWeek(M); renderWhatIf(M); renderChart(M); renderWx(M); renderLastYear(M); renderHist(M); renderTasks(); renderKV(M); renderHelp(M); renderSync(); renderExtras();
-  const bt = st.err || (st.slow ? 'Veriler henüz gelmedi; bağlantını kontrol et. Gösterilenler eski olabilir.' : '');
+  const bt = st.err || staleText();
   $('ban').hidden = !bt; $('ban').textContent = bt;
   if (st.view === 'ayar' && !st.dirty) fillForm();
 };
@@ -1135,6 +1139,74 @@ const delR = async r => {
 };
 const setS = S => { st.S = cleanS(S); st.sel = null; saveLocal(); render(); };
 const saveDone = () => saveLocal();
+
+/* ---- prices and limits: a small data file on the app's own site, checked daily against BOTAŞ ----
+   price per Sm³ (VAT excluded) = BOTAŞ wholesale price for the tier + the user's local add-on
+   (distribution company's system usage fee and ÖTV). The add-on is worked out from the user's own bill. */
+const TAR0 = { surum: 1, kontrol: '2026-12-07', fiyat: [{ bas: '2026-04-04', k1: 10.625, k2: 18 }], kdv: 20,
+  fark: { varsayilan: 3.7, iller: { Denizli: 3.28, Ankara: 3.84, 'İstanbul': 4.28 } },
+  limit: { ay: Object.fromEntries(Object.entries(PROV).map(([n, p]) => [n, p[2]])), ym: {} } };
+const TK = 'gt-tarife';
+let TAR = TAR0, tarAt = 0, tarBusy = false;
+const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
+const okTar = o => {
+  try {
+    if (!o || typeof o !== 'object' || !isDay(o.kontrol) || !Array.isArray(o.fiyat) || !o.fiyat.length || !okn(o.kdv, 0, 50)) return false;
+    let prev = '';
+    for (const x of o.fiyat) { if (!x || !isDay(x.bas) || x.bas <= prev || !okn(x.k1, 1, 500) || !okn(x.k2, x.k1, 1000)) return false; prev = x.bas; }
+    if (!o.fark || !okn(o.fark.varsayilan, 0, 30)) return false;
+    if (o.fark.iller) for (const n in o.fark.iller) if (!PROV[n] || !okn(o.fark.iller[n], 0, 30)) return false;
+    const L = o.limit; if (!L || !L.ay) return false;
+    for (const n of Object.keys(PROV)) { const a = L.ay[n]; if (!Array.isArray(a) || a.length !== 12 || !a.every(v => okn(v, 1, 3000))) return false; }
+    if (L.ym) for (const k in L.ym) { if (!/^\d{4}-\d{2}$/.test(k) || !L.ym[k] || typeof L.ym[k] !== 'object') return false; for (const n in L.ym[k]) if (!PROV[n] || !okn(L.ym[k][n], 1, 3000)) return false; }
+    return true;
+  } catch (e) { return false; }
+};
+const dayMs = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10), 12) - TZ;
+const Wat = t => { const ds = dk(t); let w = TAR.fiyat[0]; for (const x of TAR.fiyat) if (x.bas <= ds) w = x; return w; };
+const feeDef = il => { const f = TAR.fark || {}; return f.iller && okn(f.iller[il], 0, 30) ? f.iller[il] : okn(f.varsayilan, 0, 30) ? f.varsayilan : 3.7; };
+const feeOf = S => okn(S.fee, -5, 30) ? S.fee : feeDef(S.il);
+const pricesAt = (S, t) => { const w = Wat(t), f = feeOf(S); return { k1: Math.round((w.k1 + f) * 1e4) / 1e4, k2: Math.round((w.k2 + f) * 1e4) / 1e4, kdv: TAR.kdv }; };
+/* the local add-on implied by a bill: (amount without VAT − BOTAŞ part) ÷ Sm³ */
+const feeFromBill = (S, p) => {
+  if (!p || !okn(p.tl, 1, 1e6) || !(p.st >= TIERED)) return NaN;
+  const sm = (p.ev - p.sv) * S.f; if (!(sm >= 5)) return NaN;
+  const Mp = build(Object.assign(clone(S), { st: p.st, et: p.et, sv: p.sv }), [], p.et, 0);
+  if (Mp.bad) return NaN;
+  const F = (p.tl - Mp.bill(sm)) / (1 + Mp.kdv / 100) / sm;
+  return okn(F, 0.3, 12) ? Math.round(F * 1000) / 1000 : NaN;
+};
+const recal = S => {
+  if (S.feeSrc === 'elle') return S;
+  const bills = (S.past || []).filter(p => okn(p.tl, 1, 1e6) && p.st >= TIERED).sort((a, b) => b.et - a.et);
+  for (const p of bills) { const F = feeFromBill(S, p); if (isFinite(F)) { S.fee = F; S.feeSrc = 'fatura'; S.feeAt = p.et; return S; } }
+  S.fee = null; S.feeSrc = null; S.feeAt = null; return S;
+};
+const staleText = () => {
+  const d = (Date.now() - dayMs(TAR.kontrol)) / D;
+  return d > 35 ? 'Fiyat ve limit bilgisi en son ' + fDMY.format(dayMs(TAR.kontrol)) + ' tarihinde kontrol edildi. BOTAŞ o günden sonra değiştirdiyse tahminler şaşabilir; internete bağlanınca kendiliğinden güncellenir.' : '';
+};
+const tarLoad = () => { try { const o = JSON.parse(lsGet(TK) || 'null'); if (o && okTar(o.d) && o.d.kontrol >= TAR0.kontrol) { TAR = o.d; tarAt = o.at || 0; } } catch (e) { } };
+const tarNews = (a, b) => {
+  const m = [], fa = a.fiyat[a.fiyat.length - 1], fb = b.fiyat[b.fiyat.length - 1];
+  if (fa.bas !== fb.bas || fa.k1 !== fb.k1 || fa.k2 !== fb.k2) m.push('BOTAŞ fiyatı ' + fDM.format(dayMs(fb.bas)) + ' itibarıyla ' + nf(fb.k1, 3) + ' / ' + nf(fb.k2, 3) + ' TL');
+  if (JSON.stringify(a.limit) !== JSON.stringify(b.limit)) m.push('il limitleri');
+  if (a.kdv !== b.kdv) m.push('KDV %' + b.kdv);
+  return m;
+};
+const tarFetch = async force => {
+  if (tarBusy || navigator.onLine === false || (!force && Date.now() - tarAt < 6 * H)) return;
+  tarBusy = true;
+  try {
+    const o = await getJSON('veri/tarife.json', 15000);
+    if (!okTar(o) || o.kontrol < TAR0.kontrol) return;
+    const old = TAR, news = tarNews(old, o), changed = JSON.stringify(old) !== JSON.stringify(o);
+    TAR = o; tarAt = Date.now(); lsSet(TK, JSON.stringify({ at: tarAt, d: o }));
+    if (changed) { if (isSet(st.S)) { recal(st.S); saveLocal(); } render(); if (news.length && st.ready && isSet(st.S)) toast('Güncellendi: ' + news.join(', ') + '.'); }
+    else if (st.ready && isSet(st.S)) renderExtras();
+  } catch (e) { }
+  finally { tarBusy = false; }
+};
 
 /* ---- weather: Open-Meteo (free, no account), fetched straight from this phone ---- */
 const WXK = 'gt-wx';
@@ -1212,17 +1284,19 @@ const wxNote = () => {
 const wxCover = (a, b) => { let n = 0, h = 0; for (let t = sod(a); t < b; t += D) { n++; if (FCX[dk(t)]) h++; } return n ? h / n : 0; };
 
 const boot = () => {
-  st.mode = 'local'; loadLocal(); wxLoad(); st.ready = true;
+  st.mode = 'local'; tarLoad(); loadLocal(); wxLoad(); st.ready = true;
+  if (isSet(st.S)) recal(st.S);
   render();
   if (isSet(st.S)) { onReady(); wxFetch(); }
+  tarFetch(true);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
     navigator.serviceWorker.register('sw.js').catch(() => { });
     navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'gt-updated') toast('Uygulamanın yeni sürümü indi.', 'Yenile', () => location.reload()); });
   }
 };
-addEventListener('online', () => { renderSync(); wxFetch(); });
+addEventListener('online', () => { renderSync(); wxFetch(); tarFetch(); });
 addEventListener('offline', () => { renderSync(); if (st.M && !st.M.bad && st.view !== 'kur') $('wxn').textContent = wxNote(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && st.ready) { render(); if (isSet(st.S)) wxFetch(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && st.ready) { render(); if (isSet(st.S)) wxFetch(); tarFetch(); } });
 
 /* ---- interactions ---- */
 let tt = 0;
@@ -1375,7 +1449,7 @@ $('bf').addEventListener('submit', e => {
     $('b-err').textContent = err;
     if (err) return;
     const past = (S.past || []).concat([{ st: s0, et: t, sv, ev: v, tl: tv }]).sort((a, b) => a.st - b.st).slice(-24);
-    closeD($('bdlg')); st.dirty = false; setS(Object.assign(clone(S), { past })); toast('Fatura eklendi');
+    closeD($('bdlg')); st.dirty = false; const pS = recal(Object.assign(clone(S), { past })); setS(pS); toast(tv !== null && pS.feeSrc === 'fatura' ? 'Fatura eklendi; fiyat hesabı faturana göre düzeldi.' : 'Fatura eklendi');
     return;
   }
   const err = !okn(v, 0, 1e7) ? 'Son endeksi rakamla yaz, ör. 12400.' : v >= 1e5 ? endeksErr($('b-v').value) : v < S.sv ? 'Yeni endeks önceki faturadakinden (' + nf(S.sv, decOf(S.sv)) + ') küçük olamaz.' : !isFinite(t) ? 'Okuma tarihini kontrol et.' : t <= S.st + 7 * D ? 'Okuma tarihi önceki fatura okumasından en az bir hafta sonra olmalı.' : t > Date.now() + D ? 'İleri bir tarih seçilemez.' : tv !== null && !okn(tv, 0, 1e6) ? 'Fatura tutarını rakamla yaz.' : '';
@@ -1383,8 +1457,8 @@ $('bf').addEventListener('submit', e => {
   if (err) return;
   const tg = autoTg(cleanS(Object.assign(clone(S), { st: t, sv: v, et: addMonth(t) })));
   const nS = Object.assign(clone(S), { st: t, sv: v, et: addMonth(t), tg, past: (S.past || []).concat([{ st: S.st, et: t, sv: S.sv, ev: v, tl: tv }]).sort((a, b) => a.st - b.st).slice(-24) });
-  closeD($('bdlg')); st.dirty = false; setS(nS); fillForm();
-  toast(st.M.bad ? st.M.miss.map(mName).join(', ') + ' limiti eksik; Ayarlar › Gelişmiş bölümünden gir.' : 'Yeni dönem başladı; günlük hedef ' + m3(tg));
+  recal(nS); closeD($('bdlg')); st.dirty = false; setS(nS); fillForm();
+  toast(st.M.bad ? st.M.miss.map(mName).join(', ') + ' limiti eksik; Ayarlar › Gelişmiş bölümünden gir.' : 'Yeni dönem başladı; günlük hedef ' + m3(tg) + (tv !== null && st.S.feeSrc === 'fatura' ? '. Fiyat hesabı faturana göre düzeldi.' : ''));
 });
 
 /* settings */
@@ -1402,21 +1476,27 @@ const limFields = (S, reset) => {
     box.append(el('div', { class: 'fld' }, el('label', { for: id }, mName(k) + ' ' + k.slice(0, 4) + ' limiti (Sm³)'), i, el('span', { class: 'hint' }, hint)));
   }
 };
-const ADVNOTE = 'Limitler BOTAŞ’ın il tablosundan kendiliğinden gelir (Kasım ve Aralık için 30 Ekim 2026 güncellemesi). BOTAŞ değiştirirse buradan düzeltebilirsin. Fiyatlar Denizli (Enerya) faturasına göre; ilinde farklıysa faturandaki birim fiyatları yaz.';
+const ADVNOTE = 'Limitler BOTAŞ’ın il tablosundan, fiyatlar BOTAŞ tarifesinden kendiliğinden gelir ve her gün kontrol edilir. BOTAŞ yeni tablo ya da zam açıklayınca uygulama kendini günceller; elle değiştirmen gerekmez.';
+const feeSrcText = S => S.feeSrc === 'fatura' ? 'faturandan hesaplandı' : S.feeSrc === 'elle' ? 'senin yazdığın fiyattan' : 'tahmini; tutarı yazılı ilk faturanla düzelir';
 const fillForm = () => {
-  const S = st.S;
+  const S = st.S, now = Date.now(), p = pricesAt(S, now), w = Wat(now);
   ilOpts($('s-il')); $('s-il').value = S.il;
   $('s-ser').value = S.ser || ''; $('s-rt').value = rtStr(S.rt);
-  $('s-st').value = toIn(S.st); $('s-et').value = toIn(S.et); $('s-sv').value = inp(S.sv); $('s-f').value = inp(S.f); $('s-tg').value = inp(S.tg); $('s-k1').value = inp(S.k1); $('s-k2').value = inp(S.k2); $('s-kdv').value = inp(S.kdv);
+  $('s-st').value = toIn(S.st); $('s-et').value = toIn(S.et); $('s-sv').value = inp(S.sv); $('s-f').value = inp(S.f); $('s-tg').value = inp(S.tg); $('s-k1').value = inp(Math.round(p.k1 * 1000) / 1000);
+  $('s-k1h').textContent = '2. kademe: ' + nf(p.k2, 3) + ' TL. İkisi de BOTAŞ fiyatına (' + nf(w.k1, 3) + ' / ' + nf(w.k2, 3) + ' TL) iline özel farkın (' + nf(feeOf(S), 2) + ' TL, ' + feeSrcText(S) + ') eklenerek bulunur. Faturandaki 1. kademe birim fiyat (KDV hariç) farklıysa buraya yaz.';
   $('advNote').textContent = ADVNOTE;
   limFields(S, true); $('serr').textContent = ''; st.dirty = false;
+};
+const priceRows = () => {
+  const S = st.S, w = Wat(Date.now());
+  return [['BOTAŞ fiyatı (KDV hariç)', nf(w.k1, 3) + ' / ' + nf(w.k2, 3) + ' TL'], ['İline özel fark', nf(feeOf(S), 2) + ' TL, ' + (S.feeSrc === 'fatura' ? 'faturandan' : S.feeSrc === 'elle' ? 'elle' : 'tahmini')], ['Fiyat ve limit kontrolü', fDMY.format(dayMs(TAR.kontrol))]];
 };
 $('sf').addEventListener('input', () => { st.dirty = true; });
 $('s-st').addEventListener('change', () => limFields(st.S));
 $('s-et').addEventListener('change', () => limFields(st.S));
 $('sf').addEventListener('submit', e => {
   e.preventDefault();
-  const a = fromIn($('s-st').value), b = fromIn($('s-et').value), sv = numIdx($('s-sv').value), f = num($('s-f').value), tg = num($('s-tg').value), k1 = num($('s-k1').value), k2 = num($('s-k2').value), kdv = num($('s-kdv').value);
+  const a = fromIn($('s-st').value), b = fromIn($('s-et').value), sv = numIdx($('s-sv').value), f = num($('s-f').value), tg = num($('s-tg').value), k1 = num($('s-k1').value), w1 = Wat(Date.now()).k1, k1Now = pricesAt(st.S, Date.now()).k1;
   const ser = $('s-ser').value.trim().replace(/\s/g, ''), rtm = /^(\d{1,2}):(\d{2})/.exec($('s-rt').value || ''), rt = rtm ? +rtm[1] * 60 + +rtm[2] : NaN;
   const lim = Object.assign({}, st.S.lim); let miss = false;
   $('s-lims').querySelectorAll('input').forEach(i => {
@@ -1425,17 +1505,18 @@ $('sf').addEventListener('submit', e => {
     if (!okn(v, 1, 1e5)) { miss = true; return; }
     if (okn(tv, 1, 1e5) && Math.abs(v - tv) < 0.005) delete lim[k]; else lim[k] = v;
   });
-  const adv = miss || !okn(f, 0.8, 1.3) || !okn(tg, 0.1, 100) || !okn(k1, 0.01, 1000) || !okn(k2, 0.01, 1000) || !okn(kdv, 0, 100);
+  const adv = miss || !okn(f, 0.8, 1.3) || !okn(tg, 0.1, 100) || !okn(k1, w1 + 0.01, 1000);
   const fr = isFinite(a) ? st.R.filter(r => r.t > a).sort((x, y) => x.t - y.t)[0] : null;
-  const err = ser && !/^[0-9A-Za-z-]{3,24}$/.test(ser) ? 'Seri no sadece rakam ve harf olmalı.' : !okn(rt, 0, 1439) ? 'Okuma saatini seç, ör. 21:00.' : !isFinite(a) || !isFinite(b) ? 'Tarih ve saatleri kontrol et.' : b < a + D ? 'Sonraki okuma, fatura okumasından en az bir gün sonra olmalı.' : b > a + 62 * D ? 'Dönem en fazla 62 gün olabilir.' : !okn(sv, 0, 1e7) ? 'Son endeksi rakamla yaz, ör. 12345.' : sv >= 1e5 ? endeksErr($('s-sv').value) : fr && sv > fr.v + 0.0005 ? 'Faturadaki son endeks, sonraki okumandan (' + nf(fr.v, decOf(fr.v)) + ') büyük olamaz.' : miss ? 'Gelişmiş bölümünde her ay için limit gir.' : !okn(f, 0.8, 1.3) ? 'Katsayı 0,8 ile 1,3 arasında olmalı.' : !okn(tg, 0.1, 100) ? 'Günlük hedefi rakamla yaz, ör. 8.' : !okn(k1, 0.01, 1000) || !okn(k2, 0.01, 1000) ? 'Birim fiyatları kontrol et.' : !okn(kdv, 0, 100) ? 'KDV 0 ile 100 arasında olmalı.' : '';
+  const err = ser && !/^[0-9A-Za-z-]{3,24}$/.test(ser) ? 'Seri no sadece rakam ve harf olmalı.' : !okn(rt, 0, 1439) ? 'Okuma saatini seç, ör. 21:00.' : !isFinite(a) || !isFinite(b) ? 'Tarih ve saatleri kontrol et.' : b < a + D ? 'Sonraki okuma, fatura okumasından en az bir gün sonra olmalı.' : b > a + 62 * D ? 'Dönem en fazla 62 gün olabilir.' : !okn(sv, 0, 1e7) ? 'Son endeksi rakamla yaz, ör. 12345.' : sv >= 1e5 ? endeksErr($('s-sv').value) : fr && sv > fr.v + 0.0005 ? 'Faturadaki son endeks, sonraki okumandan (' + nf(fr.v, decOf(fr.v)) + ') büyük olamaz.' : miss ? 'Gelişmiş bölümünde her ay için limit gir.' : !okn(f, 0.8, 1.3) ? 'Katsayı 0,8 ile 1,3 arasında olmalı.' : !okn(tg, 0.1, 100) ? 'Günlük hedefi rakamla yaz, ör. 8.' : !isFinite(k1) ? 'Birim fiyatı rakamla yaz.' : k1 <= w1 ? '1. kademe fiyatı BOTAŞ fiyatından (' + nf(w1, 3) + ' TL) yüksek olmalı; KDV hariç birim fiyatı yaz.' : !okn(k1, w1, 1000) ? 'Birim fiyatı kontrol et.' : '';
   $('serr').textContent = err;
   if (err) { if (adv) $('adv').open = true; return; }
-  const rtCh = rt !== st.S.rt;
-  st.dirty = false; setS(Object.assign(clone(st.S), { st: a, sv, et: b, lim, f, tg, k1, k2, kdv, ser, rt })); fillForm();
+  const rtCh = rt !== st.S.rt, nS = Object.assign(clone(st.S), { st: a, sv, et: b, lim, f, tg, ser, rt });
+  if (Math.abs(k1 - k1Now) >= 0.0005) Object.assign(nS, { fee: Math.round((k1 - w1) * 1e4) / 1e4, feeSrc: 'elle', feeAt: Date.now() });
+  st.dirty = false; setS(nS); fillForm();
   toast(rtCh && lsGet('gt-rem') ? 'Kaydedildi. Okuma saatin değişti; takvim hatırlatıcısını yeniden ekle.' : 'Ayarlar kaydedildi');
 });
-$('sreset').addEventListener('click', () => ask('Varsayılanlara dönülsün mü?', 'Limitler BOTAŞ tablosuna, günlük hedef ve fiyatlar varsayılana döner. Okumaların, dönem bilgilerin ve faturaların silinmez.', 'Dön', () => {
-  const S = cleanS(Object.assign(clone(st.S), { lim: {}, f: DEF.f, k1: DEF.k1, k2: DEF.k2, kdv: DEF.kdv })); S.tg = autoTg(S);
+$('sreset').addEventListener('click', () => ask('Varsayılanlara dönülsün mü?', 'Limitler BOTAŞ tablosuna, günlük hedef varsayılana döner; fiyat yeniden faturandan ya da tahminden hesaplanır. Okumaların, dönem bilgilerin ve faturaların silinmez.', 'Dön', () => {
+  const S = cleanS(Object.assign(clone(st.S), { lim: {}, f: DEF.f, fee: null, feeSrc: null, feeAt: null })); S.tg = autoTg(S); recal(S);
   setS(S); fillForm(); toast('Varsayılan ayarlar yüklendi');
 }));
 $('s-il').addEventListener('change', () => {
@@ -1546,7 +1627,7 @@ const makeIcs = () => {
 };
 const gcalUrl = () => { const t = nextRead(); return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Gaz sayacını oku') + '&dates=' + icsT(t) + '/' + icsT(t + 10 * 6e4) + '&ctz=Europe%2FIstanbul&recur=' + encodeURIComponent('RRULE:FREQ=DAILY') + '&details=' + encodeURIComponent('Sayaçtaki rakamı Gaz Takip uygulamasına gir: ' + appUrl()); };
 const saveFile = (name, text, type) => { const b = new Blob([text], { type }), u = URL.createObjectURL(b), a = el('a', { href: u, download: name }); a.style.display = 'none'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000); };
-const addIcs = () => { saveFile('gaz-sayaci-hatirlatici.ics', makeIcs(), 'text/calendar;charset=utf-8'); lsSet('gt-rem', String(Date.now())); render(); toast('Takvim dosyası indi. Açıp “Ekle”ye bas; her gün ' + rtStr(st.S.rt) + '’de hatırlatır.'); };
+const addIcs = () => { saveFile('gaz-sayaci-hatirlatici.ics', makeIcs(), 'text/calendar;charset=utf-8'); lsSet('gt-rem', String(Date.now())); render(); toast('Takvim dosyası indi. Açıp “Ekle”ye bas; her gün okuma saatinde (' + rtStr(st.S.rt) + ') hatırlatır.'); };
 const onGc = () => { lsSet('gt-rem', String(Date.now())); setTimeout(render, 300); };
 for (const id of ['remIcs', 'kc-ics']) $(id).addEventListener('click', addIcs);
 for (const id of ['remGc', 'kc-gc']) $(id).addEventListener('click', onGc);
@@ -1571,6 +1652,7 @@ $('bkSh').addEventListener('click', async () => { try { await navigator.share({ 
 $('bkUp').addEventListener('click', () => $('bkFile').click());
 const applyBackup = o => {
   const S = cleanS(o.S), R = cleanR(o.R), done = cleanDone(o.done);
+  if (isSet(S)) recal(S);
   if (!wx || S.il !== wx.il) { wx = null; lsDel(WXK); }
   st.S = S; st.R = R; st.done = done; st.sel = null; st.dirty = false; st.helpChecked = true; lsSet('gt-help', '1');
   wxApply(); saveLocal(); render();
@@ -1599,20 +1681,22 @@ const renderExtras = () => {
   const S = st.S, inst = isStandalone() || !!lsGet('gt-inst'), rem = !!lsGet('gt-rem'), it = instText(), gc = gcalUrl();
   $('remGc').href = gc; $('kc-gc').href = gc;
   $('inT').textContent = it; $('inB').hidden = !bip || inst;
-  $('remT').textContent = 'Her gün ' + rtStr(S.rt) + '’de telefonunun takvimi “Gaz sayacını oku” diye hatırlatsın.' + (rem ? ' Daha önce ekledin; okuma saatini değiştirirsen yenisini ekleyip eskisini takvimden sil.' : '');
+  $('remT').textContent = 'Telefonunun takvimi her gün okuma saatinde (' + rtStr(S.rt) + ') “Gaz sayacını oku” diye hatırlatsın.' + (rem ? ' Daha önce ekledin; okuma saatini değiştirirsen yenisini ekleyip eskisini takvimden sil.' : '');
   const lb = +lsGet('gt-bk') || 0;
   $('bkT').textContent = lb ? 'Son yedek: ' + fDT.format(lb) + '.' : st.R.length >= 5 ? 'Henüz yedek almadın. Ayda bir yedek almak iyi olur.' : 'Henüz yedek almadın.';
   $('bkSh').hidden = !shareOK();
   const ml = [], d0 = new Date(Date.now() + TZ);
   for (let i = 0; i < 6; i++) { const m0 = d0.getUTCMonth() + i, k = (d0.getUTCFullYear() + Math.floor(m0 / 12)) + '-' + pad(m0 % 12 + 1); ml.push(mName(k) + ' ' + nf(limOf(S, k), 2)); }
-  $('howLim').textContent = S.il + ' için aylık limitler (BOTAŞ il tablosu, Sm³): ' + ml.join(', ') + '. Kasım ve Aralık, BOTAŞ’ın 30 Ekim 2026 güncellemesinden. BOTAŞ yeniden değiştirirse Gelişmiş bölümünden düzeltebilirsin.';
+  $('howLim').textContent = S.il + ' için aylık limitler (BOTAŞ il tablosu, Sm³): ' + ml.join(', ') + '.';
+  const w = Wat(Date.now());
+  $('howSrc').textContent = 'Fiyat: BOTAŞ konut tarifesi (' + fDMY.format(dayMs(w.bas)) + ' itibarıyla 1. kademe ' + nf(w.k1, 3) + ', 2. kademe ' + nf(w.k2, 3) + ' TL/Sm³, KDV ve ÖTV hariç) ile iline özel farkın (dağıtım şirketinin sistem kullanım bedeli ve ÖTV) toplamı; üstüne KDV %' + TAR.kdv + '. Fark, tutarı yazılı faturandan hesaplanır. Limitler ve BOTAŞ fiyatı her gün resmi kaynaklardan kontrol edilir; son kontrol: ' + fDMY.format(dayMs(TAR.kontrol)) + '.';
   const kc = $('kurC'), hide = !!lsGet('gt-kur') || (inst && rem);
   kc.hidden = hide;
   if (!hide) {
     $('kch').textContent = inst || rem ? 'Bir adım kaldı' : 'Kurulumu tamamla';
     $('kc-in').hidden = inst; $('kc-inT').textContent = it; $('kc-inB').hidden = !bip;
     $('kc-rem').classList.toggle('done', rem);
-    $('kc-remT').textContent = rem ? 'Takvime ekledin. Hatırlatma gelmezse yeniden ekleyebilirsin.' : 'Her gün ' + rtStr(S.rt) + '’de telefonunun takvimi hatırlatsın.';
+    $('kc-remT').textContent = rem ? 'Takvime ekledin. Hatırlatma gelmezse yeniden ekleyebilirsin.' : 'Telefonunun takvimi her gün okuma saatinde (' + rtStr(S.rt) + ') hatırlatsın.';
   }
 };
 
