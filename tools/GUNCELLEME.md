@@ -26,9 +26,9 @@ Uygulama il seçme listesinde 81 ilin 1 m³ fiyatını (KDV dahil) gösterir. Fa
 
 Uygulama il fiyatını şöyle bulur: (BOTAŞ fiyatı + fark) × (1 + KDV/100). Bu yüzden **BOTAŞ zam yapınca farka dokunma**; il fiyatları kendiliğinden güncellenir. Fark, dağıtım şirketinin sistem kullanım bedeliyle ve doğalgazın ÖTV'siyle değişir. EPDK sistem kullanım bedellerini her ay enflasyona göre biraz artırır. Bu yüzden il farkları her ay %1–3 kadar büyür; ayrıca EPDK bazen bir şirketin tarifesini baştan değiştirir.
 
-- **Her gün 10 il yenile.** `fark.kaynak` içinde ayı (ikinci alan, ör. "Kasım 2026") bu aydan eski olan illeri bul ve alfabetik sırayla ilk 10'unu yenile. Ay başında 81 ilin hepsi eski sayılır; 9 günde hepsi yenilenir.
+- **Her gün 10 il yenile.** `fark.kaynak` içinde ayı (ikinci alan, ör. "Kasım 2026") bu aydan eski olan illeri bul ve alfabetik sırayla ilerle. Bu ayın fiyatını bulduğun 10 ili yenileyince ya da 20 sayfa açınca dur. Ay başında 81 ilin hepsi eski sayılır; sayfalar güncellendikçe yaklaşık 9 günde hepsi yenilenir.
   - Kaynak: `https://dogalgaztakip.com.tr/<il>-dogalgaz-kademe-limiti/`. İl adı küçük harfle ve Türkçe harfler olmadan yazılır: istanbul, izmir, sanliurfa.
-  - Sayfadaki birim fiyat tablosundan KDV dahil 1. ve 2. kademe fiyatını ve ayını oku. Sayfadaki örnek hesabın rakamlarını alma. Sayfada bu ayın fiyatı yoksa o ile dokunma; yarın yeniden dene.
+  - Sayfadaki birim fiyat tablosundan KDV dahil 1. ve 2. kademe fiyatını ve ayını oku. Sayfadaki örnek hesabın rakamlarını alma. Sayfada bu ayın fiyatı yoksa o ile dokunma ve sıradaki ile geç; o il yarın yeniden denenir. Böylece sayfası geç güncellenen iller sıradaki illeri bekletmez.
   - Sayfa şirketin resmi tarife bağlantısını da gösterir. Açılabiliyorsa rakamı oradan da doğrula.
 - **Her gün EPDK'ya da bak.** Dağıtım şirketleri için yeni bir "sistem kullanım bedeli" ya da "perakende satış tarifesi" kararı (Resmi Gazete, epdk.gov.tr) ya da doğalgaz ÖTV'sinde değişiklik varsa, ilgili illeri sıra beklemeden yenile.
 - Bu siteden sayfaları **tek tek** iste. Aynı anda çok istek atınca site geçici olarak engelliyor. Engellenirsen biraz bekleyip yeniden dene.
