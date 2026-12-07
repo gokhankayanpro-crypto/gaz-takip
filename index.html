@@ -75,6 +75,9 @@ button{cursor:pointer}
 .unit{margin-left:auto;padding-left:8px;font-weight:600;font-size:18px;color:#c8d0dc}
 .mcap{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:14px;color:#b7c1d0}
 .mcap .old{color:#ffc94a;font-weight:600}
+.mcap{align-items:center}.mleft{display:inline-flex;align-items:center;gap:8px}
+.mfix{min-height:32px;padding:0 12px;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:600}
+.drums{cursor:pointer}
 .cta{margin-top:12px;width:100%;min-height:48px;border:0;border-radius:12px;background:#fff;color:#123e8c;font-weight:700;font-size:17px}
 .pill{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:5px 14px 5px 5px;border-radius:999px;background:rgba(255,255,255,.15);font-weight:600;font-size:15px}
 .pill b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bmut);color:#0b1b33}
@@ -97,7 +100,7 @@ button{cursor:pointer}
   <div id="bandMain">
    <div class="meter">
     <div class="drums ni" id="drums" role="img" aria-label="Sayaç"></div>
-    <div class="mcap"><span id="mlab"></span><span id="mtime" class="nw"></span></div>
+    <div class="mcap"><span class="mleft"><span id="mlab"></span><button type="button" class="mfix" id="mfix">Düzelt</button></span><span id="mtime" class="nw"></span></div>
     <button class="cta" id="cta" type="button" hidden>İlk okumanı gir</button>
    </div>
    <div class="pill" id="pill" data-s="load"><b id="pillI" aria-hidden="true"></b><span id="pillT">Yükleniyor</span></div>
@@ -409,6 +412,13 @@ body.setup .band,body.setup .tabs{display:none}
 .kurc .kstep .btns{margin-top:10px}
 .kurc .kstep.done b::after{content:" ✓";color:var(--green)}
 .kurc .x{font-size:28px;line-height:1}
+.vprev{margin-top:8px;font-size:15px}
+.vprev:empty{display:none}
+.vprev b{font-weight:700}
+.vprev.err{color:var(--red);font-weight:500}
+.fixb{min-height:36px;padding:0 4px;border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline}
+.kdet{margin-top:4px}
+.kdet .how2{font-size:15px}
 </style>
 <main id="v-kur" class="view" hidden>
 <div class="wrap kur">
@@ -423,7 +433,14 @@ body.setup .band,body.setup .tabs{display:none}
   <div class="kgrp"><p class="klab">Son doğalgaz faturan</p><p class="hint" style="margin-top:2px">Faturada “Son Okuma Tarihi” ve “Son Endeks” yazar.</p>
    <div class="fld"><label for="k-st">Son okuma tarihi</label><input id="k-st" type="date"></div>
    <div class="fld"><label for="k-sv">Son endeks (m³)</label><input id="k-sv" inputmode="decimal" autocomplete="off" placeholder="ör. 12345"></div>
-   <p class="hint" style="margin-top:8px">Faturan yanında değilse bugünü seç ve sayaçtaki siyah rakamları yaz. Fatura gelince Ayarlar’daki “Yeni fatura geldi” ile düzeltirsin.</p>
+   <p class="vprev" id="k-svp" aria-live="polite"></p>
+   <p class="hint" style="margin-top:8px">Faturan yanında değilse bugünü seç ve sayaçtaki değeri yaz: siyah 5 rakam, virgül, kırmızının ilk 2 rakamı <span class="mini" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i>,<i class="r">6</i><i class="r">7</i></span>. Fatura gelince Ayarlar’daki “Yeni fatura geldi” ile güncellersin.</p>
+   <details class="kdet"><summary>Sayaç nasıl okunur?</summary><ol class="how2">
+    <li><b>Doğru sayacı bul.</b> Apartmanda birden çok sayaç olabilir; etiketteki “Seri No” faturandaki sayaç numarasıyla aynı olmalı.</li>
+    <li><b>Rakamları sırayla yaz.</b> Önce siyah 5 rakam, sonra virgül, sonra kırmızı çerçevedeki ilk 2 rakam. Üçüncü küçük çarkı yazma.</li>
+    <li><b>Çark iki rakamın arasındaysa</b> küçük olanı yaz.</li>
+    <li><b>Yanlış yazarsan</b> sonra sayacın altındaki “Düzelt”ten ya da Geçmiş’ten düzeltebilirsin.</li>
+   </ol></details>
   </div>
   <div class="fld kgrp"><label class="klab" for="k-rt">Her gün sayacı okuyacağın saat</label><input id="k-rt" type="time" value="21:00"><span class="hint">Her akşam aynı saatte okumak en doğru sonucu verir.</span></div>
   <p class="err" id="k-err" role="alert" style="margin-top:14px"></p>
@@ -517,10 +534,22 @@ dialog h2{font:700 26px/1.1 "Barlow Condensed",Barlow,sans-serif}
   <li><b>Kural şu:</b> <span id="h-rule">Bir ayın payı o ayın günlük sınırını aşarsa o ayın tamamı pahalı 2. kademeden hesaplanır.</span></li>
   <li><b>Plan hava durumuna göre.</b> Soğuk günlere daha çok, ılık günlere daha az pay ayrılır; her okumada yeniden hesaplanır.</li>
   <li><b>Fatura gelince:</b> Ayarlar’da “Yeni fatura geldi”ye bas; yeni dönem başlar.</li>
+  <li><b>Yanlış mı yazdın?</b> Sayacın altındaki “Düzelt”e ya da Geçmiş’te okumanın üstüne dokun; ilk okuma dahil hepsi düzeltilir.</li>
  </ol>
  <h3 class="gh" id="thh2" style="margin-top:16px;color:var(--ink)">Evinde oda termostatı var mı?</h3><div class="seg" role="radiogroup" aria-labelledby="thh2"><label><input type="radio" name="th2" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen, Cosa gibi</small></span></label><label><input type="radio" name="th2" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th2" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla çalışıyor</small></span></label></div>
  <p class="hint" id="h-price" style="margin-top:10px"></p>
  <div class="btns"><button type="button" class="btn pri wide" id="h-ok">Anladım</button></div>
+</dialog>
+<dialog id="sdlg" aria-labelledby="sh">
+ <form id="sform" novalidate>
+  <h2 id="sh">Başlangıç okuması</h2>
+  <p class="hint" style="margin-top:6px">Dönemin ilk okuması: faturadaki son endeks ya da kurulumda yazdığın sayaç değeri.</p>
+  <div class="big"><input id="s2-v" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-label="Başlangıçtaki sayaç değeri, m³" aria-describedby="s2-h"><span aria-hidden="true">m³</span></div>
+  <p class="hint" id="s2-h" style="margin-top:6px">Siyah 5 rakam, virgül, kırmızının ilk 2 rakamı: <span class="mini" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i>,<i class="r">6</i><i class="r">7</i></span></p>
+  <div class="fld"><label for="s2-t">Okuma tarihi ve saati</label><input id="s2-t" type="datetime-local"></div>
+  <p class="vprev" id="s2-p" aria-live="polite"></p>
+  <div class="acts"><button type="button" class="btn" id="s2-c">Vazgeç</button><button type="submit" class="btn pri" id="s2-s">Kaydet</button></div>
+ </form>
 </dialog>
 <dialog id="cdlg" class="mid" aria-labelledby="cd-h">
  <h2 id="cd-h">Emin misin?</h2>
@@ -811,7 +840,8 @@ const renderTop = M => {
   const S = st.S, L = M.L || { t: S.st, v: S.sv, start: 1 }, age = Date.now() - L.t;
   $('per').textContent = fDM.format(S.st) + ' – ' + fDM.format(S.et) + ' dönemi';
   drums(L.v);
-  $('mlab').textContent = L.start ? 'Fatura okuması' : 'Son okuma';
+  $('mlab').textContent = L.start ? 'Başlangıç okuması' : 'Son okuma';
+  $('mfix').setAttribute('aria-label', L.start ? 'Başlangıç okumasını düzelt' : 'Son okumayı düzelt');
   $('mtime').textContent = fDT.format(L.t) + (L.start ? '' : ', ' + rel(L.t));
   $('mtime').classList.toggle('old', !L.start && age > 30 * H);
   const s = !st.ready ? 'load' : M.bad ? 'bad' : M.s;
@@ -985,13 +1015,13 @@ const renderHist = M => {
   $('hsum').textContent = st.R.length ? st.R.length + ' okuma. Düzeltmek için okumaya dokun.' : 'Henüz okuma yok. Alttaki + ile ilk okumanı ekle.';
   for (let i = asc.length - 1; i >= 0; i--) {
     const r = asc[i], p = asc[i - 1], dec = decOf(r.v);
-    let cls = '', stt = r.start ? 'Fatura okuması' : 'Bu dönemin dışında';
+    let cls = '', stt = r.start ? 'Başlangıç okuması' : 'Bu dönemin dışında';
     if (!r.start && !M.bad && r.t > M.t0 && r.t <= M.t1) { const u = r.v - M.v0; cls = u > M.LT + 1e-6 ? 'lost' : u <= M.planAt(r.t) + 1e-6 ? 'ok' : u <= M.limAt(r.t) + 1e-6 ? 'warn' : 'over'; stt = ROW[cls]; }
     const right = el('div', { class: 'v' }, m3(r.v, dec));
     if (p) { const dv = r.v - p.v, dd = (r.t - p.t) / D; right.append(el('p', { class: 'r' }, (dv >= 0 ? '+' : '−') + m3(Math.abs(dv)) + (dd > 0.1 ? ', günde ' + nf(dv / dd, 1) : ''))); }
     const left = el('div', null, el('p', { class: 'd' }, el('i', { class: 'dot ' + cls, 'aria-hidden': 'true' }), fLong.format(r.t)), el('p', { class: 't' }, el('span', null, fT.format(r.t)), el('span', null, stt)));
     let main, act;
-    if (r.start) { main = el('div', { class: 'rowb' }, left, right); act = el('span'); }
+    if (r.start) { main = el('button', { class: 'rowb', type: 'button', 'aria-label': 'Başlangıç okumasını düzelt: ' + fDT.format(r.t) + ', ' + m3(r.v, dec) }, left, right); main.addEventListener('click', () => openStart()); act = el('span'); }
     else {
       main = el('button', { class: 'rowb', type: 'button', 'aria-label': 'Okumayı düzelt: ' + fDT.format(r.t) + ', ' + m3(r.v, dec) }, left, right);
       main.addEventListener('click', () => openAdd(r));
@@ -1075,6 +1105,23 @@ const saveLocal = () => { try { localStorage.setItem(LK, JSON.stringify({ S: st.
 const cleanR = a => (Array.isArray(a) ? a : []).filter(okR).map(r => ({ id: String(r.id || 'l' + r.t), v: r.v, t: r.t, c: okn(r.c, 1.5e12, 2.5e12) ? r.c : 0 })).sort((a, b) => a.t - b.t);
 const loadLocal = () => { try { const o = JSON.parse(localStorage.getItem(LK) || 'null'); if (o) { st.S = cleanS(o.S); st.R = cleanR(o.R); st.done = cleanDone(o.done); } st.lsOK = true; } catch (e) { st.lsOK = false; } };
 const isSet = S => !!PROV[S.il] && okn(S.st, 1.5e12, 2.5e12) && okn(S.sv, 0, 1e7) && okn(S.et, 1.5e12, 2.5e12);
+
+/* meter counters have 5 black digits: a longer number almost always means a forgotten comma */
+const commaFix = raw => { const d = String(raw || '').replace(/\D/g, ''); return d.length >= 6 && d.length <= 8 ? d.slice(0, 5) + ',' + d.slice(5) : ''; };
+const endeksErr = raw => 'Sayaçta en fazla 5 siyah rakam olur' + (commaFix(raw) ? '; virgülü unutmuş olabilirsin: ' + commaFix(raw) + ' mi?' : '.');
+const fixBtn = (f, fn) => { const b = el('button', { type: 'button', class: 'fixb' }, f + ' olarak düzelt'); b.addEventListener('click', () => fn(f)); return b; };
+/* shows what will be saved, so a missing comma is seen before it is saved */
+const valPrev = (box, raw, v, onFix, soft) => {
+  box.replaceChildren(); box.className = 'vprev';
+  if (!String(raw).trim()) return;
+  if (!isFinite(v) || v >= 1e5) {
+    const f = commaFix(raw); box.classList.add('err');
+    box.append(!isFinite(v) ? 'Sadece rakam yaz, ör. 12345 ya da 12345,67.' : 'Sayaçta en fazla 5 siyah rakam olur.' + (f ? ' Virgülü unuttun mu?' : ''));
+    if (f && (v >= 1e5 || /[.,]/.test(raw))) box.append(' ', fixBtn(f, onFix));
+    return;
+  }
+  box.append('Kaydedilecek: ', el('b', null, nf(v, decOf(v)) + ' m³'), soft || '');
+};
 const autoTg = S => { const M = build(S, [], S.st); return M.bad ? S.tg : Math.max(0.1, Math.floor(M.pd * 0.97 * 10) / 10); };
 const onReady = () => { if (!st.helpChecked && st.ready && isSet(st.S)) { st.helpChecked = true; if (!st.R.length && !lsGet('gt-help')) openHelp(); } };
 
@@ -1168,7 +1215,10 @@ const boot = () => {
   st.mode = 'local'; loadLocal(); wxLoad(); st.ready = true;
   render();
   if (isSet(st.S)) { onReady(); wxFetch(); }
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) navigator.serviceWorker.register('sw.js').catch(() => { });
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+    navigator.serviceWorker.register('sw.js').catch(() => { });
+    navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'gt-updated') toast('Uygulamanın yeni sürümü indi.', 'Yenile', () => location.reload()); });
+  }
 };
 addEventListener('online', () => { renderSync(); wxFetch(); });
 addEventListener('offline', () => { renderSync(); if (st.M && !st.M.bad && st.view !== 'kur') $('wxn').textContent = wxNote(); });
@@ -1187,7 +1237,7 @@ let onYes = null;
 const ask = (title, text, yes, fn) => { $('cd-h').textContent = title; $('cd-t').textContent = text; $('cd-y').textContent = yes; onYes = fn; openD($('cdlg')); };
 $('cd-y').addEventListener('click', () => { closeD($('cdlg')); const f = onYes; onYes = null; if (f) f(); });
 $('cd-n').addEventListener('click', () => closeD($('cdlg')));
-for (const d of [$('dlg'), $('cdlg'), $('bdlg'), $('hdlg')]) d.addEventListener('click', e => { if (e.target !== d) return; const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeD(d); });
+for (const d of [$('dlg'), $('cdlg'), $('bdlg'), $('hdlg'), $('sdlg')]) d.addEventListener('click', e => { if (e.target !== d) return; const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeD(d); });
 const openHelp = () => { renderHelp(st.M || build(st.S, st.R, Date.now())); openD($('hdlg')); };
 $('helpB').addEventListener('click', openHelp);
 $('h-ok').addEventListener('click', () => closeD($('hdlg')));
@@ -1246,7 +1296,8 @@ const evalAdd = () => {
   else if (!isFinite(t)) res.err = 'Zamanı kontrol et.';
   else if (t > Date.now() + 10 * 6e4) res.err = 'İleri bir zaman seçilemez.';
   else if (t <= st.S.st) res.err = 'Okuma zamanı fatura okumasından sonra olmalı.';
-  else if (!isFinite(v)) res.err = 'Sadece rakam yaz, ör. 12345 ya da 12345,67.';
+  else if (!isFinite(v)) { res.err = 'Sadece rakam yaz, ör. 12345 ya da 12345,67.'; res.fix = /[.,]/.test(raw) ? commaFix(raw) : ''; }
+  else if (v >= 1e5) { res.err = 'Sayaçta en fazla 5 siyah rakam olur.'; res.fix = commaFix(raw); if (res.fix) res.err += ' Virgülü unuttun mu?'; }
   else if (p && v < p.v - 0.0005) res.err = v < 1000 && p.v >= 10000 ? 'Sayaçtaki siyah rakamların hepsini yaz, ör. ' + Math.round(p.v) + '.' : 'Bu değer önceki okumadan (' + nf(p.v, decOf(p.v)) + ') küçük; sayaç geri gitmez. Doğru sayacı okuduğundan emin ol.';
   else if (nx && v > nx.v + 0.0005) res.err = 'Bu değer sonraki okumadan (' + nf(nx.v, decOf(nx.v)) + ') büyük olamaz.';
   else if (p) {
@@ -1259,7 +1310,7 @@ const evalAdd = () => {
 const preview = () => {
   const r = evalAdd(), box = $('a-p');
   box.className = 'prev'; $('a-s').textContent = editId ? 'Güncelle' : 'Kaydet';
-  if (r.err) { box.textContent = r.empty ? '' : r.err; if (!r.empty) box.classList.add('err'); return; }
+  if (r.err) { box.textContent = r.empty ? '' : r.err; if (!r.empty) box.classList.add('err'); if (r.fix) box.append(' ', fixBtn(r.fix, f => { av.value = f; warned = false; preview(); av.focus(); })); return; }
   if (r.warn) { box.textContent = r.warn; box.classList.add('err'); if (warned) $('a-s').textContent = 'Yine de kaydet'; return; }
   const M = st.M; if (!M || M.bad) { box.textContent = ''; return; }
   const u = r.v - M.v0, s = r.t > M.t1 ? '' : u > M.LT + 1e-6 ? 'lost' : u <= M.planAt(r.t) + 1e-6 ? 'ok' : u <= M.limAt(r.t) + 1e-6 ? 'warn' : 'over', i = r.info;
@@ -1288,7 +1339,7 @@ at.addEventListener('input', () => { warned = false; preview(); });
 $('af').addEventListener('submit', async e => {
   e.preventDefault();
   const r = evalAdd();
-  if (r.err) { $('a-p').className = 'prev err'; $('a-p').textContent = r.err; av.focus(); return; }
+  if (r.err) { if (r.empty) { $('a-p').className = 'prev err'; $('a-p').textContent = r.err; } else preview(); av.focus(); return; }
   if (r.warn && !warned) { warned = true; preview(); return; }
   const id = editId, old = id ? st.R.find(x => x.id === id) : null;
   closeD($('dlg'));
@@ -1320,14 +1371,14 @@ $('bf').addEventListener('submit', e => {
   const S = st.S, v = numIdx($('b-v').value), t = fromIn($('b-t').value), tv = $('b-tl').value.trim() ? num($('b-tl').value) : null;
   if (billMode === 'past') {
     const sv = numIdx($('b-sv').value), s0 = fromIn($('b-st').value);
-    const err = !okn(sv, 0, 1e7) ? 'İlk endeksi rakamla yaz.' : !okn(v, 0, 1e7) ? 'Son endeksi rakamla yaz.' : v < sv ? 'Son endeks ilk endeksten küçük olamaz.' : !isFinite(s0) || !isFinite(t) ? 'Okuma tarihlerini kontrol et.' : t < s0 + 7 * D || t > s0 + 70 * D ? 'İki okuma arasında 1 hafta ile 70 gün olmalı.' : t > S.st + D ? 'Bu, şimdiki dönemden önceki bir fatura olmalı.' : tv !== null && !okn(tv, 0, 1e6) ? 'Fatura tutarını rakamla yaz.' : (S.past || []).some(p => Math.abs(p.st - s0) < 5 * D) ? 'Bu döneme ait bir fatura zaten var.' : '';
+    const err = !okn(sv, 0, 1e7) ? 'İlk endeksi rakamla yaz.' : !okn(v, 0, 1e7) ? 'Son endeksi rakamla yaz.' : sv >= 1e5 ? endeksErr($('b-sv').value) : v >= 1e5 ? endeksErr($('b-v').value) : v < sv ? 'Son endeks ilk endeksten küçük olamaz.' : !isFinite(s0) || !isFinite(t) ? 'Okuma tarihlerini kontrol et.' : t < s0 + 7 * D || t > s0 + 70 * D ? 'İki okuma arasında 1 hafta ile 70 gün olmalı.' : t > S.st + D ? 'Bu, şimdiki dönemden önceki bir fatura olmalı.' : tv !== null && !okn(tv, 0, 1e6) ? 'Fatura tutarını rakamla yaz.' : (S.past || []).some(p => Math.abs(p.st - s0) < 5 * D) ? 'Bu döneme ait bir fatura zaten var.' : '';
     $('b-err').textContent = err;
     if (err) return;
     const past = (S.past || []).concat([{ st: s0, et: t, sv, ev: v, tl: tv }]).sort((a, b) => a.st - b.st).slice(-24);
     closeD($('bdlg')); st.dirty = false; setS(Object.assign(clone(S), { past })); toast('Fatura eklendi');
     return;
   }
-  const err = !okn(v, 0, 1e7) ? 'Son endeksi rakamla yaz, ör. 12400.' : v < S.sv ? 'Yeni endeks önceki faturadakinden (' + nf(S.sv, decOf(S.sv)) + ') küçük olamaz.' : !isFinite(t) ? 'Okuma tarihini kontrol et.' : t <= S.st + 7 * D ? 'Okuma tarihi önceki fatura okumasından en az bir hafta sonra olmalı.' : t > Date.now() + D ? 'İleri bir tarih seçilemez.' : tv !== null && !okn(tv, 0, 1e6) ? 'Fatura tutarını rakamla yaz.' : '';
+  const err = !okn(v, 0, 1e7) ? 'Son endeksi rakamla yaz, ör. 12400.' : v >= 1e5 ? endeksErr($('b-v').value) : v < S.sv ? 'Yeni endeks önceki faturadakinden (' + nf(S.sv, decOf(S.sv)) + ') küçük olamaz.' : !isFinite(t) ? 'Okuma tarihini kontrol et.' : t <= S.st + 7 * D ? 'Okuma tarihi önceki fatura okumasından en az bir hafta sonra olmalı.' : t > Date.now() + D ? 'İleri bir tarih seçilemez.' : tv !== null && !okn(tv, 0, 1e6) ? 'Fatura tutarını rakamla yaz.' : '';
   $('b-err').textContent = err;
   if (err) return;
   const tg = autoTg(cleanS(Object.assign(clone(S), { st: t, sv: v, et: addMonth(t) })));
@@ -1375,7 +1426,8 @@ $('sf').addEventListener('submit', e => {
     if (okn(tv, 1, 1e5) && Math.abs(v - tv) < 0.005) delete lim[k]; else lim[k] = v;
   });
   const adv = miss || !okn(f, 0.8, 1.3) || !okn(tg, 0.1, 100) || !okn(k1, 0.01, 1000) || !okn(k2, 0.01, 1000) || !okn(kdv, 0, 100);
-  const err = ser && !/^[0-9A-Za-z-]{3,24}$/.test(ser) ? 'Seri no sadece rakam ve harf olmalı.' : !okn(rt, 0, 1439) ? 'Okuma saatini seç, ör. 21:00.' : !isFinite(a) || !isFinite(b) ? 'Tarih ve saatleri kontrol et.' : b < a + D ? 'Sonraki okuma, fatura okumasından en az bir gün sonra olmalı.' : b > a + 62 * D ? 'Dönem en fazla 62 gün olabilir.' : !okn(sv, 0, 1e7) ? 'Son endeksi rakamla yaz, ör. 12345.' : miss ? 'Gelişmiş bölümünde her ay için limit gir.' : !okn(f, 0.8, 1.3) ? 'Katsayı 0,8 ile 1,3 arasında olmalı.' : !okn(tg, 0.1, 100) ? 'Günlük hedefi rakamla yaz, ör. 8.' : !okn(k1, 0.01, 1000) || !okn(k2, 0.01, 1000) ? 'Birim fiyatları kontrol et.' : !okn(kdv, 0, 100) ? 'KDV 0 ile 100 arasında olmalı.' : '';
+  const fr = isFinite(a) ? st.R.filter(r => r.t > a).sort((x, y) => x.t - y.t)[0] : null;
+  const err = ser && !/^[0-9A-Za-z-]{3,24}$/.test(ser) ? 'Seri no sadece rakam ve harf olmalı.' : !okn(rt, 0, 1439) ? 'Okuma saatini seç, ör. 21:00.' : !isFinite(a) || !isFinite(b) ? 'Tarih ve saatleri kontrol et.' : b < a + D ? 'Sonraki okuma, fatura okumasından en az bir gün sonra olmalı.' : b > a + 62 * D ? 'Dönem en fazla 62 gün olabilir.' : !okn(sv, 0, 1e7) ? 'Son endeksi rakamla yaz, ör. 12345.' : sv >= 1e5 ? endeksErr($('s-sv').value) : fr && sv > fr.v + 0.0005 ? 'Faturadaki son endeks, sonraki okumandan (' + nf(fr.v, decOf(fr.v)) + ') büyük olamaz.' : miss ? 'Gelişmiş bölümünde her ay için limit gir.' : !okn(f, 0.8, 1.3) ? 'Katsayı 0,8 ile 1,3 arasında olmalı.' : !okn(tg, 0.1, 100) ? 'Günlük hedefi rakamla yaz, ör. 8.' : !okn(k1, 0.01, 1000) || !okn(k2, 0.01, 1000) ? 'Birim fiyatları kontrol et.' : !okn(kdv, 0, 100) ? 'KDV 0 ile 100 arasında olmalı.' : '';
   $('serr').textContent = err;
   if (err) { if (adv) $('adv').open = true; return; }
   const rtCh = rt !== st.S.rt;
@@ -1411,7 +1463,7 @@ $('kf').addEventListener('submit', e => {
   const rtm = /^(\d{1,2}):(\d{2})/.exec($('k-rt').value || ''), rt = rtm ? +rtm[1] * 60 + +rtm[2] : NaN;
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(ds || ''), now = Date.now(), today = dk(now);
   const t = !m ? NaN : ds === today ? now - now % 6e4 : Date.UTC(+m[1], +m[2] - 1, +m[3], 12) - TZ;
-  const err = !PROV[il] ? 'İlini seç.' : !thR ? 'Evinde oda termostatı olup olmadığını seç.' : !isFinite(t) ? 'Son okuma tarihini seç.' : ds > today ? 'İleri bir tarih seçilemez.' : t < now - 45 * D ? 'Bu tarih eski görünüyor. En son faturandaki okuma tarihini gir; faturan yanında değilse bugünü seç.' : !okn(sv, 0, 1e7) ? 'Son endeksi rakamla yaz, ör. 12345.' : !okn(rt, 0, 1439) ? 'Okuma saatini seç, ör. 21:00.' : '';
+  const err = !PROV[il] ? 'İlini seç.' : !thR ? 'Evinde oda termostatı olup olmadığını seç.' : !isFinite(t) ? 'Son okuma tarihini seç.' : ds > today ? 'İleri bir tarih seçilemez.' : t < now - 45 * D ? 'Bu tarih eski görünüyor. En son faturandaki okuma tarihini gir; faturan yanında değilse bugünü seç.' : !okn(sv, 0, 1e7) ? 'Son endeksi rakamla yaz, ör. 12345.' : sv >= 1e5 ? endeksErr($('k-sv').value) : !okn(rt, 0, 1439) ? 'Okuma saatini seç, ör. 21:00.' : '';
   $('k-err').textContent = err;
   if (err) return;
   const S = cleanS(Object.assign(clone(DEF), { il, th: thR.value, st: t, sv, et: addMonth(t), rt }));
@@ -1423,6 +1475,59 @@ $('kf').addEventListener('submit', e => {
 });
 $('k-imp').addEventListener('click', () => $('bkFile').click());
 $('kf').addEventListener('input', () => { $('k-err').textContent = ''; });
+const kPrev = () => {
+  const raw = $('k-sv').value, v = numIdx(raw), today = $('k-st').value === dk(Date.now());
+  valPrev($('k-svp'), raw, v, f => { $('k-sv').value = f; $('k-err').textContent = ''; kPrev(); $('k-sv').focus(); },
+    today && isFinite(v) && v < 1e5 && !/[.,]/.test(raw) ? '. Sayaçtan okuyorsan kırmızı rakamları da virgülden sonra ekle.' : '');
+};
+$('k-sv').addEventListener('input', kPrev);
+$('k-st').addEventListener('change', kPrev);
+
+/* ---- correct the period's first reading (from the meter's "Düzelt" or the history list) ---- */
+const firstAfter = t => st.R.filter(r => r.t > t).sort((a, b) => a.t - b.t)[0];
+const linkedBill = S => (S.past || []).find(p => Math.abs(p.et - S.st) < H && Math.abs(p.ev - S.sv) < 0.0005);
+const newEt = t => { const S = st.S; return Math.abs(S.et - addMonth(S.st)) < 6e4 || !(S.et >= t + D && S.et <= t + 62 * D) ? addMonth(t) : S.et; };
+const evalStart = () => {
+  const raw = $('s2-v').value.trim(), v = numIdx(raw), t = fromIn($('s2-t').value), S = st.S, nx = firstAfter(S.st), lb = linkedBill(S);
+  const r = { v, t, err: '', fix: '', empty: !raw };
+  if (!raw) r.err = 'Sayaçtaki değeri yaz.';
+  else if (!isFinite(v)) { r.err = 'Sadece rakam yaz, ör. 12345 ya da 12345,67.'; r.fix = /[.,]/.test(raw) ? commaFix(raw) : ''; }
+  else if (v >= 1e5) { r.err = 'Sayaçta en fazla 5 siyah rakam olur.'; r.fix = commaFix(raw); if (r.fix) r.err += ' Virgülü unuttun mu?'; }
+  else if (!isFinite(t)) r.err = 'Tarih ve saati kontrol et.';
+  else if (t > Date.now() + 10 * 6e4) r.err = 'İleri bir zaman seçilemez.';
+  else if (nx && t >= nx.t) r.err = 'Başlangıç, ilk okumandan (' + fDT.format(nx.t) + ') önce olmalı.';
+  else if (nx && v > nx.v + 0.0005) r.err = 'Bu değer ilk okumandan (' + nf(nx.v, decOf(nx.v)) + ') büyük olamaz.';
+  else if (lb && v < lb.sv - 0.0005) r.err = 'Bu değer önceki faturanın ilk endeksinden (' + nf(lb.sv, decOf(lb.sv)) + ') küçük olamaz.';
+  else if (lb && t <= lb.st + D) r.err = 'Bu tarih önceki faturanın başlangıcına çok yakın.';
+  return r;
+};
+const startPrev = () => {
+  const r = evalStart(), box = $('s2-p');
+  box.replaceChildren(); box.className = 'vprev';
+  if (r.err) { if (!r.empty) { box.classList.add('err'); box.append(r.err); if (r.fix) box.append(' ', fixBtn(r.fix, f => { $('s2-v').value = f; startPrev(); $('s2-v').focus(); })); } return; }
+  box.append('Kaydedilecek: ', el('b', null, nf(r.v, decOf(r.v)) + ' m³'), ', ' + fDT.format(r.t) + '. Dönem ' + fDM.format(r.t) + ' – ' + fDM.format(newEt(r.t)) + '.');
+};
+const openStart = () => {
+  if (!st.ready || !isSet(st.S)) return;
+  $('s2-v').value = inp(st.S.sv); $('s2-t').value = toIn(st.S.st); startPrev(); openD($('sdlg')); $('s2-v').focus();
+};
+$('s2-v').addEventListener('input', startPrev);
+$('s2-t').addEventListener('input', startPrev);
+$('s2-c').addEventListener('click', () => closeD($('sdlg')));
+$('sform').addEventListener('submit', e => {
+  e.preventDefault();
+  const r = evalStart();
+  if (r.err) { startPrev(); if (r.empty) { $('s2-p').className = 'vprev err'; $('s2-p').textContent = r.err; } $('s2-v').focus(); return; }
+  const S = clone(st.S), oSt = S.st, oSv = S.sv, lb = linkedBill(st.S), moved = Math.abs(r.t - oSt) >= 6e4, autoWas = Math.abs(S.tg - autoTg(cleanS(clone(st.S)))) < 0.05;
+  S.et = newEt(r.t); S.st = Math.round(r.t); S.sv = Math.round(r.v * 1000) / 1000;
+  if (lb) for (const p of S.past) if (p.st === lb.st && Math.abs(p.et - oSt) < H && Math.abs(p.ev - oSv) < 0.0005) { p.et = S.st; p.ev = S.sv; }
+  if (moved && autoWas) S.tg = autoTg(cleanS(S));
+  closeD($('sdlg')); st.dirty = false; setS(S);
+  toast('Başlangıç okuması kaydedildi: ' + nf(S.sv, decOf(S.sv)) + ' m³');
+});
+const fixMeter = () => { const M = st.M; if (!M || M.bad || !st.ready) return; if (!M.L || M.L.start) openStart(); else openAdd(st.R.find(r => r.id === M.L.id) || M.L); };
+$('mfix').addEventListener('click', fixMeter);
+$('drums').addEventListener('click', fixMeter);
 
 /* ---- daily reminder in the phone's own calendar ---- */
 const icsT = t => { const d = new Date(t + TZ); return '' + d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + '00'; };
@@ -1484,7 +1589,7 @@ $('bkFile').addEventListener('change', async () => {
 $('wipe').addEventListener('click', () => ask('Tüm veriler silinsin mi?', 'Okumaların, ayarların ve görevlerin bu telefondan silinir. Önce yedek almak istersen Vazgeç’e bas.', 'Sil', () => {
   for (const k of [LK, WXK, 'gt-help', 'gt-kur', 'gt-rem', 'gt-bk']) lsDel(k);
   wx = null; st.S = clone(DEF); st.R = []; st.done = {}; st.sel = null; st.helpChecked = false; st.dirty = false;
-  wxApply(); $('kf').reset();
+  wxApply(); $('kf').reset(); $('k-svp').replaceChildren();
   render(); toast('Tüm veriler silindi');
 }));
 
