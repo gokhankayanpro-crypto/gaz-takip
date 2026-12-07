@@ -342,7 +342,7 @@ th{font-weight:600;color:var(--mut)}
 <div class="wrap">
  <div class="vh"><h2>Ayarlar</h2><p class="mut">Rakamlar son faturandan ve ilinin BOTAŞ limitlerinden geliyor.</p></div>
  <div class="grp"><button class="btn pri wide" id="newB" type="button">Yeni fatura geldi</button><p class="hint" style="margin-top:8px">Faturadaki son endeksi girince yeni dönem başlar; eski dönem Geçmiş’te kalır.</p></div>
- <div class="grp"><div class="fld" style="margin-top:0"><label for="s-il" class="gl">İlin</label><select id="s-il"></select><span class="hint">Kademe limitleri (BOTAŞ) ve hava durumu bu ile göre gelir.</span></div></div>
+ <div class="grp"><div class="fld" style="margin-top:0"><span class="gl" id="s-ill">İlin</span><button type="button" class="ilb" id="s-il" aria-labelledby="s-ill s-il"><span class="ilbn"></span></button><span class="hint">Kademe limitleri (BOTAŞ), birim fiyat ve hava durumu bu ile göre gelir. Dokununca 81 ilin 1 m³ fiyatını görüp karşılaştırabilirsin.</span></div></div>
  <div class="grp" id="thGrp"><h3 id="thh">Evin ısıtması</h3><p class="hint" style="margin-top:4px">Oda termostatın var mı? Görevler ve öneriler buna göre değişir.</p><div class="seg" role="radiogroup" aria-labelledby="thh"><label><input type="radio" name="th" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen, Cosa gibi</small></span></label><label><input type="radio" name="th" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla çalışıyor</small></span></label></div></div>
  <form id="sf" novalidate>
   <div class="grp"><h3>Sayacın</h3>
@@ -384,7 +384,7 @@ th{font-weight:600;color:var(--mut)}
     <li>Plan, hedef toplamını günlere hava sıcaklığına göre dağıtır: soğuk güne daha çok, ılık güne daha az pay düşer. Önümüzdeki 16 gün için hava tahmini, sonrası için ilinin aylık normalleri kullanılır.</li>
     <li>Sonraki okuma hedefi, kalan hedefini kalan günlere aynı kuralla böler ve her okumada yeniden hesaplanır.</li>
     <li id="howSrc"></li>
-    <li>Hava verisi: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Uygulama internete yalnızca hava için bağlanır; okumaların hiçbir yere gönderilmez.</li>
+    <li>Hava verisi: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Uygulama internete yalnızca hava tahmini ve fiyat bilgisi için bağlanır; okumaların hiçbir yere gönderilmez.</li>
    </ul>
   </details>
  </div>
@@ -418,6 +418,30 @@ body.setup .band,body.setup .tabs{display:none}
 .fixb{min-height:36px;padding:0 4px;border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline}
 .kdet{margin-top:4px}
 .kdet .how2{font-size:15px}
+.ilb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:10px 12px;font-size:16px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.ilb::after{content:"";flex:none;width:8px;height:8px;margin-right:6px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg)}
+.ilb.ph .ilbn{color:var(--mut)}
+#ildlg{height:calc(100% - 24px);max-height:780px;padding:0;overflow:hidden}
+#ildlg[open]{display:flex;flex-direction:column}
+.ilhd{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.iltop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-right:-8px}
+.iltop .x{font-size:28px;line-height:1}
+#il-q{width:100%;min-height:46px;margin-top:6px;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#il-q:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--ghost)}
+.ilso{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ilso button{min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600}
+.ilso button[aria-pressed=true]{border-color:var(--blue);background:var(--ghost)}
+.ilnt{margin-top:8px;font-size:13px;line-height:1.35;color:var(--mut)}
+.ilsc{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 8px 16px}
+.ill{list-style:none;margin:0;padding:0}
+.ilr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;width:100%;min-height:58px;padding:8px 10px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.ilr:active{background:var(--soft)}
+.iln{font-size:17px;font-weight:600;line-height:1.25}
+.ilf{grid-column:1;margin-top:2px;font-size:14px;line-height:1.3;color:var(--mut);font-variant-numeric:tabular-nums}
+.ild{grid-column:2;grid-row:1/span 2;font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ilr.cur{border-radius:10px;border-bottom-color:transparent;background:var(--ghost)}
+.ilr.cur .ild{color:var(--blue)}
+#il-0{padding:16px 10px}
 </style>
 <main id="v-kur" class="view" hidden>
 <div class="wrap kur">
@@ -427,7 +451,7 @@ body.setup .band,body.setup .tabs{display:none}
   <p>Doğalgaz sayacını her akşam oku. Uygulama, kademe limitini aşmaman için bir sonraki okumada sayacın en fazla kaç olabileceğini söyler.</p>
  </div>
  <form id="kf" novalidate>
-  <div class="fld kgrp"><label class="klab" for="k-il">İlin</label><select id="k-il"><option value="">İlini seç</option></select><span class="hint">Kademe limiti (BOTAŞ) ve hava durumu bu ile göre gelir.</span></div>
+  <div class="fld kgrp"><span class="klab" id="k-ill">İlin</span><button type="button" class="ilb ph" id="k-il" value="" aria-labelledby="k-ill k-il"><span class="ilbn">İlini seç</span></button><span class="hint">Kademe limiti (BOTAŞ), birim fiyat ve hava durumu bu ile göre gelir. Listede her ilin 1 m³ fiyatı da yazar.</span></div>
   <div class="kgrp"><p class="klab" id="k-thh">Evinde oda termostatı var mı?</p><div class="seg" role="radiogroup" aria-labelledby="k-thh"><label><input type="radio" name="th3" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen</small></span></label><label><input type="radio" name="th3" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th3" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla</small></span></label></div></div>
   <div class="kgrp"><p class="klab">Son doğalgaz faturan</p><p class="hint" style="margin-top:2px">Faturada “Son Okuma Tarihi” ve “Son Endeks” yazar.</p>
    <div class="fld"><label for="k-st">Son okuma tarihi</label><input id="k-st" type="date"></div>
@@ -538,6 +562,15 @@ dialog h2{font:700 26px/1.1 "Barlow Condensed",Barlow,sans-serif}
  <h3 class="gh" id="thh2" style="margin-top:16px;color:var(--ink)">Evinde oda termostatı var mı?</h3><div class="seg" role="radiogroup" aria-labelledby="thh2"><label><input type="radio" name="th2" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen, Cosa gibi</small></span></label><label><input type="radio" name="th2" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th2" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla çalışıyor</small></span></label></div>
  <p class="hint" id="h-price" style="margin-top:10px"></p>
  <div class="btns"><button type="button" class="btn pri wide" id="h-ok">Anladım</button></div>
+</dialog>
+<dialog id="ildlg" aria-labelledby="il-h">
+ <div class="ilhd">
+  <div class="iltop"><h2 id="il-h">İlini seç</h2><button type="button" class="ib x" id="il-x" aria-label="Kapat">×</button></div>
+  <input id="il-q" type="search" placeholder="İl ara" autocomplete="off" enterkeyhint="search" aria-label="İl ara" aria-controls="il-l">
+  <div class="ilso" role="group" aria-label="Sıralama"><button type="button" id="il-sa" aria-pressed="true">A–Z</button><button type="button" id="il-sf" aria-pressed="false">Ucuzdan pahalıya</button></div>
+  <p class="ilnt" id="il-nt"></p>
+ </div>
+ <div class="ilsc" id="il-sc"><ul class="ill" id="il-l" aria-label="İller ve 1 m³ fiyatları"></ul><p class="ilnt" id="il-0" hidden>Bu adla il bulunamadı.</p></div>
 </dialog>
 <dialog id="sdlg" aria-labelledby="sh">
  <form id="sform" novalidate>
@@ -1067,7 +1100,7 @@ const renderTh = () => { for (const r of document.querySelectorAll('input[name=t
 const renderKV = M => {
   const kv = $('kv'), S = st.S; kv.replaceChildren();
   if (M.bad) { kv.append(el('dt', null, 'Eksik'), el('dd', null, M.miss.map(mName).join(', ') + ' limiti')); return; }
-  const rows = [['Günlük limit (' + M.bind.map(mName).join(', ') + ')', nf(M.pd, 2) + ' m³ (' + nf(M.pdS, 2) + ' Sm³)'], ['Dönem limiti', m3(M.LT)], ['Hedefle dönem toplamı', m3(M.TT)], ['Gün dağılımı', M.months.map(k => mName(k) + ' ' + M.cnt[k]).join(', ') + ' gün'], ['1 m³ fiyatı, KDV dahil', tl(S.f * S.k1 * (1 + S.kdv / 100)).replace(' TL', '') + ' / ' + tl(S.f * S.k2 * (1 + S.kdv / 100))], ['Limitte fatura', tl(M.billLim)], ['Limit aşılırsa ek', '+' + tl(M.cliff)]];
+  const rows = [['Günlük limit (' + M.bind.map(mName).join(', ') + ')', nf(M.pd, 2) + ' m³ (' + nf(M.pdS, 2) + ' Sm³)'], ['Dönem limiti', m3(M.LT)], ['Hedefle dönem toplamı', m3(M.TT)], ['Gün dağılımı', M.months.map(k => mName(k) + ' ' + M.cnt[k]).join(', ') + ' gün'], ['1 m³ fiyatı, KDV dahil', nf(S.k1 * (1 + S.kdv / 100), 2) + ' / ' + nf(S.k2 * (1 + S.kdv / 100), 2) + ' TL'], ['Limitte fatura', tl(M.billLim)], ['Limit aşılırsa ek', '+' + tl(M.cliff)]];
   rows.push(...priceRows());
   for (const [a, b] of rows) kv.append(el('dt', null, a), el('dd', null, b));
 };
@@ -1084,7 +1117,7 @@ const renderHelp = M => {
 const renderSync = () => {
   const ok = st.lsOK !== false;
   $('sync').dataset.s = ok ? 'local' : 'err'; $('syncT').textContent = ok ? 'Bu telefonda' : 'Kayıt kapalı';
-  $('store').textContent = ok ? 'Okumaların, ayarların ve görevlerin yalnızca bu telefonda saklanır; hiçbir yere gönderilmez. Uygulama internete yalnızca hava tahmini için bağlanır.' : 'Bu tarayıcıda kayıt yapılamıyor (gizli sekme olabilir); sayfayı kapatınca okumalar silinir. Uygulamayı normal sekmede aç ya da ana ekrana ekle.';
+  $('store').textContent = ok ? 'Okumaların, ayarların ve görevlerin yalnızca bu telefonda saklanır; hiçbir yere gönderilmez. Uygulama internete yalnızca hava tahmini ve fiyat bilgisi için bağlanır.' : 'Bu tarayıcıda kayıt yapılamıyor (gizli sekme olabilir); sayfayı kapatınca okumalar silinir. Uygulamayı normal sekmede aç ya da ana ekrana ekle.';
 };
 
 const render = () => {
@@ -1142,10 +1175,10 @@ const saveDone = () => saveLocal();
 
 /* ---- prices and limits: a small data file on the app's own site, checked daily against BOTAŞ ----
    price per Sm³ (VAT excluded) = BOTAŞ wholesale price for the tier + the user's local add-on
-   (distribution company's system usage fee and ÖTV). The add-on is worked out from the user's own bill. */
-const TAR0 = { surum: 1, kontrol: '2026-12-07', fiyat: [{ bas: '2026-04-04', k1: 10.625, k2: 18 }], kdv: 20,
-  fark: { varsayilan: 3.7, iller: { Denizli: 3.28, Ankara: 3.84, 'İstanbul': 4.28 } },
-  limit: { ay: Object.fromEntries(Object.entries(PROV).map(([n, p]) => [n, p[2]])), ym: {} } };
+   (distribution company's system usage fee and ÖTV). Each province's add-on comes from its distribution
+   company's published price; once the user enters a bill with its amount, the add-on is worked out from that bill. */
+const TAR0 = {"surum":2,"kontrol":"2026-12-07","fiyat":[{"bas":"2026-04-04","k1":10.625,"k2":18.0}],"kdv":20,"fark":{"varsayilan":4.0333,"iller":{"Adana":7.5167,"Adıyaman":6.4833,"Afyonkarahisar":5.1667,"Ağrı":6.0167,"Aksaray":5.2667,"Amasya":3.45,"Ankara":3.9083,"Antalya":7.2583,"Ardahan":3.5583,"Artvin":6.9333,"Aydın":5.2667,"Balıkesir":4.475,"Bartın":4.1667,"Batman":3.2083,"Bayburt":4.45,"Bilecik":3.45,"Bingöl":5.4917,"Bitlis":5.4333,"Bolu":3.45,"Burdur":4.7917,"Bursa":2.7333,"Çanakkale":4.4417,"Çankırı":4.4583,"Çorum":4.1833,"Denizli":3.2083,"Diyarbakır":3.1167,"Düzce":3.1667,"Edirne":3.525,"Elazığ":2.1667,"Erzincan":4.6917,"Erzurum":6.4167,"Eskişehir":3.5333,"Gaziantep":2.1417,"Giresun":3.625,"Gümüşhane":4.45,"Hakkari":5.5333,"Hatay":7.5167,"Iğdır":3.6417,"Isparta":4.7917,"İstanbul":3.2417,"İzmir":5.1167,"Kahramanmaraş":5.9417,"Karabük":4.4583,"Karaman":4.1417,"Kars":3.5583,"Kastamonu":4.4583,"Kayseri":4.075,"Kırıkkale":3.5583,"Kırklareli":3.525,"Kırşehir":3.5583,"Kilis":2.1417,"Kocaeli":3.6917,"Konya":3.475,"Kütahya":4.4917,"Malatya":5.3,"Manisa":3.9333,"Mardin":6.3167,"Mersin":7.5167,"Muğla":8.225,"Muş":5.4333,"Nevşehir":2.9083,"Niğde":2.9083,"Ordu":3.625,"Osmaniye":7.5167,"Rize":3.2083,"Sakarya":3.2833,"Samsun":2.6833,"Siirt":3.2083,"Sinop":7.0417,"Sivas":3.8667,"Şanlıurfa":3.9833,"Şırnak":5.5333,"Tekirdağ":3.525,"Tokat":3.45,"Trabzon":3.2083,"Tunceli":7.1917,"Uşak":3.5083,"Van":1.95,"Yalova":3.6333,"Yozgat":4.0333,"Zonguldak":4.1667}}};
+TAR0.limit = { ay: Object.fromEntries(Object.entries(PROV).map(([n, p]) => [n, p[2]])), ym: {} };
 const TK = 'gt-tarife';
 let TAR = TAR0, tarAt = 0, tarBusy = false;
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
@@ -1167,6 +1200,9 @@ const Wat = t => { const ds = dk(t); let w = TAR.fiyat[0]; for (const x of TAR.f
 const feeDef = il => { const f = TAR.fark || {}; return f.iller && okn(f.iller[il], 0, 30) ? f.iller[il] : okn(f.varsayilan, 0, 30) ? f.varsayilan : 3.7; };
 const feeOf = S => okn(S.fee, -5, 30) ? S.fee : feeDef(S.il);
 const pricesAt = (S, t) => { const w = Wat(t), f = feeOf(S); return { k1: Math.round((w.k1 + f) * 1e4) / 1e4, k2: Math.round((w.k2 + f) * 1e4) / 1e4, kdv: TAR.kdv }; };
+/* a province's price per m³ (Sm³ on the bill) with VAT, from BOTAŞ's price and that province's published add-on */
+const ilFiyat = (il, t) => { const f = TAR.fark && TAR.fark.iller ? TAR.fark.iller[il] : NaN; if (!okn(f, 0, 30)) return null; const w = Wat(t), m = 1 + TAR.kdv / 100; return { k1: (w.k1 + f) * m, k2: (w.k2 + f) * m }; };
+const tarNew = o => (o.surum || 1) >= TAR0.surum && o.kontrol >= TAR0.kontrol;
 /* the local add-on implied by a bill: (amount without VAT − BOTAŞ part) ÷ Sm³ */
 const feeFromBill = (S, p) => {
   if (!p || !okn(p.tl, 1, 1e6) || !(p.st >= TIERED)) return NaN;
@@ -1186,11 +1222,12 @@ const staleText = () => {
   const d = (Date.now() - dayMs(TAR.kontrol)) / D;
   return d > 35 ? 'Fiyat ve limit bilgisi en son ' + fDMY.format(dayMs(TAR.kontrol)) + ' tarihinde kontrol edildi. BOTAŞ o günden sonra değiştirdiyse tahminler şaşabilir; internete bağlanınca kendiliğinden güncellenir.' : '';
 };
-const tarLoad = () => { try { const o = JSON.parse(lsGet(TK) || 'null'); if (o && okTar(o.d) && o.d.kontrol >= TAR0.kontrol) { TAR = o.d; tarAt = o.at || 0; } } catch (e) { } };
+const tarLoad = () => { try { const o = JSON.parse(lsGet(TK) || 'null'); if (o && okTar(o.d) && tarNew(o.d)) { TAR = o.d; tarAt = o.at || 0; } } catch (e) { } };
 const tarNews = (a, b) => {
   const m = [], fa = a.fiyat[a.fiyat.length - 1], fb = b.fiyat[b.fiyat.length - 1];
   if (fa.bas !== fb.bas || fa.k1 !== fb.k1 || fa.k2 !== fb.k2) m.push('BOTAŞ fiyatı ' + fDM.format(dayMs(fb.bas)) + ' itibarıyla ' + nf(fb.k1, 3) + ' / ' + nf(fb.k2, 3) + ' TL');
   if (JSON.stringify(a.limit) !== JSON.stringify(b.limit)) m.push('il limitleri');
+  if (JSON.stringify((a.fark || {}).iller) !== JSON.stringify((b.fark || {}).iller)) m.push('il fiyatları');
   if (a.kdv !== b.kdv) m.push('KDV %' + b.kdv);
   return m;
 };
@@ -1199,7 +1236,7 @@ const tarFetch = async force => {
   tarBusy = true;
   try {
     const o = await getJSON('veri/tarife.json', 15000);
-    if (!okTar(o) || o.kontrol < TAR0.kontrol) return;
+    if (!okTar(o) || !tarNew(o)) return;
     const old = TAR, news = tarNews(old, o), changed = JSON.stringify(old) !== JSON.stringify(o);
     TAR = o; tarAt = Date.now(); lsSet(TK, JSON.stringify({ at: tarAt, d: o }));
     if (changed) { if (isSet(st.S)) { recal(st.S); saveLocal(); } render(); if (news.length && st.ready && isSet(st.S)) toast('Güncellendi: ' + news.join(', ') + '.'); }
@@ -1311,7 +1348,7 @@ let onYes = null;
 const ask = (title, text, yes, fn) => { $('cd-h').textContent = title; $('cd-t').textContent = text; $('cd-y').textContent = yes; onYes = fn; openD($('cdlg')); };
 $('cd-y').addEventListener('click', () => { closeD($('cdlg')); const f = onYes; onYes = null; if (f) f(); });
 $('cd-n').addEventListener('click', () => closeD($('cdlg')));
-for (const d of [$('dlg'), $('cdlg'), $('bdlg'), $('hdlg'), $('sdlg')]) d.addEventListener('click', e => { if (e.target !== d) return; const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeD(d); });
+for (const d of [$('dlg'), $('cdlg'), $('bdlg'), $('hdlg'), $('sdlg'), $('ildlg')]) d.addEventListener('click', e => { if (e.target !== d) return; const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeD(d); });
 const openHelp = () => { renderHelp(st.M || build(st.S, st.R, Date.now())); openD($('hdlg')); };
 $('helpB').addEventListener('click', openHelp);
 $('h-ok').addEventListener('click', () => closeD($('hdlg')));
@@ -1477,10 +1514,10 @@ const limFields = (S, reset) => {
   }
 };
 const ADVNOTE = 'Limitler BOTAŞ’ın il tablosundan, fiyatlar BOTAŞ tarifesinden kendiliğinden gelir ve her gün kontrol edilir. BOTAŞ yeni tablo ya da zam açıklayınca uygulama kendini günceller; elle değiştirmen gerekmez.';
-const feeSrcText = S => S.feeSrc === 'fatura' ? 'faturandan hesaplandı' : S.feeSrc === 'elle' ? 'senin yazdığın fiyattan' : 'tahmini; tutarı yazılı ilk faturanla düzelir';
+const feeSrcText = S => S.feeSrc === 'fatura' ? 'faturandan hesaplandı' : S.feeSrc === 'elle' ? 'senin yazdığın fiyattan' : ilFiyat(S.il, Date.now()) ? 'ilindeki dağıtım şirketinin tarifesinden; tutarı yazılı bir faturayla kesinleşir' : 'tahmini; tutarı yazılı ilk faturanla düzelir';
 const fillForm = () => {
   const S = st.S, now = Date.now(), p = pricesAt(S, now), w = Wat(now);
-  ilOpts($('s-il')); $('s-il').value = S.il;
+  ilBtn($('s-il'), S.il);
   $('s-ser').value = S.ser || ''; $('s-rt').value = rtStr(S.rt);
   $('s-st').value = toIn(S.st); $('s-et').value = toIn(S.et); $('s-sv').value = inp(S.sv); $('s-f').value = inp(S.f); $('s-tg').value = inp(S.tg); $('s-k1').value = inp(Math.round(p.k1 * 1000) / 1000);
   $('s-k1h').textContent = '2. kademe: ' + nf(p.k2, 3) + ' TL. İkisi de BOTAŞ fiyatına (' + nf(w.k1, 3) + ' / ' + nf(w.k2, 3) + ' TL) iline özel farkın (' + nf(feeOf(S), 2) + ' TL, ' + feeSrcText(S) + ') eklenerek bulunur. Faturandaki 1. kademe birim fiyat (KDV hariç) farklıysa buraya yaz.';
@@ -1489,7 +1526,7 @@ const fillForm = () => {
 };
 const priceRows = () => {
   const S = st.S, w = Wat(Date.now());
-  return [['BOTAŞ fiyatı (KDV hariç)', nf(w.k1, 3) + ' / ' + nf(w.k2, 3) + ' TL'], ['İline özel fark', nf(feeOf(S), 2) + ' TL, ' + (S.feeSrc === 'fatura' ? 'faturandan' : S.feeSrc === 'elle' ? 'elle' : 'tahmini')], ['Fiyat ve limit kontrolü', fDMY.format(dayMs(TAR.kontrol))]];
+  return [['BOTAŞ fiyatı (KDV hariç)', nf(w.k1, 3) + ' / ' + nf(w.k2, 3) + ' TL'], ['İline özel fark', nf(feeOf(S), 2) + ' TL, ' + (S.feeSrc === 'fatura' ? 'faturandan' : S.feeSrc === 'elle' ? 'elle' : ilFiyat(S.il, Date.now()) ? 'il tarifesinden' : 'tahmini')], ['Fiyat ve limit kontrolü', fDMY.format(dayMs(TAR.kontrol))]];
 };
 $('sf').addEventListener('input', () => { st.dirty = true; });
 $('s-st').addEventListener('change', () => limFields(st.S));
@@ -1519,24 +1556,74 @@ $('sreset').addEventListener('click', () => ask('Varsayılanlara dönülsün mü
   const S = cleanS(Object.assign(clone(st.S), { lim: {}, f: DEF.f, fee: null, feeSrc: null, feeAt: null })); S.tg = autoTg(S); recal(S);
   setS(S); fillForm(); toast('Varsayılan ayarlar yüklendi');
 }));
-$('s-il').addEventListener('change', () => {
-  const il = $('s-il').value;
+$('s-il').addEventListener('click', () => pickIl(st.S.il, il => {
   if (!PROV[il] || il === st.S.il) return;
   const S = cleanS(Object.assign(clone(st.S), { il, lim: {} })); S.tg = autoTg(S);
   wx = null; lsDel(WXK); st.S = S; wxApply(); setS(S); fillForm(); wxFetch(true);
-  toast(il + ' seçildi; limitler ve hava buna göre.');
+  toast(il + ' seçildi; limitler, fiyat ve hava buna göre.');
+}));
+
+/* ---- province picker: every province with today's price per m³, so people can compare ---- */
+const TRF = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
+const trKey = s => String(s).toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, c => TRF[c]);
+const COLL = new Intl.Collator('tr');
+let ilCb = null, ilCur = '', ilSort = 'ad';
+const ilBtn = (b, n) => { b.value = n || ''; b.querySelector('.ilbn').textContent = n || 'İlini seç'; b.classList.toggle('ph', !n); };
+const ilRows = () => Object.keys(PROV).map(n => ({ n, p: ilFiyat(n, Date.now()) }));
+const ilNote = rows => {
+  const k = rows.filter(r => r.p).sort((a, b) => a.p.k1 - b.p.k1), lo = k[0], hi = k[k.length - 1];
+  let t = 'Bugünkü fiyatlar, KDV dahil: il merkezindeki dağıtım şirketinin tarifesi (faturadaki Sm³ başına). Son kontrol ' + fDMY.format(dayMs(TAR.kontrol)) + '.';
+  if (lo && hi && lo !== hi) t += ' En ucuz ' + lo.n + ' ' + nf(lo.p.k1, 2) + ' TL, en pahalı ' + hi.n + ' ' + nf(hi.p.k1, 2) + ' TL.';
+  if (ilCur && ilFiyat(ilCur, Date.now())) t += ' Sağdaki rakam, ' + ilCur + ' ile arasındaki fark.';
+  return t;
+};
+const ilList = () => {
+  const q = trKey($('il-q').value.trim()), all = ilRows(), base = ilCur ? ilFiyat(ilCur, Date.now()) : null;
+  const rows = all.filter(r => !q || trKey(r.n).includes(q));
+  rows.sort(ilSort === 'fiyat' ? (a, b) => (a.p ? a.p.k1 : 1e9) - (b.p ? b.p.k1 : 1e9) || COLL.compare(a.n, b.n) : (a, b) => COLL.compare(a.n, b.n));
+  $('il-nt').textContent = ilNote(all);
+  const ul = $('il-l'); ul.replaceChildren();
+  for (const r of rows) {
+    const cur = r.n === ilCur, d = base && r.p && !cur ? Math.round((r.p.k1 - base.k1) * 100) / 100 : NaN;
+    const side = cur ? 'Seçili' : !isFinite(d) ? null : d === 0 ? 'aynı' : (d > 0 ? '+' : '−') + nf(Math.abs(d), 2) + ' TL';
+    const b = el('button', { type: 'button', class: 'ilr' + (cur ? ' cur' : '') },
+      el('span', { class: 'iln' }, r.n),
+      el('span', { class: 'ilf' }, r.p ? '1 m³ ' + nf(r.p.k1, 2) + ' TL · 2. kademe ' + nf(r.p.k2, 2) + ' TL' : 'Fiyat bilgisi yok'),
+      side ? el('span', { class: 'ild' }, side) : null);
+    b.dataset.il = r.n;
+    if (cur) b.setAttribute('aria-current', 'true');
+    ul.append(el('li', null, b));
+  }
+  $('il-0').hidden = rows.length > 0;
+};
+const ilSortUI = () => { $('il-sa').setAttribute('aria-pressed', String(ilSort === 'ad')); $('il-sf').setAttribute('aria-pressed', String(ilSort === 'fiyat')); };
+const pickIl = (cur, cb) => {
+  ilCur = PROV[cur] ? cur : ''; ilCb = cb; ilSort = 'ad'; $('il-q').value = '';
+  ilSortUI(); ilList(); openD($('ildlg'));
+  const sc = $('il-sc'), c = $('il-l').querySelector('.cur');
+  sc.scrollTop = c ? Math.max(0, c.parentNode.offsetTop - (sc.clientHeight - c.offsetHeight) / 2) : 0;
+};
+$('il-l').addEventListener('click', e => {
+  const b = e.target.closest('.ilr'); if (!b) return;
+  const f = ilCb; ilCb = null; closeD($('ildlg')); if (f) f(b.dataset.il);
 });
+$('il-q').addEventListener('input', () => { ilList(); $('il-sc').scrollTop = 0; });
+$('il-q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const b = $('il-l').querySelector('.ilr'); if (b && $('il-l').children.length === 1) b.click(); else $('il-q').blur(); } });
+$('il-sa').addEventListener('click', () => { ilSort = 'ad'; ilSortUI(); ilList(); $('il-sc').scrollTop = 0; });
+$('il-sf').addEventListener('click', () => { ilSort = 'fiyat'; ilSortUI(); ilList(); $('il-sc').scrollTop = 0; });
+$('il-x').addEventListener('click', () => closeD($('ildlg')));
+$('ildlg').addEventListener('close', () => { ilCb = null; });
 
 /* ---- first run: ask only what the app needs ---- */
-const ilOpts = sel => { if (sel.options.length > 1) return; for (const n of Object.keys(PROV)) sel.append(el('option', { value: n }, n)); };
 const enterSetup = () => {
   if (st.view === 'kur') return;
   st.view = 'kur';
   for (const k in views) $(views[k]).hidden = true;
   $('v-kur').hidden = false; document.body.classList.add('setup');
-  ilOpts($('k-il')); $('k-st').max = dk(Date.now()); $('k-err').textContent = '';
+  ilBtn($('k-il'), PROV[$('k-il').value] ? $('k-il').value : ''); $('k-st').max = dk(Date.now()); $('k-err').textContent = '';
   window.scrollTo(0, 0);
 };
+$('k-il').addEventListener('click', () => pickIl($('k-il').value, il => { ilBtn($('k-il'), il); $('k-err').textContent = ''; }));
 const leaveSetup = () => { document.body.classList.remove('setup'); $('v-kur').hidden = true; show('takip'); };
 $('kf').addEventListener('submit', e => {
   e.preventDefault();
@@ -1671,7 +1758,7 @@ $('bkFile').addEventListener('change', async () => {
 $('wipe').addEventListener('click', () => ask('Tüm veriler silinsin mi?', 'Okumaların, ayarların ve görevlerin bu telefondan silinir. Önce yedek almak istersen Vazgeç’e bas.', 'Sil', () => {
   for (const k of [LK, WXK, 'gt-help', 'gt-kur', 'gt-rem', 'gt-bk']) lsDel(k);
   wx = null; st.S = clone(DEF); st.R = []; st.done = {}; st.sel = null; st.helpChecked = false; st.dirty = false;
-  wxApply(); $('kf').reset(); $('k-svp').replaceChildren();
+  wxApply(); $('kf').reset(); $('k-svp').replaceChildren(); ilBtn($('k-il'), '');
   render(); toast('Tüm veriler silindi');
 }));
 
@@ -1689,7 +1776,7 @@ const renderExtras = () => {
   for (let i = 0; i < 6; i++) { const m0 = d0.getUTCMonth() + i, k = (d0.getUTCFullYear() + Math.floor(m0 / 12)) + '-' + pad(m0 % 12 + 1); ml.push(mName(k) + ' ' + nf(limOf(S, k), 2)); }
   $('howLim').textContent = S.il + ' için aylık limitler (BOTAŞ il tablosu, Sm³): ' + ml.join(', ') + '.';
   const w = Wat(Date.now());
-  $('howSrc').textContent = 'Fiyat: BOTAŞ konut tarifesi (' + fDMY.format(dayMs(w.bas)) + ' itibarıyla 1. kademe ' + nf(w.k1, 3) + ', 2. kademe ' + nf(w.k2, 3) + ' TL/Sm³, KDV ve ÖTV hariç) ile iline özel farkın (dağıtım şirketinin sistem kullanım bedeli ve ÖTV) toplamı; üstüne KDV %' + TAR.kdv + '. Fark, tutarı yazılı faturandan hesaplanır. Limitler ve BOTAŞ fiyatı her gün resmi kaynaklardan kontrol edilir; son kontrol: ' + fDMY.format(dayMs(TAR.kontrol)) + '.';
+  $('howSrc').textContent = 'Fiyat: BOTAŞ konut tarifesi (' + fDMY.format(dayMs(w.bas)) + ' itibarıyla 1. kademe ' + nf(w.k1, 3) + ', 2. kademe ' + nf(w.k2, 3) + ' TL/Sm³, KDV ve ÖTV hariç) ile iline özel farkın (dağıtım şirketinin sistem kullanım bedeli ve ÖTV) toplamı; üstüne KDV %' + TAR.kdv + '. Fark, ilindeki dağıtım şirketinin tarifesinden gelir; tutarı yazılı bir fatura girersen faturandan hesaplanır. 81 ilin fiyatını Ayarlar’da ilinin üstüne dokunarak karşılaştırabilirsin. Limitler ve fiyatlar her gün resmi kaynaklardan kontrol edilir; son kontrol: ' + fDMY.format(dayMs(TAR.kontrol)) + '.';
   const kc = $('kurC'), hide = !!lsGet('gt-kur') || (inst && rem);
   kc.hidden = hide;
   if (!hide) {

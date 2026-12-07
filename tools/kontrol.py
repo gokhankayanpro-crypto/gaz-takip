@@ -24,7 +24,20 @@ def dump(T):
     out, keys = ['{'], list(T)
     for i, k in enumerate(keys):
         v, comma = T[k], (',' if i < len(keys) - 1 else '')
-        if k == 'limit':
+        if k == 'fark':
+            out.append(' "fark": {')
+            ks = list(v)
+            for jj, kk in enumerate(ks):
+                c2 = ',' if jj < len(ks) - 1 else ''
+                if kk in ('iller', 'kaynak') and isinstance(v[kk], dict):
+                    out.append('  %s: {' % json.dumps(kk))
+                    it = list(v[kk].items())
+                    for j, (n, a) in enumerate(it): out.append('   %s: %s%s' % (json.dumps(n, ensure_ascii=False), json.dumps(a, ensure_ascii=False), ',' if j < len(it) - 1 else ''))
+                    out.append('  }' + c2)
+                else:
+                    out.append('  %s: %s%s' % (json.dumps(kk), json.dumps(v[kk], ensure_ascii=False), c2))
+            out.append(' }' + comma)
+        elif k == 'limit':
             out.append(' "limit": {'); out.append('  "ay": {')
             it = list(v['ay'].items())
             for j, (n, a) in enumerate(it): out.append('   %s: %s%s' % (json.dumps(n, ensure_ascii=False), json.dumps(a), ',' if j < len(it) - 1 else ''))
@@ -57,9 +70,17 @@ def main():
     fk = T.get('fark') or {}
     if not sayi(fk.get('varsayilan'), 0, 30):
         hata('fark.varsayilan 0 ile 30 arasında olmalı')
-    for n, v in (fk.get('iller') or {}).items():
-        if n not in ILLER or not sayi(v, 0, 30):
-            hata('fark.iller hatalı: %s' % n)
+    if 'kontrol' in fk and (not gun(fk['kontrol']) or fk['kontrol'] > T['kontrol']):
+        hata('fark.kontrol YYYY-AA-GG olmalı ve kontrol tarihinden ileri olmamalı')
+    fi = fk.get('iller') or {}
+    if sorted(fi) != sorted(ILLER):
+        hata('fark.iller 81 ilin tamamını içermeli (eksik: %s, fazla: %s)' % (sorted(set(ILLER) - set(fi)), sorted(set(fi) - set(ILLER))))
+    for n, v in fi.items():
+        if not sayi(v, 0.3, 12):
+            hata('fark.iller[%s] 0,3 ile 12 arasında olmalı: %r' % (n, v))
+    for n, v in (fk.get('kaynak') or {}).items():
+        if n not in ILLER or not (isinstance(v, list) and len(v) == 3 and all(isinstance(x, str) for x in v)):
+            hata('fark.kaynak[%s] [şirket, ay, adres] biçiminde olmalı' % n)
     L = T.get('limit') or {}
     ay = L.get('ay') or {}
     if sorted(ay) != sorted(ILLER):
@@ -102,9 +123,19 @@ def main():
         yeni_ym = sorted(set(L.get('ym') or {}) - set((O.get('limit') or {}).get('ym') or {}))
         if yeni_ym:
             print('DEĞİŞİKLİK: yeni yayımlanmış aylar: ' + ', '.join(yeni_ym))
+        ofi = (O.get('fark') or {}).get('iller') or {}
+        for n in ILLER:
+            eski, yeni = ofi.get(n), fi[n]
+            if eski != yeni:
+                print('DEĞİŞİKLİK: %s il farkı %s -> %s' % (n, eski, yeni))
+                if eski and abs(yeni - eski) / eski > 0.3:
+                    print('UYARI: %s il farkı %%30\'dan fazla değişti; dağıtım şirketinin tarifesini yeniden kontrol et' % n)
     son = F[-1]
     print('TAMAM | kontrol %s | BOTAŞ fiyatı %s: %s / %s TL/Sm³ | KDV %%%s | yayımlanmış aylar: %s' % (T['kontrol'], son['bas'], son['k1'], son['k2'], T['kdv'], ', '.join(sorted(L.get('ym') or {}))))
-    print('Denizli (Oca–Ara):', ay['Denizli'])
+    m = 1 + T['kdv'] / 100
+    il1 = sorted((round((son['k1'] + fi[n]) * m, 2), n) for n in ILLER)
+    print('Bugünkü 1. kademe (KDV dahil): en ucuz %s %.2f, en pahalı %s %.2f, Denizli %.2f TL' % (il1[0][1], il1[0][0], il1[-1][1], il1[-1][0], (son['k1'] + fi['Denizli']) * m))
+    print('Denizli limitleri (Oca–Ara):', ay['Denizli'])
     if '--yaz' in sys.argv:
         open(p, 'w', encoding='utf-8').write(dump(T))
         print('Dosya düzenli biçimde yeniden yazıldı.')

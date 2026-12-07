@@ -17,7 +17,28 @@ Uygulama fiyat ve limitleri `veri/tarife.json` dosyasından okur. Bu dosya her g
 - Yeni tablo yayımlandıysa 81 ilin değerlerini resmi PDF'ten al ve bağımsız bir kopyayla (tablo veren bir haber) karşılaştır. Tek bir değer bile tutmuyorsa dosyaya yazma; durumu bildir.
 - Yayımlanan her ay için `limit.ym["YYYY-AA"]` alanına 81 ilin değerini yaz. Aynı takvim ayını `limit.ay` içinde de güncelle; bu alan ileriki yıllar için en son bilinen değerdir.
 
-## 3. Kaydet
+## 3. İl fiyatları (dağıtım şirketi farkı)
+
+Uygulama il seçme listesinde 81 ilin 1 m³ fiyatını (KDV dahil) gösterir. Faturası girilmemiş kullanıcının hesabında da bu fiyatı kullanır. Dosyada her il için yalnızca **fark** durur (`fark.iller`, TL/Sm³, KDV hariç):
+
+    fark = dağıtım şirketinin KDV dahil 1. kademe birim fiyatı ÷ (1 + KDV/100) − BOTAŞ 1. kademe fiyatı
+
+Uygulama il fiyatını şöyle bulur: (BOTAŞ fiyatı + fark) × (1 + KDV/100). Bu yüzden **BOTAŞ zam yapınca farka dokunma**; il fiyatları kendiliğinden güncellenir. Fark yalnızca iki durumda değişir: EPDK bir dağıtım şirketinin sistem kullanım bedelini (perakende satış tarifesini) değiştirirse ya da doğalgazın ÖTV'si değişirse.
+
+- **Her gün:** EPDK'nın dağıtım şirketleri için yeni bir "sistem kullanım bedeli" ya da "perakende satış tarifesi" kararı verip vermediğine (Resmi Gazete, epdk.gov.tr) ve doğalgaz ÖTV'sinin değişip değişmediğine bak. Değişiklik yoksa ve `fark.kontrol` 30 günden yeni ise bu adımda başka bir şey yapma.
+- **`fark.kontrol` 30 günden eskiyse ya da bir karar gördüysen:** şu 5 ilin fiyatını kontrol et: İstanbul, Ankara, İzmir, Denizli, Antalya.
+  - Kaynak: `https://dogalgaztakip.com.tr/<il>-dogalgaz-kademe-limiti/`. İl adı küçük harfle ve Türkçe harfler olmadan yazılır: istanbul, izmir, sanliurfa.
+  - Sayfadaki birim fiyat tablosundan KDV dahil 1. ve 2. kademe fiyatını oku. Sayfadaki örnek hesabın rakamlarını alma.
+  - Sayfa şirketin resmi tarife bağlantısını da gösterir. Açılabiliyorsa rakamı oradan da doğrula.
+  - Bulduğun fiyatı dosyadaki değerle karşılaştır: (BOTAŞ k1 + fark) × 1,2. Aradaki fark 0,02 TL'den büyükse ya da karar o şirketleri kapsıyorsa, ilgili illerin hepsini aynı yolla yeniden topla. Gerekirse 81 ilin tamamını topla.
+  - Kontrol bitince `fark.kontrol` alanını bugünün tarihine çek.
+- Bu siteden sayfaları **tek tek** iste. Aynı anda çok istek atınca site geçici olarak engelliyor. Engellenirsen biraz bekleyip yeniden dene.
+- Her il için iki kontrol yap. Tutmayan değeri yazma:
+  - 2. kademe − 1. kademe = (BOTAŞ k2 − BOTAŞ k1) × (1 + KDV/100) olmalı. Şu an bu 8,85 TL.
+  - Fark 0,3 ile 12 TL arasında olmalı.
+- Yeni değeri `fark.iller` içine 4 ondalıkla yaz. `fark.kaynak` içine `["Şirket", "Ay Yıl", "resmi kaynak adresi"]` yaz. `fark.varsayilan` 81 farkın ortancasıdır; değerler değişirse onu da güncelle.
+
+## 4. Kaydet
 
 1. Kontroller başarıyla bittiyse `kontrol` alanını bugünün tarihine çek. Değişiklik olmasa bile çek: uygulama bu tarihten verinin taze olduğunu anlar.
 2. Değişiklik olduysa `gecmis` listesine kısa bir satır ekle.
@@ -30,5 +51,5 @@ Uygulama fiyat ve limitleri `veri/tarife.json` dosyasından okur. Bu dosya her g
 
 ## Dosyada olmayanlar
 
-- **İl farkı:** Dağıtım şirketinin sistem kullanım bedeli ve ÖTV ilden ile değişir. Uygulama bunu her kullanıcının tutarı yazılı faturasından hesaplar. `fark` alanı yalnızca fatura girilmeden önce kullanılan tahmindir.
+- **Kullanıcının kendi farkı:** Kullanıcı tutarı yazılı bir fatura girince uygulama farkı onun faturasından hesaplar ve il değeri yerine onu kullanır. Bu bilgi yalnızca kullanıcının telefonunda durur.
 - **Hava durumu:** Her telefon Open-Meteo'dan kendisi çeker.
