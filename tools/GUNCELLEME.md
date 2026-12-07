@@ -6,9 +6,10 @@ Uygulama fiyat ve limitleri `veri/tarife.json` dosyasından okur. Bu dosya her g
 
 - BOTAŞ'ın güncel **Doğal Gaz Toptan Satış Fiyat Tarifesi**ni bul. Resmi kaynak botas.gov.tr'deki tarife sayfası ya da PDF'idir; haberler yalnızca ipucu sayılır.
 - Konut tüketicileri için **Kademe-1** ve **Kademe-2** fiyatını (TL/Sm³, KDV ve ÖTV hariç) ve geçerlilik tarihini oku.
+- Aynı tarifede **şehit aileleri ile muharip ve malul gaziler** için konut fiyatı da yazar. Bu abonelere kademe uygulanmaz ve fiyat 1. kademenin yarısıdır (şu an 5,3125 TL/Sm³). Bu değer `ind` alanında durur.
 - `fiyat` listesinin son kaydı aynıysa değişiklik yoktur.
 - Farklıysa listenin sonuna yeni kayıt ekle:
-  `{"bas": "YYYY-AA-GG", "k1": 0.0, "k2": 0.0, "kaynak": "BOTAŞ tarifesi, <tarih>"}`
+  `{"bas": "YYYY-AA-GG", "k1": 0.0, "k2": 0.0, "ind": 0.0, "kaynak": "BOTAŞ tarifesi, <tarih>"}`
 - Yeni rakamı ancak şu iki yoldan biriyle doğruladıysan yaz: BOTAŞ'ın kendi belgesi, ya da aynı değeri veren en az iki güvenilir kaynak.
 
 ## 2. İl limitleri
@@ -23,20 +24,21 @@ Uygulama il seçme listesinde 81 ilin 1 m³ fiyatını (KDV dahil) gösterir. Fa
 
     fark = dağıtım şirketinin KDV dahil 1. kademe birim fiyatı ÷ (1 + KDV/100) − BOTAŞ 1. kademe fiyatı
 
-Uygulama il fiyatını şöyle bulur: (BOTAŞ fiyatı + fark) × (1 + KDV/100). Bu yüzden **BOTAŞ zam yapınca farka dokunma**; il fiyatları kendiliğinden güncellenir. Fark yalnızca iki durumda değişir: EPDK bir dağıtım şirketinin sistem kullanım bedelini (perakende satış tarifesini) değiştirirse ya da doğalgazın ÖTV'si değişirse.
+Uygulama il fiyatını şöyle bulur: (BOTAŞ fiyatı + fark) × (1 + KDV/100). Bu yüzden **BOTAŞ zam yapınca farka dokunma**; il fiyatları kendiliğinden güncellenir. Fark, dağıtım şirketinin sistem kullanım bedeliyle ve doğalgazın ÖTV'siyle değişir. EPDK sistem kullanım bedellerini her ay enflasyona göre biraz artırır. Bu yüzden il farkları her ay %1–3 kadar büyür; ayrıca EPDK bazen bir şirketin tarifesini baştan değiştirir.
 
-- **Her gün:** EPDK'nın dağıtım şirketleri için yeni bir "sistem kullanım bedeli" ya da "perakende satış tarifesi" kararı verip vermediğine (Resmi Gazete, epdk.gov.tr) ve doğalgaz ÖTV'sinin değişip değişmediğine bak. Değişiklik yoksa ve `fark.kontrol` 30 günden yeni ise bu adımda başka bir şey yapma.
-- **`fark.kontrol` 30 günden eskiyse ya da bir karar gördüysen:** şu 5 ilin fiyatını kontrol et: İstanbul, Ankara, İzmir, Denizli, Antalya.
+- **Her gün 10 il yenile.** `fark.kaynak` içinde ayı (ikinci alan, ör. "Kasım 2026") bu aydan eski olan illeri bul ve alfabetik sırayla ilk 10'unu yenile. Ay başında 81 ilin hepsi eski sayılır; 9 günde hepsi yenilenir.
   - Kaynak: `https://dogalgaztakip.com.tr/<il>-dogalgaz-kademe-limiti/`. İl adı küçük harfle ve Türkçe harfler olmadan yazılır: istanbul, izmir, sanliurfa.
-  - Sayfadaki birim fiyat tablosundan KDV dahil 1. ve 2. kademe fiyatını oku. Sayfadaki örnek hesabın rakamlarını alma.
+  - Sayfadaki birim fiyat tablosundan KDV dahil 1. ve 2. kademe fiyatını ve ayını oku. Sayfadaki örnek hesabın rakamlarını alma. Sayfada bu ayın fiyatı yoksa o ile dokunma; yarın yeniden dene.
   - Sayfa şirketin resmi tarife bağlantısını da gösterir. Açılabiliyorsa rakamı oradan da doğrula.
-  - Bulduğun fiyatı dosyadaki değerle karşılaştır: (BOTAŞ k1 + fark) × 1,2. Aradaki fark 0,02 TL'den büyükse ya da karar o şirketleri kapsıyorsa, ilgili illerin hepsini aynı yolla yeniden topla. Gerekirse 81 ilin tamamını topla.
-  - Kontrol bitince `fark.kontrol` alanını bugünün tarihine çek.
+- **Her gün EPDK'ya da bak.** Dağıtım şirketleri için yeni bir "sistem kullanım bedeli" ya da "perakende satış tarifesi" kararı (Resmi Gazete, epdk.gov.tr) ya da doğalgaz ÖTV'sinde değişiklik varsa, ilgili illeri sıra beklemeden yenile.
 - Bu siteden sayfaları **tek tek** iste. Aynı anda çok istek atınca site geçici olarak engelliyor. Engellenirsen biraz bekleyip yeniden dene.
+- **Teyit bekliyor listesi (`fark.teyitsiz`).** Uygulama bu illerin fiyatının yanına "teyit bekliyor" yazar.
+  - Listedeki iller için her gün ikinci bir kaynak ara: dağıtım şirketinin kendi sitesi, EPDK kararı ya da fiyatı il il veren bir haber. İki kaynak aynı fiyatı veriyorsa ili listeden çıkar.
+  - Bir ilin sayfası resmi bir kaynak göstermiyorsa ve başka bir kaynak da bulamıyorsan, ya da başka bir kaynak farklı bir fiyat veriyorsa, ili listeye ekle.
 - Her il için iki kontrol yap. Tutmayan değeri yazma:
   - 2. kademe − 1. kademe = (BOTAŞ k2 − BOTAŞ k1) × (1 + KDV/100) olmalı. Şu an bu 8,85 TL.
   - Fark 0,3 ile 12 TL arasında olmalı.
-- Yeni değeri `fark.iller` içine 4 ondalıkla yaz. `fark.kaynak` içine `["Şirket", "Ay Yıl", "resmi kaynak adresi"]` yaz. `fark.varsayilan` 81 farkın ortancasıdır; değerler değişirse onu da güncelle.
+- Yeni değeri `fark.iller` içine 4 ondalıkla yaz. `fark.kaynak` içine `["Şirket", "Ay Yıl", "resmi kaynak adresi"]` yaz. `fark.varsayilan` 81 farkın ortancasıdır; değerler değişirse onu da güncelle. O gün en az bir il yenilediysen `fark.kontrol` alanını bugünün tarihine çek.
 
 ## 4. Kaydet
 

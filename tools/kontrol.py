@@ -64,6 +64,10 @@ def main():
             hata('fiyat tarihleri sıralı ve benzersiz olmalı: %r' % x)
         if not sayi(x.get('k1'), 1, 500) or not sayi(x.get('k2'), x['k1'], 1000):
             hata('fiyat değerleri hatalı: %r' % x)
+        elif 'ind' in x and not sayi(x['ind'], 0.01, x['k1']):
+            hata('şehit yakını / gazi fiyatı (ind) 1. kademeden küçük olmalı: %r' % x)
+        elif 'ind' in x and abs(x['ind'] - x['k1'] / 2) > 0.01:
+            print('UYARI: şehit yakını / gazi fiyatı 1. kademenin yarısı değil (%s); BOTAŞ belgesinden kontrol et' % x['ind'])
         prev = x['bas']
     if not sayi(T.get('kdv'), 0, 50):
         hata('kdv 0 ile 50 arasında olmalı')
@@ -78,6 +82,9 @@ def main():
     for n, v in fi.items():
         if not sayi(v, 0.3, 12):
             hata('fark.iller[%s] 0,3 ile 12 arasında olmalı: %r' % (n, v))
+    ty = fk.get('teyitsiz', [])
+    if not isinstance(ty, list) or any(n not in ILLER for n in ty):
+        hata('fark.teyitsiz geçerli il adlarından oluşan bir liste olmalı')
     for n, v in (fk.get('kaynak') or {}).items():
         if n not in ILLER or not (isinstance(v, list) and len(v) == 3 and all(isinstance(x, str) for x in v)):
             hata('fark.kaynak[%s] [şirket, ay, adres] biçiminde olmalı' % n)
@@ -105,6 +112,13 @@ def main():
     if onc:
         O = json.load(open(onc, encoding='utf-8'))
         of = [(x['bas'], x['k1'], x['k2']) for x in O.get('fiyat', [])]
+        oind = {x['bas']: x.get('ind') for x in O.get('fiyat', [])}
+        for x in F:
+            if x.get('ind') != oind.get(x['bas'], x.get('ind')):
+                print('DEĞİŞİKLİK: %s şehit yakını / gazi fiyatı %s -> %s' % (x['bas'], oind.get(x['bas']), x.get('ind')))
+        oty = set((O.get('fark') or {}).get('teyitsiz', []))
+        for n in sorted(set(ty) ^ oty):
+            print('DEĞİŞİKLİK: %s %s' % (n, 'teyit bekliyor listesine eklendi' if n in ty else 'teyit edildi, listeden çıktı'))
         for x in F:
             if (x['bas'], x['k1'], x['k2']) not in of:
                 print('DEĞİŞİKLİK: yeni BOTAŞ fiyatı %s: %s / %s' % (x['bas'], x['k1'], x['k2']))
