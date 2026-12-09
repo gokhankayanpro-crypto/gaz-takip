@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gaz Takip</title>
 <meta name="description" content="Doğalgaz sayacını takip et, kademe limitini aşma. 81 ilin BOTAŞ limitleri, hava durumuna göre plan. Verilerin yalnızca telefonunda kalır.">
-<meta name="theme-color" content="#1b5fd0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f2d5e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1017" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gaz Takip">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -29,261 +29,459 @@
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* VOICE   everyday money tool: calm, exact, plain words
-   IDEA    the gas meter itself: drum digits, black for m3 and red for decimals, on a blue-flame band
-   PICTURE the meter face with the latest reading and the meter number to stay under at the next reading
-   COLOUR  flame-blue band, white ground, charcoal meter body, meter red for overshoot; night: deep blue on near-black
-   TYPE    Barlow Condensed for drum digits and titles, Barlow for text and figures
-   LAYOUT  one phone column up to 560px: band, this bill, next task, chart, weather; fixed tab bar with a raised + */
-:root{color-scheme:light;--bg:#fff;--ink:#141820;--mut:#5a6372;--line:#e1e5ec;--soft:#f1f4f8;--card:#fff;--band:#1b5fd0;--bmut:#d4e2ff;--fab:#1b5fd0;--blue:#257de0;--ghost:rgba(37,125,224,.26);--red:#dc3c3d;--amber:#c98400;--green:#0a8f1f}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0a0f17;--ink:#e6ebf2;--mut:#9aa5b4;--line:#222b38;--soft:#131b28;--card:#111824;--band:#0f2d5e;--bmut:#aac4ef;--fab:#338ced;--blue:#338ced;--ghost:rgba(51,140,237,.32);--red:#eb6263;--amber:#fbb315;--green:#34c24b}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0f17;--ink:#e6ebf2;--mut:#9aa5b4;--line:#222b38;--soft:#131b28;--card:#111824;--band:#0f2d5e;--bmut:#aac4ef;--fab:#338ced;--blue:#338ced;--ghost:rgba(51,140,237,.32);--red:#eb6263;--amber:#fbb315;--green:#34c24b}}
+   IDEA    one glance in the evening: how high the meter may go tonight, how much of the limit is left, the bill, the days
+   PICTURE soft white cards on a pale ground; the meter's black and red drums kept small as the last reading
+   COLOUR  one blue for actions, status green / amber / red only where it means something; night: deep ink ground
+   TYPE    Barlow for text and figures, Barlow Condensed only for meter digits
+   LAYOUT  one phone column up to 560px: tonight, limit, bill, chart; everything else folds into "Ayrıntılar";
+           fixed tab bar with a labelled read button in the middle */
+:root{color-scheme:light;--bg:#f3f5f9;--card:#fff;--ink:#101828;--mut:#5b6576;--line:#e3e8ef;--soft:#eef2f7;--blue:#2563eb;--onblue:#fff;--bsoft:#e8effd;--ghost:rgba(37,99,235,.17);--green:#11904d;--gsoft:#e2f4e9;--amber:#b87700;--asoft:#fff3d8;--red:#d6392f;--rsoft:#fde8e6;--shadow:0 1px 2px rgba(16,24,40,.05),0 6px 20px -10px rgba(16,24,40,.14);--fab:#2563eb}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1017;--card:#151c27;--ink:#e9eef6;--mut:#a3adbc;--line:#263142;--soft:#1c2534;--blue:#5e9dff;--onblue:#07101e;--bsoft:#18273f;--ghost:rgba(94,157,255,.27);--green:#43d27e;--gsoft:#13291d;--amber:#f2b744;--asoft:#2d2513;--red:#ff6f66;--rsoft:#341c1b;--shadow:0 0 0 1px rgba(255,255,255,.045),0 10px 26px -14px rgba(0,0,0,.8);--fab:#5e9dff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1017;--card:#151c27;--ink:#e9eef6;--mut:#a3adbc;--line:#263142;--soft:#1c2534;--blue:#5e9dff;--onblue:#07101e;--bsoft:#18273f;--ghost:rgba(94,157,255,.27);--green:#43d27e;--gsoft:#13291d;--amber:#f2b744;--asoft:#2d2513;--red:#ff6f66;--rsoft:#341c1b;--shadow:0 0 0 1px rgba(255,255,255,.045),0 10px 26px -14px rgba(0,0,0,.8);--fab:#5e9dff}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(108px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
-h1,h2,h3,p,ul,ol{margin:0}
-button,input{font:inherit;color:inherit}
+h1,h2,h3,p,ul,ol,dl{margin:0}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .mut{color:var(--mut)}.nw{white-space:nowrap}[hidden]{display:none!important}
-.h2{font-size:21px;font-weight:600;line-height:1.2;text-wrap:balance}
+a{color:var(--blue)}
+.num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
 
-<style>
-.band{background:var(--band);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 0 24px}
-.top{display:flex;align-items:center;gap:10px;min-height:56px}
-.logo{width:38px;height:38px;flex:none}
-.ttl{font:700 32px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em}
-.per{font-size:14px;color:var(--bmut);margin-top:3px}
+/* top bar */
+.top{padding-top:env(safe-area-inset-top,0px)}
+.topin{display:flex;align-items:center;gap:12px;min-height:68px}
+.logo{width:40px;height:40px;flex:none;border-radius:12px;box-shadow:var(--shadow)}
+.ttl{font-size:21px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.per{margin-top:2px;font-size:14px;color:var(--mut)}
 .tr{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
-.sync{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--bmut);white-space:nowrap}
+.sync{display:none;align-items:center;gap:6px;padding:0 10px;min-height:32px;border-radius:999px;background:var(--rsoft);color:var(--red);font-size:13px;font-weight:600;white-space:nowrap}
+.sync[data-s=err]{display:flex}
 .sync i{width:8px;height:8px;border-radius:50%;background:currentColor}
-.sync[data-s=local] i{background:#62e07c}.sync[data-s=err] i{background:#ff7d70}
-.hb{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:700 21px/1 Barlow,sans-serif}
-.meter{margin-top:12px;background:#1a1f27;border-radius:16px;padding:14px 14px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),inset 0 -3px 0 rgba(0,0,0,.35),0 12px 26px -14px rgba(0,0,0,.6)}
-.drums{display:flex;align-items:center;gap:3px}
-.drum{position:relative;flex:none;width:clamp(27px,8.6vw,40px);height:clamp(42px,13vw,56px);background:#0a0c10;border-radius:5px;overflow:hidden}
-.drum::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.6),transparent 32%,transparent 68%,rgba(0,0,0,.6));pointer-events:none}
+.hb{width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-weight:700;font-size:19px;line-height:1;display:grid;place-items:center}
+
+/* cards */
+.card{margin-top:12px;padding:18px;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
+.chd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ct,.h2{font-size:17px;font-weight:600;line-height:1.3;text-wrap:balance}
+.lab{font-size:14px;color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ban{margin-top:6px;padding:12px 14px;border-radius:16px;background:var(--asoft);font-size:15px}
+.isbad .dep{display:none!important}
+
+/* tonight */
+.hc{position:relative;overflow:hidden;padding:18px 18px 16px;--st:var(--blue);--sts:var(--bsoft)}
+.hc[data-s=ok],.hc[data-s=done]{--st:var(--green);--sts:var(--gsoft)}
+.hc[data-s=warn],.hc[data-s=bad]{--st:var(--amber);--sts:var(--asoft)}
+.hc[data-s=over],.hc[data-s=lost]{--st:var(--red);--sts:var(--rsoft)}
+.hc[data-s=load]{--st:var(--mut);--sts:var(--soft)}
+.hc::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--st)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:999px;background:var(--sts);font-weight:600;font-size:15px}
+.pill b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--st);color:var(--card)}
+.pill b svg{width:16px;height:16px}
+.hl{margin-top:14px;font-size:15px;font-weight:500;color:var(--mut)}
+.hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin-top:2px}
+.hero strong{font:700 clamp(46px,14.2vw,66px)/1.02 Barlow,sans-serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.hero span{font-size:22px;font-weight:600;color:var(--mut)}
+.verdict{margin-top:10px;font-size:17px;font-weight:500;line-height:1.4;text-wrap:pretty}
+.hcap{margin-top:4px;font-size:15px;line-height:1.45;color:var(--mut);text-wrap:pretty}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:16px;border:0;border-radius:16px;background:var(--blue);color:var(--onblue);font-weight:700;font-size:18px;box-shadow:0 10px 22px -12px var(--blue)}
+.cta svg{width:22px;height:22px}
+.cta:active{transform:translateY(1px)}
+.meter{margin-top:12px;padding:12px;border-radius:16px;background:var(--soft)}
+.drums{display:flex;align-items:center;gap:2px;cursor:pointer}
+.drum{position:relative;flex:none;width:clamp(19px,6.9vw,32px);height:clamp(28px,10vw,46px);background:#121720;border-radius:5px;overflow:hidden}
+.drum+.drum{margin-left:1px}
+.drum::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),transparent 32%,transparent 68%,rgba(0,0,0,.55));pointer-events:none}
 .drum.r{background:#c42830}
 .col{display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .ni .col{transition:none}
-.col span{display:flex;height:clamp(42px,13vw,56px);align-items:center;justify-content:center;font:600 clamp(27px,8.4vw,38px)/1 "Barlow Condensed",Barlow,sans-serif;color:#fff}
+.col span{display:flex;height:clamp(28px,10vw,46px);align-items:center;justify-content:center;font:600 clamp(19px,6.4vw,30px)/1 "Barlow Condensed",Barlow,sans-serif;color:#fff}
 .drum.dim span{color:rgba(255,255,255,.42)}
-.comma{color:#fff;font:700 26px/1 Barlow,sans-serif;align-self:flex-end;padding:0 1px 2px}
-.unit{margin-left:auto;padding-left:8px;font-weight:600;font-size:18px;color:#c8d0dc}
-.mcap{margin-top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:14px;color:#b7c1d0}
-.mcap .old{color:#ffc94a;font-weight:600}
-.mcap{align-items:center}.mleft{display:inline-flex;align-items:center;gap:8px}
-.mfix{min-height:32px;padding:0 12px;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:600}
-.drums{cursor:pointer}
-.cta{margin-top:12px;width:100%;min-height:48px;border:0;border-radius:12px;background:#fff;color:#123e8c;font-weight:700;font-size:17px}
-.pill{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:5px 14px 5px 5px;border-radius:999px;background:rgba(255,255,255,.15);font-weight:600;font-size:15px}
-.pill b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bmut);color:#0b1b33}
-.pill b svg{width:16px;height:16px}
-.pill[data-s=ok] b,.pill[data-s=done] b{background:#62e07c}.pill[data-s=warn] b,.pill[data-s=bad] b{background:#ffc94a}.pill[data-s=over] b,.pill[data-s=lost] b{background:#ff7d70}
-.hl{margin-top:14px;font-size:15px;color:var(--bmut)}
-.hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:2px}
-.hero strong{font:700 clamp(48px,15vw,72px)/1 Barlow,sans-serif;letter-spacing:-.02em}
-.hero span{font-size:24px;font-weight:600}
-.hcap{font-size:15px;color:var(--bmut);margin-top:6px;max-width:46ch}
-.verdict{margin-top:12px;font-size:17px;line-height:1.45;max-width:44ch}
-</style>
-<header class="band">
- <div class="wrap">
-  <div class="top">
-   <svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#fff"/><path d="M18 5.5c1.7 4.6 7.4 7.2 7.4 13.9a7.4 7.4 0 0 1-14.8 0c0-3.3 1.6-5.4 3.4-7.3.5 2.3 1.7 3.8 3.3 4.4-.6-3.9-.6-7.5.7-11z" fill="#1b5fd0"/><path d="M18 17c1 2.1 3.5 3.3 3.5 6.2a3.5 3.5 0 0 1-7 0c0-1.7.9-2.8 1.7-3.6.3 1 .8 1.7 1.5 2-.1-1.7 0-3.2.3-4.6z" fill="#8cbcff"/></svg>
-   <div><h1 class="ttl">Gaz Takip</h1><p class="per" id="per"></p></div>
-   <div class="tr"><div class="sync" id="sync" data-s="load" role="status"><i></i><span id="syncT">Bu telefonda</span></div><button class="hb" id="helpB" type="button" aria-label="Nasıl kullanılır?">?</button></div>
-  </div>
-  <div id="bandMain">
-   <div class="meter">
-    <div class="drums ni" id="drums" role="img" aria-label="Sayaç"></div>
-    <div class="mcap"><span class="mleft"><span id="mlab"></span><button type="button" class="mfix" id="mfix">Düzelt</button></span><span id="mtime" class="nw"></span></div>
-    <button class="cta" id="cta" type="button" hidden>İlk okumanı gir</button>
-   </div>
-   <div class="pill" id="pill" data-s="load"><b id="pillI" aria-hidden="true"></b><span id="pillT">Yükleniyor</span></div>
-   <p class="hl" id="bigL"></p>
-   <div class="hero"><strong id="big">…</strong><span id="bigU">m³</span></div>
-   <p class="hcap" id="bigC"></p>
-   <p class="verdict" id="verdict">Okumaların yükleniyor.</p>
-  </div>
- </div>
-</header>
+.comma{color:var(--ink);font:700 22px/1 Barlow,sans-serif;align-self:flex-end;padding:0 2px 1px}
+.unit{margin-left:auto;padding-left:8px;font-weight:600;font-size:16px;color:var(--mut)}
+.mcap{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px;color:var(--mut)}
+.mleft{line-height:1.35}
+#mlab{font-weight:600;color:var(--ink)}
+#mlab::after{content:" · ";font-weight:400;color:var(--mut)}
+#mtime.old{color:var(--amber);font-weight:600}
+.mfix{flex:none;min-height:38px;padding:0 14px;border:0;border-radius:12px;background:var(--card);color:var(--blue);font-size:15px;font-weight:600;box-shadow:var(--shadow)}
 
-<style>
-.ban{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px}
-.sec{padding:20px 0;border-bottom:1px solid var(--line)}
-.sec:last-child{border-bottom:0}
-.isbad .dep{display:none}
-.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.lab{font-size:14px;color:var(--mut)}
-.bar{position:relative;height:12px;border-radius:6px;background:var(--ghost);margin:14px 0 8px}
-.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--blue);transition:width .5s}
+/* limit and bill */
+.big2{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-top:4px}
+.big2 strong{font:700 clamp(34px,10vw,44px)/1.08 Barlow,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big2 span{font-size:16px;font-weight:500;color:var(--mut)}
+.big2 .bad{color:var(--red);font-weight:600}
+.bar{position:relative;height:14px;margin:14px 0 8px;border-radius:7px;background:var(--ghost)}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--blue);transition:width .5s}
 .bar[data-s=warn] i{background:var(--amber)}.bar[data-s=over] i,.bar[data-s=lost] i{background:var(--red)}
 .bar u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
-.tk{display:inline-block;width:3px;height:14px;border-radius:2px;background:var(--ink);vertical-align:-2px;margin-right:7px}
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin-top:14px}
-.figs>div{background:var(--bg);padding:14px 12px 14px 0}
-.figs>div:nth-child(2n){padding-left:14px}
-.fv{font-size:clamp(22px,6.6vw,28px);font-weight:600;line-height:1.15;margin-top:2px;white-space:nowrap}
+.tk{display:inline-block;width:3px;height:14px;margin-right:7px;border-radius:2px;background:var(--ink);vertical-align:-2px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.figs.one{grid-template-columns:minmax(0,1fr)}
+.figs>div{padding:12px 14px;border-radius:16px;background:var(--soft)}
+.fv{margin-top:2px;font-size:clamp(21px,6.2vw,25px);font-weight:700;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
 .fs{font-size:14px;color:var(--mut)}
 .fs.bad{color:var(--red);font-weight:600}
-.cliff{margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:15px}
-.sl{margin-top:14px}
-.sl label{display:flex;justify-content:space-between;gap:12px;font-weight:500}
-.sl input{width:100%;height:44px;margin:0;accent-color:var(--blue)}
-.ck{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;font-weight:500;cursor:pointer}
-.ck input{width:22px;height:22px;margin:0;accent-color:var(--blue)}
-.wres{margin-top:12px;padding:14px;border-radius:12px;background:var(--soft)}
-.wres .v{font-size:26px;font-weight:600;line-height:1.15}
-.wres .ok{color:var(--green);font-weight:600}.wres .bad{color:var(--red);font-weight:600}
-</style>
-<main id="v-takip" class="view">
-<div class="wrap">
- <p class="ban" id="ban" role="alert" hidden></p>
- <section class="sec kurc" id="kurC" aria-labelledby="kch" hidden>
-  <div class="row" style="align-items:center"><h2 class="h2" id="kch">Kurulumu tamamla</h2><button class="ib x" id="kcX" type="button" aria-label="Kapat">×</button></div>
-  <div class="kstep" id="kc-in"><b>Ana ekrana ekle</b><p class="mut" id="kc-inT"></p><button class="btn pri" id="kc-inB" type="button" style="margin-top:10px" hidden>Ana ekrana ekle</button></div>
-  <div class="kstep" id="kc-rem"><b>Her akşam hatırlatsın</b><p class="mut" id="kc-remT"></p><div class="btns"><button class="btn" id="kc-ics" type="button">Takvime ekle</button><a class="btn" id="kc-gc" target="_blank" rel="noopener">Google Takvim</a></div></div>
- </section>
- <section class="sec dep" aria-labelledby="fh">
-  <div class="row"><h2 class="h2" id="fh">Bu fatura dönemi</h2><p class="lab nw" id="udays"></p></div>
-  <div class="bar" id="ubar" data-s="ok" role="img" aria-label="Kullanım çubuğu"><i id="ufill" style="width:0"></i><u id="utick" style="left:0"></u></div>
-  <div class="row"><p class="lab"><span class="tk" aria-hidden="true"></span><span id="uplan"></span></p><p class="lab nw" id="lt"></p></div>
-  <div class="figs">
-   <div><p class="lab">Şu ana kadar</p><p class="fv" id="f1">–</p><p class="fs" id="f1s"></p></div>
-   <div><p class="lab">Günlük ortalaman</p><p class="fv" id="f2">–</p><p class="fs" id="f2s"></p></div>
-   <div><p class="lab">Dönem sonu tahmini</p><p class="fv" id="f3">–</p><p class="fs" id="f3s"></p></div>
-   <div><p class="lab">Tahmini fatura</p><p class="fv" id="f4">–</p><p class="fs" id="f4s"></p></div>
-  </div>
-  <p class="cliff" id="cliff"></p>
- </section>
- <section class="sec dep" id="wk" aria-labelledby="wkh" hidden>
-  <h2 class="h2" id="wkh">Son 7 gün</h2>
-  <div class="figs">
-   <div><p class="lab" id="w1l">Son 7 gün</p><p class="fv" id="w1">–</p><p class="fs" id="w1s"></p></div>
-   <div><p class="lab">Plana göre</p><p class="fv" id="w2">–</p><p class="fs" id="w2s"></p></div>
-   <div><p class="lab" id="w3l">Önceki 7 gün</p><p class="fv" id="w3">–</p><p class="fs" id="w3s"></p></div>
-   <div><p class="lab">Günlük ortalama</p><p class="fv" id="w4">–</p><p class="fs" id="w4s"></p></div>
-  </div>
- </section>
+.fv.bad{color:var(--red)}
+.cliff{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--asoft);font-size:15px;line-height:1.45}
 
-<style>
-.nt .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.nt .h2{margin-top:2px}
-.nt p.mut{margin-top:4px}
-</style>
- <section class="sec nt" id="nt" aria-labelledby="nth" hidden>
-  <p class="lab">Sıradaki görev</p>
-  <h2 class="h2" id="nth"></h2>
-  <p class="mut" id="ntd"></p>
-  <div class="btns"><button class="btn pri" id="ntDone" type="button">Yaptım</button><button class="btn" id="ntGo" type="button">Tüm görevler</button></div>
- </section>
- <section class="sec dep" id="wi" aria-labelledby="wih">
-  <h2 class="h2" id="wih">Ya şunu yaparsam?</h2>
-  <p class="mut" style="margin-top:4px">Bundan sonrası için dene; dönem sonu ve fatura hemen değişir.</p>
-  <div class="sl"><label for="wi-t"><span id="wi-tl">Ev sıcaklığını düşür</span><b id="wi-tv">1°C</b></label><input type="range" id="wi-t" min="0" max="3" step="0.5" value="1"></div>
-  <div class="sl"><label for="wi-n"><span id="wi-nl">Gece 2°C daha serin</span><b id="wi-nv">0 saat</b></label><input type="range" id="wi-n" min="0" max="10" step="1" value="0"></div>
-  <label class="ck"><input type="checkbox" id="wi-p">Petek suyunu 55°C’ye indir</label>
-  <div class="wres" aria-live="polite"><p class="lab">Dönem sonu tahmini</p><p class="v" id="wr-v">–</p><p id="wr-s"></p></div>
-  <p class="note" id="wi-note">Her 1°C yaklaşık %5 (kaynaklar %5–6 diyor), petek suyunu 55°C’ye indirmek yaklaşık %4 tasarruf; yalnızca ısıtma payına uygulanır. Bir ayarı gerçekten değiştirince Görevler’de işaretle; uygulama gerçek etkisini ölçer.</p>
- </section>
-
-<style>
-.read{min-height:46px;margin-top:6px;font-size:15px}
-.fig{position:relative;height:220px;margin-top:4px;touch-action:pan-y;cursor:crosshair;border-radius:8px}
+/* chart */
+.read{min-height:44px;margin-top:6px;font-size:15px}
+.fig{position:relative;height:210px;margin-top:4px;touch-action:pan-y;cursor:crosshair;border-radius:10px}
 .fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .fig text{font:13px Barlow,sans-serif;fill:var(--mut);font-variant-numeric:tabular-nums}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--mut)}
-.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.leg i{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:3px;vertical-align:-1px}
 .note{margin-top:8px;font-size:14px;color:var(--mut)}
 details{margin-top:6px}
-summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--blue);cursor:pointer}
+summary{display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--blue);cursor:pointer}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 th{font-weight:600;color:var(--mut)}
-</style>
- <section class="sec dep" aria-labelledby="ch">
-  <h2 class="h2" id="ch">Günlük kullanım ve plan</h2>
-  <p class="read" id="read" aria-live="polite"></p>
-  <div class="fig" id="fig" tabindex="0" role="img" aria-label="Günlük kullanım ve plan grafiği. Bir güne dokun ya da ok tuşlarıyla gez."><svg id="svg" aria-hidden="true"></svg></div>
-  <div class="leg"><span><i style="background:var(--blue)"></i>Kullanım (m³)</span><span><i style="background:var(--red)"></i>Planı aşan kısım</span><span><i style="background:var(--ghost)"></i>Plan (hava dahil)</span></div>
-  <p class="note">Bir güne dokun, o günün rakamları üstte yazar. Okumalar arasındaki kullanım günlere hava sıcaklığına göre paylaştırılır; her akşam aynı saatte okursan çubuklar gerçek günlük kullanımı gösterir.</p>
-  <details><summary>Günlük tablo</summary><div class="tw"><table><thead><tr><th>Gün</th><th>Kullanım</th><th>Plan</th><th>Fark</th></tr></thead><tbody id="tb"></tbody></table></div></details>
- </section>
 
-<style>
+/* folded details */
+.more-h{margin:28px 4px 0;font-size:15px;font-weight:600;color:var(--mut)}
+.fold{margin-top:10px;padding:0}
+.fold>summary{list-style:none;gap:12px;min-height:68px;padding:14px 18px;color:var(--ink)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 4px auto;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s}
+.fold[open]>summary::after{margin-bottom:-4px;transform:rotate(-135deg)}
+.fi{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--bsoft);color:var(--blue)}
+.fi svg{width:22px;height:22px}
+.sw{display:flex;flex-direction:column}
+.fk{font-size:13px;font-weight:600;color:var(--mut)}
+.ft{font-size:16px;font-weight:600;line-height:1.3;text-wrap:balance}
+.fb{padding:0 18px 18px}
+.fb>.figs:first-child{margin-top:0}
+.sl{margin-top:14px}
+.sl:first-of-type{margin-top:4px}
+.sl label{display:flex;justify-content:space-between;gap:12px;font-weight:500}
+.sl input{width:100%;height:44px;margin:0;accent-color:var(--blue)}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;font-weight:500;cursor:pointer}
+.ck input{width:22px;height:22px;margin:0;accent-color:var(--blue)}
+.wres{margin-top:12px;padding:14px;border-radius:16px;background:var(--soft)}
+.wres .v{font-size:26px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.wres .ok{color:var(--green);font-weight:600}.wres .bad{color:var(--red);font-weight:600}
 .wxg{margin-top:10px}
 .wr{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.wr:last-child{border-bottom:0}
 .wr .d{font-weight:600;white-space:nowrap}
 .wr .t{font-size:14px;color:var(--mut);white-space:nowrap}
 .pb i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--ghost)}
 .pv{font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
-</style>
- <section class="sec dep" id="wx" aria-labelledby="wh" hidden>
-  <h2 class="h2" id="wh">Önümüzdeki günlerin planı</h2>
-  <p style="margin-top:8px" id="wxp"></p>
-  <div class="wxg" id="wxg"></div>
-  <p class="note" id="wxn"></p>
- </section>
- <section class="sec dep" id="ly" aria-labelledby="lyh" hidden>
-  <h2 class="h2" id="lyh">Geçen yılla karşılaştırma</h2>
-  <p id="lyp" style="margin-top:8px"></p>
-  <p class="note" id="lyn"></p>
- </section>
-</div>
-</main>
+.nt .btns{margin-top:12px}
 
-<style>
-.vh{padding:22px 0 10px}
-.vh h2{font:700 34px/1.05 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em}
-.vh p{margin-top:6px}
+/* finish setup card */
+.kurc{background:var(--bsoft);box-shadow:none}
+.kurc .kstep{margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--card)}
+.kurc .kstep p{margin-top:2px}
+.kurc .kstep .btns{margin-top:10px}
+.kurc .kstep.done b::after{content:" ✓";color:var(--green)}
+.x{font-size:28px;line-height:1}
+
+/* page titles, lists */
+.vh{padding:6px 2px 2px}
+.vh h2{font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-.015em}
+.vh p{margin-top:4px}
 .vh .row{align-items:center}
-.list{list-style:none;padding:0}
-.li{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
-.rowb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;min-height:64px;padding:12px 0;border:0;background:none;text-align:left}
-.rowb:active{background:var(--soft)}
+.lc{padding:6px 8px 6px 16px}
+.lh{padding:10px 0 2px;font-size:15px;font-weight:600;color:var(--mut)}
+.lc .row{padding-right:8px}
+.list{list-style:none;margin:0;padding:0}
+.li{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.rowb{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4px 12px;align-items:center;width:100%;min-height:66px;padding:12px 0;border:0;background:none;text-align:left}
+.rowb:active{opacity:.7}
 .li .d{font-weight:600}
-.li .t{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:0 10px}
+.li .t{display:flex;flex-wrap:wrap;gap:0 10px;font-size:14px;color:var(--mut)}
 .li .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.li .r{font-size:14px;font-weight:400;color:var(--mut)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--mut)}
+.li .r{font-size:14px;font-weight:400;color:var(--mut);white-space:normal}
+.dot{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:var(--mut)}
 .dot.ok{background:var(--green)}.dot.warn{background:var(--amber)}.dot.over,.dot.lost{background:var(--red)}
-.ib{width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--mut);display:grid;place-items:center}
+.ib{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--mut)}
 .ib:hover,.ib:active{background:var(--soft);color:var(--red)}
 .ib svg{width:22px;height:22px}
-.sm{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:600;font-size:15px}
-.gh{margin-top:22px;font-size:15px;font-weight:600;color:var(--mut)}
-</style>
-<main id="v-gecmis" class="view" hidden>
-<div class="wrap">
- <div class="vh"><div class="row"><h2>Okumalar</h2><button class="sm" id="copyB" type="button">Kopyala</button></div><p class="mut" id="hsum"></p></div>
- <ul class="list" id="hl"></ul>
- <div id="pastBox"><div class="row" style="margin-top:22px"><h3 class="gh" style="margin:0">Önceki faturalar</h3><button class="sm" id="pastAdd" type="button">Eski fatura ekle</button></div><p class="hint" style="margin-top:6px">Geçen kışın faturalarını eklersen geçen yılla karşılaştırma açılır. Eski faturalarını e-Devlet’te gaz dağıtım şirketinin “Doğal Gaz Faturası Sorgulama” hizmetinde bulabilirsin. Bir faturayı düzeltmek için üstüne dokun.</p><ul class="list" id="pl"></ul></div>
-</div>
-</main>
+.sm{min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:15px;font-weight:600}
+.gh{margin:26px 4px 0;font-size:15px;font-weight:600;color:var(--mut)}
+.lc .hint{padding:4px 8px 12px 0}
 
-<style>
-.prog{height:8px;border-radius:4px;background:var(--ghost);overflow:hidden;margin-top:12px}
-.prog i{display:block;height:100%;width:0;background:var(--green);border-radius:4px;transition:width .4s}
-.task{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
-.task input{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin:8px;border:2px solid var(--mut);border-radius:8px;background:var(--card);cursor:pointer}
+/* tasks */
+.ysum{font-size:17px;font-weight:600}
+.prog{height:10px;margin-top:10px;border-radius:5px;background:var(--ghost);overflow:hidden}
+.prog i{display:block;width:0;height:100%;border-radius:5px;background:var(--green);transition:width .4s}
+.tasks{display:flex;flex-direction:column;gap:1px;margin-top:10px;border-radius:22px;background:var(--line);box-shadow:var(--shadow);overflow:hidden}
+.task{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px;align-items:start;padding:12px 16px 12px 6px;background:var(--card)}
+.task input{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin:8px 10px;border:2px solid var(--mut);border-radius:9px;background:var(--card);cursor:pointer}
 .task input:checked{border-color:var(--green);background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/18px no-repeat}
-.task label{padding-top:7px;cursor:pointer}
+.task label{padding-top:8px;cursor:pointer}
 .task b{display:block;font-weight:600}
 .task span{display:block;margin-top:2px;font-size:15px;color:var(--mut)}
 .task input:checked+label b{color:var(--mut);text-decoration:line-through}
-.eff{display:block;margin-top:4px;font-size:14px;color:var(--blue);font-weight:500}
+.eff{display:block;margin-top:4px;font-size:14px;font-weight:500;color:var(--blue)}
+
+/* forms */
+.fld{display:grid;gap:6px;margin-top:16px}
+.fld:first-child{margin-top:0}
+.fld label{font-weight:600}
+.fld input,.fld select{width:100%;min-height:50px;padding:10px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--ghost)}
+.fld input[type=date],.fld input[type=time],.fld input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
+.hint{font-size:14px;color:var(--mut)}
+.gl{font-size:17px;font-weight:600!important}
+.fsep{height:1px;margin:18px 0;background:var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{min-height:50px;padding:0 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-size:16px;font-weight:600}
+.btn.pri{border-color:var(--blue);background:var(--blue);color:var(--onblue)}
+.btn.dan{border-color:var(--red);background:var(--red);color:#fff}
+.btn.wide{width:100%}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+.err{color:var(--red);font-weight:500}
+.err:empty{display:none}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.store{padding:12px 14px;border-radius:16px;background:var(--soft);font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;width:1px;height:1px;opacity:0}
+.seg span{display:flex;flex-direction:column;gap:2px;height:100%;min-height:66px;padding:10px 12px;border:1.5px solid var(--line);border-radius:16px;background:var(--card)}
+.seg b{font-weight:600}
+.seg small{font-size:13px;line-height:1.3;color:var(--mut)}
+.seg input:checked+span{border-color:var(--blue);background:var(--bsoft);box-shadow:inset 0 0 0 1px var(--blue)}
+.seg input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.how{padding-left:20px;font-size:15px;color:var(--mut)}
+.how li{margin-top:6px}
+details.adv{margin-top:18px;padding-top:4px;border-top:1px solid var(--line)}
+.vprev{margin-top:8px;font-size:15px}
+.vprev:empty{display:none}
+.vprev b{font-weight:700}
+.vprev.err{color:var(--red);font-weight:500}
+.fixb{min-height:36px;padding:0 4px;border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline}
+.kdet{margin-top:4px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:16px;cursor:pointer}
+.chk input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}
+.chk small{display:block;margin-top:2px;font-size:14px;color:var(--mut)}
+.ilt{color:var(--ink);font-weight:600}
+#bdlg .kdet{margin-top:12px}
+.kdet .how2{font-size:15px}
+.ilb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:10px 14px;font-size:16px;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer}
+.ilb::after{content:"";flex:none;width:8px;height:8px;margin-right:6px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg)}
+.ilb.ph .ilbn{color:var(--mut)}
+
+/* setup */
+body.setup{padding-bottom:28px}
+body.setup .top,body.setup .tabs{display:none}
+.kur{padding-top:calc(24px + env(safe-area-inset-top,0px))}
+.khead svg{display:block;width:56px;height:56px;border-radius:16px;box-shadow:var(--shadow)}
+.khead h2{margin-top:14px;font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.02em}
+.khead p{margin-top:8px;font-size:17px;color:var(--mut)}
+.kst{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
+.kn{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--bsoft);color:var(--blue);font-weight:700}
+.klab{display:block;font-size:17px;font-weight:600;line-height:34px}
+.kst .fld:first-of-type{margin-top:6px}
+.kst .hint{margin-top:6px}
+.kgo{margin-top:16px;min-height:56px;font-size:18px}
+.kfoot{margin-top:18px;padding:0 4px}
+
+/* tab bar */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.tabs{background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px)}}
+.tabs .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;max-width:560px;margin:0 auto;padding:0 4px}
+.tab,.add{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-height:64px;padding:6px 0 9px;border:0;background:none;font-size:12.5px;font-weight:600;color:var(--mut)}
+.ti{display:grid;place-items:center;width:54px;height:30px;border-radius:15px;transition:background .2s}
+.tab svg{width:23px;height:23px}
+.tab[aria-current=page]{color:var(--blue)}
+.tab[aria-current=page] .ti{background:var(--bsoft)}
+.add{color:var(--blue);font-weight:700}
+.ac{display:grid;place-items:center;width:58px;height:58px;margin-top:-26px;border-radius:50%;background:var(--fab);color:var(--onblue);box-shadow:0 0 0 5px var(--card),0 12px 22px -8px var(--fab)}
+.ac svg{width:28px;height:28px}
+.add:active .ac{transform:scale(.96)}
+
+/* dialogs */
+dialog{width:calc(100% - 24px);max-width:520px;margin:12px auto auto;padding:20px;border:0;border-radius:24px;background:var(--card);color:var(--ink);box-shadow:0 24px 60px -12px rgba(0,0,0,.45)}
+dialog[open]{animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.985)}}
+dialog.mid{margin:auto}
+dialog::backdrop{background:rgba(8,12,20,.55)}
+dialog h2{font-size:22px;font-weight:700;line-height:1.2}
+.me{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;color:var(--mut)}
+.me:empty{display:none}
+.big{display:flex;align-items:center;gap:8px;margin-top:14px;padding:4px 16px;border:2px solid var(--line);border-radius:18px;background:var(--bg)}
+.big:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--ghost)}
+.big input{flex:1;width:100%;padding:8px 0;border:0;outline:none;background:transparent;font:600 40px/1.2 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.03em}
+.big span{font-size:20px;font-weight:600;color:var(--mut)}
+.mini{display:inline-flex;align-items:flex-end;gap:2px;margin-left:4px;vertical-align:middle}
+.mini i{padding:4px 3px;border-radius:3px;background:#121720;color:#fff;font:600 15px/1 "Barlow Condensed",Barlow,sans-serif;font-style:normal}
+.mini i.r{background:#c42830}
+.when{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.lnk{min-height:44px;padding:0 4px;border:0;background:none;color:var(--blue);font-weight:600}
+#a-t{width:100%;min-height:50px;padding:10px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg)}
+.prev{min-height:50px;margin-top:10px;font-size:15px}
+.prev.err{color:var(--red)}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px;margin-top:16px}
+.how2{margin-top:10px;padding-left:22px}
+.how2 li{margin-top:8px}
+#ildlg{height:calc(100% - 24px);max-height:780px;padding:0;overflow:hidden}
+#ildlg[open]{display:flex;flex-direction:column}
+.ilhd{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
+.iltop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-right:-8px}
+#il-q{width:100%;min-height:48px;margin-top:8px;padding:10px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+#il-q:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--ghost)}
+.ilso{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ilso button{min-height:38px;padding:0 14px;border:1.5px solid var(--line);border-radius:19px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600}
+.ilso button[aria-pressed=true]{border-color:var(--blue);background:var(--bsoft)}
+.ilnt{margin-top:8px;font-size:13px;line-height:1.35;color:var(--mut)}
+.ilsc{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 8px 16px}
+.ill{list-style:none;margin:0;padding:0}
+.ilr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;width:100%;min-height:58px;padding:8px 10px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.ilr:active{background:var(--soft)}
+.iln{font-size:17px;font-weight:600;line-height:1.25}
+.ilf{grid-column:1;margin-top:2px;font-size:14px;line-height:1.3;color:var(--mut);font-variant-numeric:tabular-nums}
+.ild{grid-column:2;grid-row:1/span 2;font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ilr.cur{border-radius:12px;border-bottom-color:transparent;background:var(--bsoft)}
+.ilr.cur .ild{color:var(--blue)}
+#il-0{padding:16px 10px}
+.toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);min-height:46px;padding:8px 8px 8px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:500;opacity:0;transform:translate(-50%,12px);transition:.25s;pointer-events:none}
+body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.tact{min-height:36px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:inherit;font-weight:700;text-decoration:underline;pointer-events:auto}
 </style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap topin">
+  <svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2563eb"/><path d="M18 5.5c1.7 4.6 7.4 7.2 7.4 13.9a7.4 7.4 0 0 1-14.8 0c0-3.3 1.6-5.4 3.4-7.3.5 2.3 1.7 3.8 3.3 4.4-.6-3.9-.6-7.5.7-11z" fill="#fff"/><path d="M18 17c1 2.1 3.5 3.3 3.5 6.2a3.5 3.5 0 0 1-7 0c0-1.7.9-2.8 1.7-3.6.3 1 .8 1.7 1.5 2-.1-1.7 0-3.2.3-4.6z" fill="#9cc5ff"/></svg>
+  <div><h1 class="ttl">Gaz Takip</h1><p class="per" id="per"></p></div>
+  <div class="tr"><div class="sync" id="sync" data-s="load" role="status"><i></i><span id="syncT">Bu telefonda</span></div><button class="hb" id="helpB" type="button" aria-label="Nasıl kullanılır?">?</button></div>
+ </div>
+</header>
+
+<main id="v-takip" class="view">
+<div class="wrap">
+ <p class="ban" id="ban" role="alert" hidden></p>
+ <section class="card kurc" id="kurC" aria-labelledby="kch" hidden>
+  <div class="row" style="align-items:center"><h2 class="h2" id="kch">Kurulumu tamamla</h2><button class="ib x" id="kcX" type="button" aria-label="Kapat">×</button></div>
+  <div class="kstep" id="kc-in"><b>Ana ekrana ekle</b><p class="mut" id="kc-inT"></p><button class="btn pri" id="kc-inB" type="button" style="margin-top:10px" hidden>Ana ekrana ekle</button></div>
+  <div class="kstep" id="kc-rem"><b>Her akşam hatırlatsın</b><p class="mut" id="kc-remT"></p><div class="btns"><button class="btn" id="kc-ics" type="button">Takvime ekle</button><a class="btn" id="kc-gc" target="_blank" rel="noopener">Google Takvim</a></div></div>
+ </section>
+
+ <section class="card hc" id="bandMain" data-s="load" aria-labelledby="bigL">
+  <div class="pill" id="pill" data-s="load"><b id="pillI" aria-hidden="true"></b><span id="pillT">Yükleniyor</span></div>
+  <p class="hl" id="bigL"></p>
+  <div class="hero"><strong id="big">…</strong><span id="bigU">m³</span></div>
+  <p class="verdict" id="verdict">Okumaların yükleniyor.</p>
+  <p class="hcap" id="bigC"></p>
+  <button class="cta" id="cta" type="button" hidden>Sayacı oku</button>
+  <div class="meter">
+   <div class="drums ni" id="drums" role="img" aria-label="Sayaç"></div>
+   <div class="mcap"><p class="mleft"><span id="mlab"></span><span id="mtime"></span></p><button type="button" class="mfix" id="mfix">Düzelt</button></div>
+  </div>
+ </section>
+
+ <section class="card dep" aria-labelledby="limh">
+  <div class="chd"><h2 class="ct" id="limh">Dönem limiti</h2><p class="lab nw" id="udays"></p></div>
+  <div class="big2"><strong id="kal">–</strong><span id="kalS"></span></div>
+  <div class="bar" id="ubar" data-s="ok" role="img" aria-label="Kullanım çubuğu"><i id="ufill" style="width:0"></i><u id="utick" style="left:0"></u></div>
+  <div class="row"><p class="lab"><span class="tk" aria-hidden="true"></span><span id="uplan"></span></p><p class="lab nw" id="lt"></p></div>
+  <div class="figs">
+   <div><p class="lab">Şu ana kadar</p><p class="fv" id="f1">–</p><p class="fs" id="f1s"></p></div>
+   <div><p class="lab">Günlük ortalaman</p><p class="fv" id="f2">–</p><p class="fs" id="f2s"></p></div>
+  </div>
+ </section>
+
+ <section class="card dep" aria-labelledby="fh">
+  <div class="chd"><h2 class="ct" id="fh">Tahmini fatura</h2></div>
+  <div class="big2"><strong id="f4">–</strong><span class="fs" id="f4s"></span></div>
+  <div class="figs one"><div><p class="lab">Dönem sonu tahmini</p><p class="fv" id="f3">–</p><p class="fs" id="f3s"></p></div></div>
+  <p class="cliff" id="cliff"></p>
+ </section>
+
+ <section class="card dep" aria-labelledby="ch">
+  <div class="chd"><h2 class="ct" id="ch">Günlük kullanım ve plan</h2></div>
+  <p class="read" id="read" aria-live="polite"></p>
+  <div class="fig" id="fig" tabindex="0" role="img" aria-label="Günlük kullanım ve plan grafiği. Bir güne dokun ya da ok tuşlarıyla gez."><svg id="svg" aria-hidden="true"></svg></div>
+  <div class="leg"><span><i style="background:var(--blue)"></i>Kullanım (m³)</span><span><i style="background:var(--red)"></i>Planı aşan kısım</span><span><i style="background:var(--ghost)"></i>Plan (hava dahil)</span></div>
+  <details><summary>Nasıl okunur, günlük tablo</summary>
+   <p class="note" style="margin-top:0">Bir güne dokun, o günün rakamları üstte yazar. Okumalar arasındaki kullanım günlere hava sıcaklığına göre paylaştırılır; her akşam aynı saatte okursan çubuklar gerçek günlük kullanımı gösterir.</p>
+   <div class="tw" style="margin-top:8px"><table><thead><tr><th>Gün</th><th>Kullanım</th><th>Plan</th><th>Fark</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </details>
+ </section>
+
+ <h2 class="more-h">Ayrıntılar</h2>
+ <details class="card fold nt" id="nt" aria-labelledby="nth" hidden>
+  <summary><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></span><span class="sw"><span class="fk">Sıradaki görev</span><span class="ft" id="nth" role="heading" aria-level="3"></span></span></summary>
+  <div class="fb">
+   <p class="mut" id="ntd"></p>
+   <div class="btns"><button class="btn pri" id="ntDone" type="button">Yaptım</button><button class="btn" id="ntGo" type="button">Tüm görevler</button></div>
+  </div>
+ </details>
+ <details class="card fold dep" id="wk" aria-labelledby="wkh" hidden>
+  <summary><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20v-8M10 20V6M15 20v-5M20 20V9"/></svg></span><span class="sw"><span class="fk">Haftalık özet</span><span class="ft" id="wkh" role="heading" aria-level="3">Son 7 gün</span></span></summary>
+  <div class="fb">
+   <div class="figs">
+    <div><p class="lab" id="w1l">Son 7 gün</p><p class="fv" id="w1">–</p><p class="fs" id="w1s"></p></div>
+    <div><p class="lab">Plana göre</p><p class="fv" id="w2">–</p><p class="fs" id="w2s"></p></div>
+    <div><p class="lab" id="w3l">Önceki 7 gün</p><p class="fv" id="w3">–</p><p class="fs" id="w3s"></p></div>
+    <div><p class="lab">Günlük ortalama</p><p class="fv" id="w4">–</p><p class="fs" id="w4s"></p></div>
+   </div>
+  </div>
+ </details>
+ <details class="card fold dep" id="wx" aria-labelledby="wh" hidden>
+  <summary><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.8V5.5a2 2 0 1 1 4 0v8.3a4 4 0 1 1-4 0z"/><path d="M12 17v-4.5"/></svg></span><span class="sw"><span class="fk">Hava durumu</span><span class="ft" id="wh" role="heading" aria-level="3">Önümüzdeki günlerin planı</span></span></summary>
+  <div class="fb">
+   <p id="wxp"></p>
+   <div class="wxg" id="wxg"></div>
+   <p class="note" id="wxn"></p>
+  </div>
+ </details>
+ <details class="card fold dep" id="wi" aria-labelledby="wih">
+  <summary><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg></span><span class="sw"><span class="fk">Tasarruf hesabı</span><span class="ft" id="wih" role="heading" aria-level="3">Ya şunu yaparsam?</span></span></summary>
+  <div class="fb">
+   <p class="mut">Bundan sonrası için dene; dönem sonu ve fatura hemen değişir.</p>
+   <div class="sl"><label for="wi-t"><span id="wi-tl">Ev sıcaklığını düşür</span><b id="wi-tv">1°C</b></label><input type="range" id="wi-t" min="0" max="3" step="0.5" value="1"></div>
+   <div class="sl"><label for="wi-n"><span id="wi-nl">Gece 2°C daha serin</span><b id="wi-nv">0 saat</b></label><input type="range" id="wi-n" min="0" max="10" step="1" value="0"></div>
+   <label class="ck"><input type="checkbox" id="wi-p">Petek suyunu 55°C’ye indir</label>
+   <div class="wres" aria-live="polite"><p class="lab">Dönem sonu tahmini</p><p class="v" id="wr-v">–</p><p id="wr-s"></p></div>
+   <p class="note" id="wi-note">Her 1°C yaklaşık %5 (kaynaklar %5–6 diyor), petek suyunu 55°C’ye indirmek yaklaşık %4 tasarruf; yalnızca ısıtma payına uygulanır. Bir ayarı gerçekten değiştirince Görevler’de işaretle; uygulama gerçek etkisini ölçer.</p>
+  </div>
+ </details>
+ <details class="card fold dep" id="ly" aria-labelledby="lyh" hidden>
+  <summary><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4h4"/><path d="M12 8v4.2l3 1.8"/></svg></span><span class="sw"><span class="fk">Geçen yıl</span><span class="ft" id="lyh" role="heading" aria-level="3">Geçen yılla karşılaştırma</span></span></summary>
+  <div class="fb">
+   <p id="lyp"></p>
+   <p class="note" id="lyn"></p>
+  </div>
+ </details>
+</div>
+</main>
+
+<main id="v-gecmis" class="view" hidden>
+<div class="wrap">
+ <div class="vh"><div class="row"><h2>Geçmiş</h2><button class="sm" id="copyB" type="button">Kopyala</button></div><p class="mut" id="hsum"></p></div>
+ <div class="card lc"><h3 class="lh">Okumalar</h3><ul class="list" id="hl"></ul></div>
+ <div class="card lc" id="pastBox"><div class="row" style="align-items:center"><h3 class="lh">Önceki faturalar</h3><button class="sm" id="pastAdd" type="button">Eski fatura ekle</button></div><ul class="list" id="pl"></ul><p class="hint">Geçen kışın faturalarını eklersen geçen yılla karşılaştırma açılır. Eski faturalarını e-Devlet’te gaz dağıtım şirketinin “Doğal Gaz Faturası Sorgulama” hizmetinde bulabilirsin. Bir faturayı düzeltmek için üstüne dokun.</p></div>
+</div>
+</main>
+
 <main id="v-gorev" class="view" hidden>
 <div class="wrap">
- <div class="vh"><h2>Görevler</h2><p class="mut" id="ysum">Kombi ve termostat için yapılacaklar</p><div class="prog"><i id="yprog"></i></div><p class="hint" style="margin-top:10px">Bir ayarı gerçekten değiştirdiğin an işaretle ve sayacı oku. Uygulama öncesi ve sonrasındaki tüketimi hava farkını çıkararak karşılaştırır. Aynı günlerde birden fazla ayarı değiştirirsen etkileri karışır.</p><p class="hint" id="thNote" style="margin-top:6px"></p></div>
+ <div class="vh"><h2>Görevler</h2><p class="mut">Kombi ve termostat için yapılacaklar</p></div>
+ <div class="card">
+  <p class="ysum" id="ysum">0 tamamlandı</p>
+  <div class="prog"><i id="yprog"></i></div>
+  <p class="hint" id="thNote" style="margin-top:10px"></p>
+  <details><summary>Ne zaman işaretlemeliyim?</summary><p class="hint">Bir ayarı gerçekten değiştirdiğin an işaretle ve sayacı oku. Uygulama öncesi ve sonrasındaki tüketimi hava farkını çıkararak karşılaştırır. Aynı günlerde birden fazla ayarı değiştirirsen etkileri karışır.</p></details>
+ </div>
  <div id="yl">
   <h3 class="gh">Önce bunlar</h3>
+  <div class="tasks">
   <div class="task" data-th="smart"><input type="checkbox" id="k-kalib" data-k="kalib"><label for="k-kalib"><b>Termostat doğru ölçüyor mu?</b><span>Termostatın yanına ayrı bir termometre koy, 1 saat bekle. Arada 1°C’den fazla fark varsa termostat uygulamasındaki sıcaklık düzeltme (kalibrasyon) ayarını bu farka göre değiştir.</span></label></div>
   <div class="task" data-th="normal"><input type="checkbox" id="k-kalibn" data-k="kalibn"><label for="k-kalibn"><b>Termostat doğru ölçüyor mu?</b><span>Yanına ayrı bir termometre koy, 1 saat bekle. İkisi arasında 1°C’den fazla fark varsa termostatın ayarını bu farka göre düzelt ya da yerini değiştir.</span></label></div>
   <div class="task" data-th="none"><input type="checkbox" id="k-petekn" data-k="petekn"><label for="k-petekn"><b>Petek suyunu 55°C’ye indir</b><span>Termostat olmadığı için ev sıcaklığını kombideki petek (kalorifer) ayarıyla yönetirsin. Ev fazla ısınıyorsa 50°C’ye in; çok soğuk günlerde 55–60°C.</span></label></div>
@@ -298,84 +496,76 @@ th{font-weight:600;color:var(--mut)}
   <div class="task" data-th="none"><input type="checkbox" id="k-termostat" data-k="termostat"><label for="k-termostat"><b>Oda termostatı taktırmayı düşün</b><span>Evi seçtiğin sıcaklıkta tutar, ev ısınınca kombiyi durdurur. Kombinin termostat girişine yetkili servis bağlar.</span></label></div>
   <div class="task" data-th="smart normal none"><input type="checkbox" id="k-basinc" data-k="basinc"><label for="k-basinc"><b>Kombi basıncı 1,0–1,5 bar</b><span>Kombi soğukken bak. Düşükse doldur, 3 barı geçmesin.</span></label></div>
   <div class="task" data-th="smart normal none"><input type="checkbox" id="k-servis" data-k="servis"><label for="k-servis"><b>Yıllık bakım</b><span>Yetkili servise kombinin ısıtma gücünü (kısmi yük) evinin ihtiyacına göre ayarlat. Kombi gereğinden güçlü çalışırsa sık yanıp söner ve boşa yakar.</span></label></div>
+  </div>
   <h3 class="gh">Ek tasarruf</h3>
+  <div class="tasks">
   <div class="task" data-th="smart normal none"><input type="checkbox" id="k-sicaksu" data-k="sicaksu"><label for="k-sicaksu"><b>Sıcak suyu 45–50°C yap</b><span>Kombinin musluk suyu ayarı. Duşta soğuk suyla karıştırmaya gerek kalmaz, kombi daha az yakar.</span></label></div>
   <div class="task" data-th="smart normal none"><input type="checkbox" id="k-havaal" data-k="havaal"><label for="k-havaal"><b>Peteklerin havasını al</b><span>Üstü soğuk kalan petek varsa havasını al; sonra kombi basıncını 1,0–1,5 bara tamamla.</span></label></div>
   <div class="task" data-th="smart normal"><input type="checkbox" id="k-yer" data-k="yer"><label for="k-yer"><b>Termostatın yerini kontrol et</b><span>Termostat güneş alan yerde, peteğin ya da kapının yanında, koridorda olmasın; yerden 0,5–1,5 m yükseklikte dursun.</span></label></div>
   <div class="task" data-th="smart normal none"><input type="checkbox" id="k-havalandir" data-k="havalandir"><label for="k-havalandir"><b>Kısa ve tam havalandır</b><span>Pencereyi saatlerce aralık bırakma; günde 2–3 kez 5–10 dakika tam aç, sonra kapat.</span></label></div>
   <div class="task" data-th="smart normal none"><input type="checkbox" id="k-odalar" data-k="odalar"><label for="k-odalar"><b>Kullanılmayan odaları kıs</b><span>Peteğini en düşüğe al ama tamamen kapatma, nem ve küf yapmasın; kapısını kapalı tut.</span></label></div>
   <div class="task" data-th="smart normal none"><input type="checkbox" id="k-perde" data-k="perde"><label for="k-perde"><b>Peteklerin önünü aç</b><span>Perde, koltuk ya da kurutmalık peteği kapatmasın; yoksa ısı odaya yayılmaz.</span></label></div>
+  </div>
  </div>
 </div>
 </main>
 
-<style>
-.grp{padding:18px 0;border-bottom:1px solid var(--line)}
-.grp h3{font-size:18px;font-weight:600}
-.grp>summary{font-size:18px;color:var(--ink)}
-.fld{display:grid;gap:4px;margin-top:12px}
-.fld label{font-weight:500}
-.fld input{width:100%;min-height:48px;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.fld input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--ghost)}
-.hint{font-size:14px;color:var(--mut)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.btn{min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;font-weight:600}
-.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn.dan{background:var(--red);border-color:var(--red);color:#fff}
-.btn.wide{width:100%}
-.err{color:var(--red);font-weight:500}
-.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;margin:10px 0 0}
-.kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right;font-weight:600;white-space:nowrap}
-.store{padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.seg label{position:relative;cursor:pointer}
-.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg span{display:flex;flex-direction:column;gap:2px;height:100%;min-height:64px;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
-.seg b{font-weight:600}
-.seg small{font-size:13px;line-height:1.3;color:var(--mut)}
-.seg input:checked+span{border-color:var(--blue);background:var(--ghost)}
-.seg input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
-.how{padding-left:20px;font-size:15px;color:var(--mut)}
-.how li{margin-top:6px}
-</style>
 <main id="v-ayar" class="view" hidden>
 <div class="wrap">
  <div class="vh"><h2>Ayarlar</h2><p class="mut">Rakamlar son faturandan ve ilinin BOTAŞ limitlerinden geliyor.</p></div>
- <div class="grp"><button class="btn pri wide" id="newB" type="button">Yeni fatura geldi</button><p class="hint" style="margin-top:8px">Faturadaki son endeksi girince yeni dönem başlar; eski dönem Geçmiş’te kalır.</p></div>
- <div class="grp"><div class="fld" style="margin-top:0"><span class="gl" id="s-ill">İlin</span><button type="button" class="ilb" id="s-il" aria-labelledby="s-ill s-il"><span class="ilbn"></span></button><span class="hint">Kademe limitleri (BOTAŞ), birim fiyat ve hava durumu bu ile göre gelir. Dokununca 81 ilin 1 m³ fiyatını görüp karşılaştırabilirsin.</span></div></div>
- <div class="grp"><p class="gl" id="s-trl">Tarifen</p><div class="seg two" role="radiogroup" aria-labelledby="s-trl"><label><input type="radio" name="trf" value="n"><span><b>Normal konut</b><small>Kademeli: limit aşılırsa o ay 2. kademe</small></span></label><label><input type="radio" name="trf" value="ind"><span><b>Şehit yakını / gazi</b><small>Kademesiz, BOTAŞ fiyatında %50 indirim</small></span></label></div></div>
- <div class="grp" id="thGrp"><h3 id="thh">Evin ısıtması</h3><p class="hint" style="margin-top:4px">Oda termostatın var mı? Görevler ve öneriler buna göre değişir.</p><div class="seg" role="radiogroup" aria-labelledby="thh"><label><input type="radio" name="th" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen, Cosa gibi</small></span></label><label><input type="radio" name="th" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla çalışıyor</small></span></label></div></div>
+ <div class="card"><button class="btn pri wide" id="newB" type="button">Yeni fatura geldi</button><p class="hint" style="margin-top:8px">Faturadaki son endeksi girince yeni dönem başlar; eski dönem Geçmiş’te kalır.</p></div>
+
+ <h3 class="gh">Evin</h3>
+ <div class="card">
+  <div class="fld"><span class="gl" id="s-ill">İlin</span><button type="button" class="ilb" id="s-il" aria-labelledby="s-ill s-il"><span class="ilbn"></span></button><span class="hint">Kademe limitleri (BOTAŞ), birim fiyat ve hava durumu bu ile göre gelir. Dokununca 81 ilin 1 m³ fiyatını görüp karşılaştırabilirsin.</span></div>
+  <div class="fsep"></div>
+  <p class="gl" id="s-trl">Tarifen</p><div class="seg two" role="radiogroup" aria-labelledby="s-trl"><label><input type="radio" name="trf" value="n"><span><b>Normal konut</b><small>Kademeli: limit aşılırsa o ay 2. kademe</small></span></label><label><input type="radio" name="trf" value="ind"><span><b>Şehit yakını / gazi</b><small>Kademesiz, BOTAŞ fiyatında %50 indirim</small></span></label></div>
+  <div class="fsep"></div>
+  <div id="thGrp"><h3 class="gl" id="thh">Evin ısıtması</h3><p class="hint" style="margin-top:2px">Oda termostatın var mı? Görevler ve öneriler buna göre değişir.</p><div class="seg" role="radiogroup" aria-labelledby="thh"><label><input type="radio" name="th" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen, Cosa gibi</small></span></label><label><input type="radio" name="th" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla çalışıyor</small></span></label></div></div>
+ </div>
+
  <form id="sf" novalidate>
-  <div class="grp"><h3>Sayacın</h3>
+  <h3 class="gh">Sayaç ve dönem</h3>
+  <div class="card">
    <div class="fld"><label for="s-ser">Sayaç seri no</label><input id="s-ser" autocomplete="off" inputmode="numeric"><span class="hint">İsteğe bağlı. Sayacın etiketinde “Seri No” yazar; yardım ekranında görünür, apartmanda yanlış sayacı okumazsın.</span></div>
    <div class="fld"><label for="s-rt">Her gün okuma saatin</label><input id="s-rt" type="time"><span class="hint">Sonraki okuma hedefi bu saate göre hesaplanır.</span></div>
-  </div>
-  <div class="grp"><h3>Dönem</h3>
+   <div class="fsep"></div>
    <div class="fld"><label for="s-st">Fatura okuma zamanı</label><input id="s-st" type="datetime-local"></div>
    <div class="fld"><label for="s-sv">Faturadaki son endeks (m³)</label><input id="s-sv" inputmode="decimal" autocomplete="off"></div>
    <div class="fld"><label for="s-et">Sonraki okuma (tahmini)</label><input id="s-et" type="datetime-local"></div>
+   <details class="adv" id="adv"><summary>Gelişmiş: limit, hedef ve fiyat</summary>
+    <p class="hint" id="advNote" style="margin-top:2px"></p>
+    <div id="s-lims"></div>
+    <div class="fld"><label for="s-f">Dönüşüm katsayısı (Sm³ / m³)</label><input id="s-f" inputmode="decimal" autocomplete="off"><span class="hint" id="s-fh"></span></div>
+    <div class="fld"><label for="s-tg">Günlük hedefin (m³)</label><input id="s-tg" inputmode="decimal" autocomplete="off"><span class="hint">Limitin biraz altında tut: okuma günü ve gazın ısıl değeri oynayabilir.</span></div>
+    <div class="fld"><label for="s-k1" id="s-k1l">1. kademe birim fiyatın (TL / Sm³, KDV hariç)</label><input id="s-k1" inputmode="decimal" autocomplete="off"><span class="hint" id="s-k1h"></span></div>
+   </details>
+   <p class="err" id="serr" role="alert" style="margin-top:12px"></p>
+   <div class="btns"><button class="btn pri" type="submit">Kaydet</button><button class="btn" type="button" id="sreset">Varsayılanlara dön</button></div>
   </div>
-  <details class="grp" id="adv"><summary>Gelişmiş: limit, hedef ve fiyat</summary>
-   <p class="hint" id="advNote" style="margin-top:2px"></p>
-   <div id="s-lims"></div>
-   <div class="fld"><label for="s-f">Dönüşüm katsayısı (Sm³ / m³)</label><input id="s-f" inputmode="decimal" autocomplete="off"><span class="hint" id="s-fh"></span></div>
-   <div class="fld"><label for="s-tg">Günlük hedefin (m³)</label><input id="s-tg" inputmode="decimal" autocomplete="off"><span class="hint">Limitin biraz altında tut: okuma günü ve gazın ısıl değeri oynayabilir.</span></div>
-   <div class="fld"><label for="s-k1" id="s-k1l">1. kademe birim fiyatın (TL / Sm³, KDV hariç)</label><input id="s-k1" inputmode="decimal" autocomplete="off"><span class="hint" id="s-k1h"></span></div>
-  </details>
-  <p class="err" id="serr" role="alert" style="margin-top:12px"></p>
-  <div class="btns"><button class="btn pri" type="submit">Kaydet</button><button class="btn" type="button" id="sreset">Varsayılanlara dön</button></div>
  </form>
- <div class="grp"><h3>Bu ayarlarla</h3><dl class="kv" id="kv"></dl></div>
- <div class="grp"><h3>Hatırlatıcı</h3><p class="hint" id="remT" style="margin-top:4px"></p>
-  <div class="btns"><button class="btn" id="remIcs" type="button">Takvime ekle</button><a class="btn" id="remGc" target="_blank" rel="noopener">Google Takvim’e ekle</a></div>
-  <p class="hint" style="margin-top:10px">“Takvime ekle” bir takvim dosyası indirir; açıp eklediğinde telefonunun takvimi her gün aynı saatte hatırlatır. İstersen saat uygulamasında her güne alarm da kurabilirsin.</p></div>
- <div class="grp"><h3>Uygulama</h3><p class="hint" id="inT" style="margin-top:4px"></p><button class="btn pri" id="inB" type="button" style="margin-top:12px" hidden>Ana ekrana ekle</button></div>
- <div class="grp"><h3>Yedek</h3><p class="hint" style="margin-top:4px">Okumaların yalnızca bu telefonda durur. Telefon değiştirirken ya da tarayıcı verilerini silmeden önce yedek al; yeni telefonda “Yedekten yükle” ile kaldığın yerden devam edersin.</p>
-  <div class="btns"><button class="btn" id="bkDl" type="button">Yedeği indir</button><button class="btn" id="bkSh" type="button" hidden>Yedeği gönder</button><button class="btn" id="bkUp" type="button">Yedekten yükle</button></div>
-  <input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" hidden>
-  <p class="hint" id="bkT" style="margin-top:8px"></p>
-  <div class="btns"><button class="btn" id="wipe" type="button" style="color:var(--red)">Tüm verileri sil</button></div></div>
- <div class="grp" style="border:0">
+
+ <h3 class="gh">Diğer</h3>
+ <details class="card fold">
+  <summary><span class="sw"><span class="fk">Hesap</span><span class="ft">Bu ayarlarla</span></span></summary>
+  <div class="fb"><dl class="kv" id="kv"></dl></div>
+ </details>
+ <details class="card fold">
+  <summary><span class="sw"><span class="fk">Her akşam</span><span class="ft">Hatırlatıcı</span></span></summary>
+  <div class="fb"><p class="hint" id="remT"></p>
+   <div class="btns"><button class="btn" id="remIcs" type="button">Takvime ekle</button><a class="btn" id="remGc" target="_blank" rel="noopener">Google Takvim’e ekle</a></div>
+   <p class="hint" style="margin-top:10px">“Takvime ekle” bir takvim dosyası indirir; açıp eklediğinde telefonunun takvimi her gün aynı saatte hatırlatır. İstersen saat uygulamasında her güne alarm da kurabilirsin.</p></div>
+ </details>
+ <details class="card fold">
+  <summary><span class="sw"><span class="fk">Telefon değiştirirken</span><span class="ft">Yedek</span></span></summary>
+  <div class="fb"><p class="hint">Okumaların yalnızca bu telefonda durur. Telefon değiştirirken ya da tarayıcı verilerini silmeden önce yedek al; yeni telefonda “Yedekten yükle” ile kaldığın yerden devam edersin.</p>
+   <div class="btns"><button class="btn" id="bkDl" type="button">Yedeği indir</button><button class="btn" id="bkSh" type="button" hidden>Yedeği gönder</button><button class="btn" id="bkUp" type="button">Yedekten yükle</button></div>
+   <input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" hidden>
+   <p class="hint" id="bkT" style="margin-top:8px"></p>
+   <div class="btns"><button class="btn" id="wipe" type="button" style="color:var(--red)">Tüm verileri sil</button></div></div>
+ </details>
+ <div class="card"><h3 class="ct">Uygulama</h3><p class="hint" id="inT" style="margin-top:4px"></p><button class="btn pri" id="inB" type="button" style="margin-top:12px" hidden>Ana ekrana ekle</button></div>
+ <div class="card">
   <p class="store" id="store"></p>
   <details><summary>Hesap nasıl yapılıyor?</summary>
    <ul class="how">
@@ -392,76 +582,18 @@ th{font-weight:600;color:var(--mut)}
 </div>
 </main>
 
-<style>
-.fld select{width:100%;min-height:48px;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-.fld input[type=date],.fld input[type=time],.fld input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
-.gl{font-size:18px;font-weight:600!important}
-a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
-a{color:var(--blue)}
-body.setup{padding-bottom:28px}
-body.setup .band,body.setup .tabs{display:none}
-.kur{padding-top:calc(22px + env(safe-area-inset-top,0px))}
-.khead svg{width:56px;height:56px;display:block}
-.khead h2{margin-top:12px;font:700 40px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em}
-.khead p{margin-top:8px;font-size:17px}
-.kgrp{margin-top:22px}
-.klab{font-weight:600;font-size:17px}
-.kfoot{margin-top:22px}
-.kurc .kstep{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--soft)}
-.kurc .kstep p{margin-top:2px}
-.kurc .kstep .btns{margin-top:10px}
-.kurc .kstep.done b::after{content:" ✓";color:var(--green)}
-.kurc .x{font-size:28px;line-height:1}
-.vprev{margin-top:8px;font-size:15px}
-.vprev:empty{display:none}
-.vprev b{font-weight:700}
-.vprev.err{color:var(--red);font-weight:500}
-.fixb{min-height:36px;padding:0 4px;border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline}
-.kdet{margin-top:4px}
-.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.chk{display:flex;gap:12px;align-items:flex-start;font-size:16px;cursor:pointer}
-.chk input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}
-.chk small{display:block;margin-top:2px;font-size:14px;color:var(--mut)}
-.ilt{color:var(--ink);font-weight:600}
-#bdlg .kdet{margin-top:12px}
-.kdet .how2{font-size:15px}
-.ilb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:10px 12px;font-size:16px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
-.ilb::after{content:"";flex:none;width:8px;height:8px;margin-right:6px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg)}
-.ilb.ph .ilbn{color:var(--mut)}
-#ildlg{height:calc(100% - 24px);max-height:780px;padding:0;overflow:hidden}
-#ildlg[open]{display:flex;flex-direction:column}
-.ilhd{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
-.iltop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-right:-8px}
-.iltop .x{font-size:28px;line-height:1}
-#il-q{width:100%;min-height:46px;margin-top:6px;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-#il-q:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--ghost)}
-.ilso{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.ilso button{min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600}
-.ilso button[aria-pressed=true]{border-color:var(--blue);background:var(--ghost)}
-.ilnt{margin-top:8px;font-size:13px;line-height:1.35;color:var(--mut)}
-.ilsc{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 8px 16px}
-.ill{list-style:none;margin:0;padding:0}
-.ilr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;width:100%;min-height:58px;padding:8px 10px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
-.ilr:active{background:var(--soft)}
-.iln{font-size:17px;font-weight:600;line-height:1.25}
-.ilf{grid-column:1;margin-top:2px;font-size:14px;line-height:1.3;color:var(--mut);font-variant-numeric:tabular-nums}
-.ild{grid-column:2;grid-row:1/span 2;font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
-.ilr.cur{border-radius:10px;border-bottom-color:transparent;background:var(--ghost)}
-.ilr.cur .ild{color:var(--blue)}
-#il-0{padding:16px 10px}
-</style>
 <main id="v-kur" class="view" hidden>
 <div class="wrap kur">
  <div class="khead">
-  <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#1b5fd0"/><path d="M18 5.5c1.7 4.6 7.4 7.2 7.4 13.9a7.4 7.4 0 0 1-14.8 0c0-3.3 1.6-5.4 3.4-7.3.5 2.3 1.7 3.8 3.3 4.4-.6-3.9-.6-7.5.7-11z" fill="#fff"/><path d="M18 17c1 2.1 3.5 3.3 3.5 6.2a3.5 3.5 0 0 1-7 0c0-1.7.9-2.8 1.7-3.6.3 1 .8 1.7 1.5 2-.1-1.7 0-3.2.3-4.6z" fill="#9cc5ff"/></svg>
+  <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2563eb"/><path d="M18 5.5c1.7 4.6 7.4 7.2 7.4 13.9a7.4 7.4 0 0 1-14.8 0c0-3.3 1.6-5.4 3.4-7.3.5 2.3 1.7 3.8 3.3 4.4-.6-3.9-.6-7.5.7-11z" fill="#fff"/><path d="M18 17c1 2.1 3.5 3.3 3.5 6.2a3.5 3.5 0 0 1-7 0c0-1.7.9-2.8 1.7-3.6.3 1 .8 1.7 1.5 2-.1-1.7 0-3.2.3-4.6z" fill="#9cc5ff"/></svg>
   <h2>Gaz Takip</h2>
   <p>Doğalgaz sayacını her akşam oku. Uygulama, kademe limitini aşmaman için bir sonraki okumada sayacın en fazla kaç olabileceğini söyler.</p>
  </div>
  <form id="kf" novalidate>
-  <div class="fld kgrp"><span class="klab" id="k-ill">İlin</span><button type="button" class="ilb ph" id="k-il" value="" aria-labelledby="k-ill k-il"><span class="ilbn">İlini seç</span></button><span class="hint">Kademe limiti (BOTAŞ), birim fiyat ve hava durumu bu ile göre gelir. Listede her ilin 1 m³ fiyatı da yazar.</span></div>
-  <div class="kgrp"><p class="klab" id="k-thh">Evinde oda termostatı var mı?</p><div class="seg" role="radiogroup" aria-labelledby="k-thh"><label><input type="radio" name="th3" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen</small></span></label><label><input type="radio" name="th3" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th3" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla</small></span></label></div></div>
-  <div class="kgrp"><label class="chk"><input type="checkbox" id="k-ind"><span>Şehit yakını ya da gazi indirimiyle doğalgaz kullanıyorum<small>Bu abonelere kademe uygulanmaz; hesaplar indirimli fiyatla yapılır.</small></span></label></div>
-  <div class="kgrp"><p class="klab">Son doğalgaz faturan</p><p class="hint" style="margin-top:2px">Faturada “Son Okuma Tarihi” ve “Son Endeks” yazar.</p>
+  <div class="card kst"><span class="kn" aria-hidden="true">1</span><div class="fld" style="margin-top:0"><span class="klab" id="k-ill">İlin</span><button type="button" class="ilb ph" id="k-il" value="" aria-labelledby="k-ill k-il"><span class="ilbn">İlini seç</span></button><span class="hint">Kademe limiti (BOTAŞ), birim fiyat ve hava durumu bu ile göre gelir. Listede her ilin 1 m³ fiyatı da yazar.</span></div></div>
+  <div class="card kst"><span class="kn" aria-hidden="true">2</span><div><p class="klab" id="k-thh">Evinde oda termostatı var mı?</p><div class="seg" role="radiogroup" aria-labelledby="k-thh"><label><input type="radio" name="th3" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen</small></span></label><label><input type="radio" name="th3" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th3" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla</small></span></label></div>
+   <label class="chk" style="margin-top:16px"><input type="checkbox" id="k-ind"><span>Şehit yakını ya da gazi indirimiyle doğalgaz kullanıyorum<small>Bu abonelere kademe uygulanmaz; hesaplar indirimli fiyatla yapılır.</small></span></label></div></div>
+  <div class="card kst"><span class="kn" aria-hidden="true">3</span><div><p class="klab">Son doğalgaz faturan</p><p class="hint" style="margin-top:0">Faturada “Son Okuma Tarihi” ve “Son Endeks” yazar.</p>
    <div class="fld"><label for="k-st">Son okuma tarihi</label><input id="k-st" type="date"></div>
    <div class="fld"><label for="k-sv">Son endeks (m³)</label><input id="k-sv" inputmode="decimal" autocomplete="off" placeholder="ör. 12345"></div>
    <p class="vprev" id="k-svp" aria-live="polite"></p>
@@ -470,70 +602,31 @@ body.setup .band,body.setup .tabs{display:none}
     <li><b>Doğru sayacı bul.</b> Apartmanda birden çok sayaç olabilir; etiketteki “Seri No” faturandaki sayaç numarasıyla aynı olmalı.</li>
     <li><b>Rakamları sırayla yaz.</b> Önce siyah 5 rakam, sonra virgül, sonra kırmızı çerçevedeki ilk 2 rakam. Üçüncü küçük çarkı yazma.</li>
     <li><b>Çark iki rakamın arasındaysa</b> küçük olanı yaz.</li>
-    <li><b>Yanlış yazarsan</b> sonra sayacın altındaki “Düzelt”ten ya da Geçmiş’ten düzeltebilirsin.</li>
+    <li><b>Yanlış yazarsan</b> sonra Özet’teki son okumanın yanındaki “Düzelt”ten ya da Geçmiş’ten düzeltebilirsin.</li>
    </ol></details>
-  </div>
-  <div class="fld kgrp"><label class="klab" for="k-rt">Her gün sayacı okuyacağın saat</label><input id="k-rt" type="time" value="21:00"><span class="hint">Her akşam aynı saatte okumak en doğru sonucu verir.</span></div>
+  </div></div>
+  <div class="card kst"><span class="kn" aria-hidden="true">4</span><div class="fld" style="margin-top:0"><label class="klab" for="k-rt">Her gün sayacı okuyacağın saat</label><input id="k-rt" type="time" value="21:00"><span class="hint">Her akşam aynı saatte okumak en doğru sonucu verir.</span></div></div>
   <p class="err" id="k-err" role="alert" style="margin-top:14px"></p>
-  <div class="btns"><button class="btn pri wide" type="submit">Başla</button></div>
+  <button class="btn pri wide kgo" type="submit">Başla</button>
  </form>
  <p class="hint kfoot">Verilerin yalnızca bu telefonda kalır, hiçbir yere gönderilmez. Eski telefondan mı geçiyorsun? <button type="button" class="lnk" id="k-imp">Yedekten yükle</button></p>
 </div>
 </main>
 
-<style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center}
-.tab{min-height:62px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 0;font-size:13px;font-weight:600;color:var(--mut)}
-.tab svg{width:24px;height:24px}
-.tab[aria-current=page]{color:var(--blue)}
-.add{justify-self:center;width:60px;height:60px;margin-top:-24px;border:4px solid var(--card);border-radius:50%;background:var(--fab);color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px -6px rgba(27,95,208,.7)}
-.add svg{width:28px;height:28px}
-</style>
 <nav class="tabs" aria-label="Bölümler"><div class="in">
- <button class="tab" type="button" data-v="takip" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 17a8 8 0 1 1 15 0"/><path d="M12 15.5l3.6-4.6"/><circle cx="12" cy="15.8" r="1.4" fill="currentColor"/></svg>Takip</button>
- <button class="tab" type="button" data-v="gecmis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg>Geçmiş</button>
- <button class="add" type="button" id="addB" aria-label="Sayaç okuması ekle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
- <button class="tab" type="button" data-v="gorev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>Görevler</button>
- <button class="tab" type="button" data-v="ayar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17.4 7H20M4 17h2.6M11.4 17H20"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>Ayarlar</button>
+ <button class="tab" type="button" data-v="takip" aria-current="page"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 17a8 8 0 1 1 15 0"/><path d="M12 15.5l3.6-4.6"/><circle cx="12" cy="15.8" r="1.4" fill="currentColor"/></svg></span>Özet</button>
+ <button class="tab" type="button" data-v="gecmis"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg></span>Geçmiş</button>
+ <button class="add" type="button" id="addB" aria-label="Sayaç okuması ekle"><span class="ac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Oku</button>
+ <button class="tab" type="button" data-v="gorev"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></span>Görevler</button>
+ <button class="tab" type="button" data-v="ayar"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17.4 7H20M4 17h2.6M11.4 17H20"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span>Ayarlar</button>
 </div></nav>
 
-<style>
-dialog{width:calc(100% - 24px);max-width:520px;margin:12px auto auto;padding:16px;border:0;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 24px 60px -12px rgba(0,0,0,.5)}
-dialog.mid{margin:auto}
-dialog::backdrop{background:rgba(5,9,16,.6)}
-dialog h2{font:700 26px/1.1 "Barlow Condensed",Barlow,sans-serif}
-.me{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;color:var(--mut)}
-.phb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:12px;border:1.5px dashed var(--blue);border-radius:12px;background:transparent;color:var(--blue);font-weight:600;font-size:16px}
-.phb svg{width:22px;height:22px}
-.phs{margin-top:8px;font-size:15px}
-.phs:empty{display:none}
-.phs.err{color:var(--red)}.phs.warn{color:var(--amber);font-weight:500}.phs.ok{color:var(--green);font-weight:500}
-.big{display:flex;align-items:center;gap:8px;margin-top:12px;padding:2px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg)}
-.big:focus-within{border-color:var(--blue)}
-.big input{flex:1;width:100%;padding:8px 0;border:0;outline:none;background:transparent;font:600 36px/1.2 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.02em}
-.big span{font-size:20px;font-weight:600;color:var(--mut)}
-.mini{display:inline-flex;align-items:flex-end;gap:2px;vertical-align:middle;margin-left:4px}
-.mini i{font:600 15px/1 "Barlow Condensed",Barlow,sans-serif;font-style:normal;color:#fff;background:#0a0c10;border-radius:3px;padding:4px 3px}
-.mini i.r{background:#c42830}
-.when{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
-.lnk{min-height:44px;padding:0 4px;border:0;background:none;color:var(--blue);font-weight:600}
-#a-t{width:100%;min-height:48px;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.prev{min-height:50px;margin-top:10px;font-size:15px}
-.prev.err{color:var(--red)}
-.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px;margin-top:12px}
-.how2{padding-left:22px;margin-top:10px}
-.how2 li{margin-top:8px}
-.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);padding:8px 8px 8px 16px;min-height:44px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:500;opacity:0;transform:translate(-50%,12px);transition:.25s;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.tact{min-height:36px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:inherit;font-weight:700;text-decoration:underline;pointer-events:auto}
-</style>
 <dialog id="dlg" aria-labelledby="dh">
  <form id="af" novalidate>
   <h2 id="dh">Sayaç okuması</h2>
   <p class="me" id="a-me"></p>
   <div class="big"><input id="a-v" inputmode="decimal" autocomplete="off" enterkeyhint="done" autofocus aria-label="Sayaçtaki değer, m³" aria-describedby="a-h"><span aria-hidden="true">m³</span></div>
-  <p class="hint" id="a-h" style="margin-top:6px">Siyah 5 rakam, virgül, kırmızının ilk 2 rakamı: <span class="mini" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i>,<i class="r">6</i><i class="r">7</i></span></p>
+  <p class="hint" id="a-h" style="margin-top:8px">Siyah 5 rakam, virgül, kırmızının ilk 2 rakamı: <span class="mini" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i>,<i class="r">6</i><i class="r">7</i></span></p>
   <p class="hint" id="a-last"></p>
   <div class="when"><span id="a-wt">Zaman: şimdi</span><button type="button" class="lnk" id="a-wb">Değiştir</button></div>
   <input id="a-t" type="datetime-local" hidden aria-label="Okuma zamanı">
@@ -568,15 +661,15 @@ dialog h2{font:700 26px/1.1 "Barlow Condensed",Barlow,sans-serif}
  <ol class="how2">
   <li><b>Doğru sayacı bul.</b> Apartmanda birden çok sayaç olabilir; etiketteki “Seri No”ya bak<span id="h-serw">, seninki <b id="h-ser"></b></span>. Komşunun sayacını okursan rakamlar tutmaz.</li>
   <li><b>Rakamları oku.</b> Siyah 5 rakam, virgül, sonra kırmızı çerçevedeki ilk 2 rakam. Üçüncü küçük çarkı yazma. <span class="mini" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i>,<i class="r">6</i><i class="r">7</i></span></li>
-  <li><b>Her gün aynı saatte gir.</b> Alttaki + ile yaz. Okuma saatin: <b id="h-rt">21:00</b>. Ayarlar’dan telefonunun takvimine hatırlatıcı ekleyebilirsin.</li>
-  <li><b>Üstteki büyük sayıya bak.</b> Sonraki okumada sayacın bu sayıyı geçmesin.</li>
+  <li><b>Her gün aynı saatte gir.</b> Alttaki “Oku” düğmesiyle yaz. Okuma saatin: <b id="h-rt">21:00</b>. Ayarlar’dan telefonunun takvimine hatırlatıcı ekleyebilirsin.</li>
+  <li><b>Özet’teki büyük sayıya bak.</b> Sonraki okumada sayacın bu sayıyı geçmesin.</li>
   <li><b>Renkler:</b> yeşil iyi gidiyorsun, sarı hedefin biraz üstünde, kırmızı limit riski var.</li>
   <li><b>Kural şu:</b> <span id="h-rule">Bir ayın payı o ayın günlük sınırını aşarsa o ayın tamamı pahalı 2. kademeden hesaplanır.</span></li>
   <li><b>Plan hava durumuna göre.</b> Soğuk günlere daha çok, ılık günlere daha az pay ayrılır; her okumada yeniden hesaplanır.</li>
   <li><b>Fatura gelince:</b> Ayarlar’da “Yeni fatura geldi”ye bas; yeni dönem başlar.</li>
-  <li><b>Yanlış mı yazdın?</b> Sayacın altındaki “Düzelt”e ya da Geçmiş’te okumanın üstüne dokun; ilk okuma dahil hepsi düzeltilir.</li>
+  <li><b>Yanlış mı yazdın?</b> Son okumanın yanındaki “Düzelt”e ya da Geçmiş’te okumanın üstüne dokun; ilk okuma dahil hepsi düzeltilir.</li>
  </ol>
- <h3 class="gh" id="thh2" style="margin-top:16px;color:var(--ink)">Evinde oda termostatı var mı?</h3><div class="seg" role="radiogroup" aria-labelledby="thh2"><label><input type="radio" name="th2" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen, Cosa gibi</small></span></label><label><input type="radio" name="th2" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th2" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla çalışıyor</small></span></label></div>
+ <h3 class="gl" id="thh2" style="margin-top:18px">Evinde oda termostatı var mı?</h3><div class="seg" role="radiogroup" aria-labelledby="thh2"><label><input type="radio" name="th2" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen, Cosa gibi</small></span></label><label><input type="radio" name="th2" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th2" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla çalışıyor</small></span></label></div>
  <p class="hint" id="h-price" style="margin-top:10px"></p>
  <div class="btns"><button type="button" class="btn pri wide" id="h-ok">Anladım</button></div>
 </dialog>
@@ -594,7 +687,7 @@ dialog h2{font:700 26px/1.1 "Barlow Condensed",Barlow,sans-serif}
   <h2 id="sh">Başlangıç okuması</h2>
   <p class="hint" style="margin-top:6px">Dönemin ilk okuması: faturadaki son endeks ya da kurulumda yazdığın sayaç değeri.</p>
   <div class="big"><input id="s2-v" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-label="Başlangıçtaki sayaç değeri, m³" aria-describedby="s2-h"><span aria-hidden="true">m³</span></div>
-  <p class="hint" id="s2-h" style="margin-top:6px">Siyah 5 rakam, virgül, kırmızının ilk 2 rakamı: <span class="mini" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i>,<i class="r">6</i><i class="r">7</i></span></p>
+  <p class="hint" id="s2-h" style="margin-top:8px">Siyah 5 rakam, virgül, kırmızının ilk 2 rakamı: <span class="mini" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i>,<i class="r">6</i><i class="r">7</i></span></p>
   <div class="fld"><label for="s2-t">Okuma tarihi ve saati</label><input id="s2-t" type="datetime-local"></div>
   <p class="vprev" id="s2-p" aria-live="polite"></p>
   <div class="acts"><button type="button" class="btn" id="s2-c">Vazgeç</button><button type="submit" class="btn pri" id="s2-s">Kaydet</button></div>
@@ -899,14 +992,14 @@ const renderTop = M => {
   $('mtime').textContent = fDT.format(L.t) + (L.start ? '' : ', ' + rel(L.t));
   $('mtime').classList.toggle('old', !L.start && age > 30 * H);
   const s = !st.ready ? 'load' : M.bad ? 'bad' : M.s;
-  $('pill').dataset.s = s; $('pillI').innerHTML = IC[s]; $('pillT').textContent = PILL[s];
+  $('pill').dataset.s = s; $('bandMain').dataset.s = s; $('pillI').innerHTML = IC[s]; $('pillT').textContent = PILL[s];
   const cta = $('cta');
-  cta.hidden = !(s === 'none' || s === 'done' || (['ok', 'warn', 'over', 'lost'].includes(s) && age > 12 * H));
+  cta.hidden = s === 'load';
   cta.textContent = s === 'none' ? 'İlk okumanı gir' : s === 'done' ? 'Yeni faturayı gir' : 'Sayacı oku';
   cta.dataset.act = s === 'done' ? 'bill' : 'add';
   let lab = '', big = '…', unit = 'm³', cap = '', v = 'Okumaların yükleniyor.';
   if (s === 'bad') { big = '–'; unit = ''; v = (M.miss.map(mName).join(', ') || 'Dönem') + ' limiti eksik. Ayarlar › Gelişmiş bölümünden gir.'; }
-  else if (s === 'none') { lab = 'Plana göre şu an sayaç en fazla'; big = nf(M.v0 + M.plan, 1); cap = 'Sayacı oku ve + ile gir; sonraki okuma hedefin hemen hesaplanır.'; v = ''; }
+  else if (s === 'none') { lab = 'Plana göre şu an sayaç en fazla'; big = nf(M.v0 + M.plan, 1); cap = 'Sayacı okuyup aşağıdaki düğmeyle gir; sonraki okuma hedefin hemen hesaplanır.'; v = ''; }
   else if (s === 'done') { lab = 'Dönem toplamı'; big = M.none ? '–' : nf(M.used, 1); v = 'Dönem bitti. Yeni faturadaki son endeksi gir; yeni dönem başlasın.'; }
   else if (s === 'lost') { lab = 'Dönem limitinin üstünde'; big = '+' + nf(M.used - M.LT, 1); v = M.bind.map(mName).join(' ve ') + ' payı 2. kademeden hesaplanacak. Yine de her m³ yaklaşık ' + tl(S.k2 * S.f * (1 + S.kdv / 100)) + '; az yakmak faturayı düşürür.'; }
   else if (s !== 'load') {
@@ -929,7 +1022,7 @@ const renderTop = M => {
 const renderBill = M => {
   if (M.bad) return;
   const S = st.S, k1m = S.f * S.k1 * (1 + S.kdv / 100), hb = isFinite(M.projBill) ? M.projBill : M.bill(M.TT * S.f), k2 = isFinite(M.projBill) && M.proj > M.LT + 1e-6 && !S.ind;
-  $('fh').textContent = (isFinite(M.projBill) ? 'Bu gidişle fatura yaklaşık ' : 'Hedefte kalırsan fatura yaklaşık ') + tl(hb);
+  $('fh').textContent = isFinite(M.projBill) ? 'Bu gidişle fatura' : 'Hedefte kalırsan fatura';
   const rd = Math.round(M.remD);
   $('udays').textContent = M.end ? 'Dönem bitti' : rd >= 1 ? rd + ' gün kaldı' : 'Son gün';
   $('ubar').dataset.s = M.none ? 'ok' : M.s;
@@ -938,14 +1031,19 @@ const renderBill = M => {
   $('ubar').setAttribute('aria-label', (M.none ? 'Henüz okuma yok' : 'Kullanılan ' + m3(M.used)) + ', hedef ' + m3(M.plan) + ', dönem limiti ' + m3(M.LT));
   $('uplan').textContent = (M.none ? 'Şu anki hedef ' : 'Okumadaki hedef ') + m3(M.plan);
   $('lt').textContent = (S.ind ? 'BOTAŞ limiti ' : 'Limit ') + m3(M.LT);
+  const left = M.LT - (M.none ? 0 : M.used), under = !(left < -0.05);
+  $('kal').textContent = under ? m3(Math.max(0, left)) : '+' + m3(-left);
+  $('kalS').textContent = under ? (S.ind ? 'BOTAŞ limitine kadar' : 'kaldı') : (S.ind ? 'BOTAŞ limitinin üstünde' : 'limit aşıldı');
+  $('kalS').className = under ? '' : 'bad';
   $('f1').textContent = M.none ? '–' : m3(M.used);
   $('f1s').textContent = M.none ? 'İlk okumadan sonra' : 'yaklaşık ' + tl(M.used * k1m);
   $('f2').textContent = M.none || !isFinite(M.avg) ? '–' : m3(M.avg);
   $('f2s').textContent = isFinite(M.planAvg) ? 'hedef ' + nf(M.planAvg, 1) + ' m³' : 'hedef günde ' + nf(S.tg, 1) + ' m³';
   $('f3').textContent = isFinite(M.proj) ? m3(M.proj, 0) : '–';
   $('f3s').textContent = 'limit ' + m3(M.LT);
+  $('f3').classList.toggle('bad', isFinite(M.proj) && M.proj > M.LT + 1e-6);
   $('f4').textContent = tl(hb);
-  $('f4s').textContent = isFinite(M.projBill) ? (S.ind ? 'indirimli tarife' : k2 ? '2. kademe' : '1. kademe') : 'hedefte kalırsan';
+  $('f4s').textContent = 'yaklaşık' + (isFinite(M.projBill) ? ', ' + (S.ind ? 'indirimli tarife' : k2 ? '2. kademe' : '1. kademe') : '');
   $('f4s').classList.toggle('bad', k2);
   $('cliff').textContent = S.ind ? 'Şehit yakını ve gazi tarifesinde kademe yok: her m³ aynı indirimli fiyattan hesaplanır.' : 'Limit 1 m³ bile aşılırsa ' + M.bind.map(mName).join(' ve ') + ' payı 2. kademeden hesaplanır; fatura yaklaşık ' + tl(M.cliff) + ' artar.';
 };
@@ -1066,7 +1164,7 @@ const renderWx = M => {
 const renderHist = M => {
   const ul = $('hl'), S = st.S; ul.replaceChildren();
   const asc = st.R.concat([{ t: S.st, v: S.sv, start: 1, id: '' }]).sort((a, b) => a.t - b.t || (a.start ? -1 : 1));
-  $('hsum').textContent = st.R.length ? st.R.length + ' okuma. Düzeltmek için okumaya dokun.' : 'Henüz okuma yok. Alttaki + ile ilk okumanı ekle.';
+  $('hsum').textContent = st.R.length ? st.R.length + ' okuma. Düzeltmek için okumaya dokun.' : 'Henüz okuma yok. Alttaki “Oku” düğmesiyle ilk okumanı ekle.';
   for (let i = asc.length - 1; i >= 0; i--) {
     const r = asc[i], p = asc[i - 1], dec = decOf(r.v);
     let cls = '', stt = r.start ? 'Başlangıç okuması' : 'Bu dönemin dışında';
