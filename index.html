@@ -2105,11 +2105,18 @@ for (const id of ['remGc', 'kc-gc']) $(id).addEventListener('click', onGc);
 let bip = null;
 const isStandalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); bip = e; if (st.ready) render(); });
+/* the browser offers to install only when the app is not installed: a flag from an earlier install is stale */
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); bip = e; lsDel('gt-inst'); if (st.ready) render(); });
 addEventListener('appinstalled', () => { bip = null; lsSet('gt-inst', '1'); render(); toast('Gaz Takip ana ekrana eklendi'); });
 const doInstall = async () => { if (!bip) return; const p = bip; bip = null; try { p.prompt(); const r = await p.userChoice; if (r && r.outcome === 'accepted') lsSet('gt-inst', '1'); } catch (e) { } render(); };
 for (const id of ['inB', 'kc-inB']) $(id).addEventListener('click', doInstall);
-const instText = () => isStandalone() || lsGet('gt-inst') ? 'Uygulama bu telefonda yüklü; simgesinden açabilirsin, internetsiz de çalışır.' : bip ? 'Ana ekrana ekle; simgesinden açılsın ve internetsiz de çalışsın.' : isIOS ? 'Safari’de alttaki Paylaş düğmesine (kare ve yukarı ok) bas, sonra “Ana Ekrana Ekle”yi seç.' : 'Tarayıcının menüsünden (⋮) “Ana ekrana ekle” ya da “Uygulamayı yükle”yi seç.';
+/* "installed" only when opened from the home-screen icon; in a browser tab always say how to install */
+const instText = () => {
+  if (isStandalone()) return 'Uygulama bu telefonda yüklü; simgesinden açabilirsin, internetsiz de çalışır.';
+  if (bip) return 'Ana ekrana ekle; simgesinden açılsın ve internetsiz de çalışsın.';
+  const how = isIOS ? 'Safari’de alttaki Paylaş düğmesine (kare ve yukarı ok) bas, sonra “Ana Ekrana Ekle”yi seç. Ana ekrandaki uygulama Safari’deki kayıtları görmez: önce Yedek bölümünden yedeği indir, sonra uygulamada “Yedekten yükle”yi kullan.' : 'tarayıcının menüsünden (⋮) “Ana ekrana ekle” ya da “Uygulamayı yükle”yi seç.';
+  return lsGet('gt-inst') ? 'Daha önce yüklediysen ana ekrandaki Gaz Takip simgesinden aç; simge yoksa ' + how : how.charAt(0).toLocaleUpperCase('tr') + how.slice(1);
+};
 
 /* ---- backup: one small file the user keeps ---- */
 const bkObj = () => ({ app: 'gaz-takip', v: 1, at: Date.now(), S: st.S, R: st.R, done: st.done });
@@ -2147,7 +2154,7 @@ $('wipe').addEventListener('click', () => ask('Tüm veriler silinsin mi?', 'Okum
 /* ---- setup card on the main screen, install and reminder texts, backup status ---- */
 $('kcX').addEventListener('click', () => { lsSet('gt-kur', '1'); render(); });
 const renderExtras = () => {
-  const S = st.S, inst = isStandalone() || !!lsGet('gt-inst'), rem = !!lsGet('gt-rem'), it = instText(), gc = gcalUrl();
+  const S = st.S, inst = isStandalone(), rem = !!lsGet('gt-rem'), it = instText(), gc = gcalUrl();
   $('remGc').href = gc; $('kc-gc').href = gc;
   $('inT').textContent = it; $('inB').hidden = !bip || inst;
   $('remT').textContent = 'Telefonunun takvimi her gün okuma saatinde (' + rtStr(S.rt) + ') “Gaz sayacını oku” diye hatırlatsın.' + (rem ? ' Daha önce ekledin; okuma saatini değiştirirsen yenisini ekleyip eskisini takvimden sil.' : '');
