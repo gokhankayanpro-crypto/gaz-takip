@@ -26,7 +26,10 @@ Uygulama il seçme listesinde 81 ilin 1 m³ fiyatını (KDV dahil) gösterir. Fa
 
 Uygulama il fiyatını şöyle bulur: (BOTAŞ fiyatı + fark) × (1 + KDV/100). Bu yüzden **BOTAŞ zam yapınca farka dokunma**; il fiyatları kendiliğinden güncellenir. Fark, dağıtım şirketinin sistem kullanım bedeliyle ve doğalgazın ÖTV'siyle değişir. EPDK sistem kullanım bedellerini her ay enflasyona göre biraz artırır. Bu yüzden il farkları her ay %1–3 kadar büyür; ayrıca EPDK bazen bir şirketin tarifesini baştan değiştirir.
 
-- **Her gün 10 il yenile.** `fark.kaynak` içinde ayı (ikinci alan, ör. "Kasım 2026") bu aydan eski olan illeri bul ve alfabetik sırayla ilerle. Bu ayın fiyatını bulduğun 10 ili yenileyince ya da 20 sayfa açınca dur. Ay başında 81 ilin hepsi eski sayılır; sayfalar güncellendikçe yaklaşık 9 günde hepsi yenilenir.
+- **Her gün 10 il yenile, kaldığın yerden devam et.** `fark.kaynak` içinde ayı (ikinci alan, ör. "Kasım 2026") bu aydan eski olan illeri alfabetik sırada (kontrol.py'deki `ILLER` sırası) dolaş.
+  - Başlangıç noktası `fark.sira` alanıdır: bir önceki çalışmada sırayla açılan son il sayfasının adı. Bugün o ilden sonraki eski ilden başla; listenin sonuna gelince başa dön. Alan yoksa listenin başından başla.
+  - Bu ayın fiyatını bulduğun 10 ili yenileyince ya da 20 sayfa açınca dur. Sırayla açtığın son ilin adını `fark.sira` alanına yaz (teyit bekleyen iller için ayrıca açtığın sayfalar sırayı değiştirmez).
+  - Böylece sayfası geç güncellenen iller sıradaki illeri bekletmez; her eski il birkaç günde bir denenir. Ay başında 81 ilin hepsi eski sayılır; sayfalar güncellendikçe yaklaşık 9 günde hepsi yenilenir.
   - Kaynak: `https://dogalgaztakip.com.tr/<il>-dogalgaz-kademe-limiti/`. İl adı küçük harfle ve Türkçe harfler olmadan yazılır: istanbul, izmir, sanliurfa.
   - Sayfadaki birim fiyat tablosundan KDV dahil 1. ve 2. kademe fiyatını ve ayını oku. Sayfadaki örnek hesabın rakamlarını alma. Sayfada bu ayın fiyatı yoksa o ile dokunma ve sıradaki ile geç; o il yarın yeniden denenir. Böylece sayfası geç güncellenen iller sıradaki illeri bekletmez.
   - Sayfa şirketin resmi tarife bağlantısını da gösterir. Açılabiliyorsa rakamı oradan da doğrula.
@@ -38,7 +41,7 @@ Uygulama il fiyatını şöyle bulur: (BOTAŞ fiyatı + fark) × (1 + KDV/100). 
 - Her il için iki kontrol yap. Tutmayan değeri yazma:
   - 2. kademe − 1. kademe = (BOTAŞ k2 − BOTAŞ k1) × (1 + KDV/100) olmalı. Şu an bu 8,85 TL.
   - Fark 0,3 ile 12 TL arasında olmalı.
-- Yeni değeri `fark.iller` içine 4 ondalıkla yaz. `fark.kaynak` içine `["Şirket", "Ay Yıl", "resmi kaynak adresi"]` yaz. `fark.varsayilan` 81 farkın ortancasıdır; değerler değişirse onu da güncelle. O gün en az bir il yenilediysen `fark.kontrol` alanını bugünün tarihine çek.
+- Yeni değeri `fark.iller` içine 4 ondalıkla yaz. `fark.kaynak` içine `["Şirket", "Ay Yıl", "resmi kaynak adresi"]` yaz. `fark.varsayilan` 81 farkın ortancasıdır; değerler değişirse onu da güncelle. O gün en az bir il yenilediysen `fark.kontrol` alanını bugünün tarihine çek. `fark.sira` her gün değişir; BOTAŞ kaynağına ulaşılamayıp `kontrol` tarihi değiştirilmese bile il yenilemesini, `fark.kontrol`u ve `fark.sira`yı kaydet (`fark.kontrol` o gün `kontrol` tarihini geçebilir).
 
 ## 4. Kaydet
 
@@ -50,6 +53,13 @@ Uygulama il fiyatını şöyle bulur: (BOTAŞ fiyatı + fark) × (1 + KDV/100). 
    - **DEĞİŞİKLİK** satırları, yapmak istediğin değişikliklerle birebir aynı olmalı.
 4. `main` dalına commit edip push et. Commit mesajı "Veri: <kısa özet>" olsun.
 5. Kaynaklara ulaşılamazsa `kontrol` tarihini değiştirme. Uygulama 35 gün sonra kullanıcıyı kendisi uyarır.
+
+## Uygulama değişiklikleri nasıl gösterir?
+
+Uygulama telefondaki eski veriyle yeni dosyayı karşılaştırır ve kullanıcıya yalnızca onu ilgilendiren değişiklikleri ana ekranda bir kart olarak gösterir: yeni BOTAŞ fiyatı, kullanıcının dönemine giren ayların yeni limitleri (`limit.ym`), kendi ilinin farkı ve KDV. Bu yüzden:
+
+- Yeni bir ayın limitlerini yalnızca BOTAŞ o ayı açıkladığında `limit.ym` içine ekle. Henüz açıklanmamış bir ay için tahmin yazma; uygulama `limit.ay` içindeki değeri "henüz açıklanmadı" diye gösterir.
+- Yeni BOTAŞ fiyatını, geçerlilik tarihi gelecekte olsa bile, doğruladığın gün ekle. Uygulama o tarihten sonrasını yeni fiyatla hesaplar.
 
 ## Dosyada olmayanlar
 

@@ -12,13 +12,17 @@ Doğalgaz sayacını her akşam okuyup kademe limitini aşmamak için küçük b
 - Tahmini faturayı, limit aşılırsa gelecek ek tutarı ve haftalık özeti gösterir.
 - İl seçme listesinde 81 ilin bugünkü 1 m³ doğalgaz fiyatını (KDV dahil, 1. ve 2. kademe) gösterir; iller arasındaki farkı görebilirsin.
 - Şehit yakını ve gazi abonelerin kademesiz, indirimli tarifesini destekler (Ayarlar › Tarifen).
-- Faturadaki Sm³ değeri girilirse sayaçtaki m³'ü Sm³'e çevirme oranını son faturadan öğrenir. Eski faturalar Geçmiş'ten eklenip düzeltilebilir; fatura formunda "Faturada nerede yazar?" yardımı var.
+- Faturadaki kademe satırları (Kademe 1 ve Kademe 2, Sm³) girilirse sayaçtaki m³'ü Sm³'e çevirme oranını son faturadan öğrenir. Eski faturalar Geçmiş'ten eklenip düzeltilebilir; fatura formunda örnek bir fatura çizimiyle "Faturada nerede yazar?" yardımı var.
+- **Faturam doğru mu?** Fatura girerken tutarı ya da kademe satırlarını yazarsan faturanın doğru kademeden kesilip kesilmediğini kontrol eder. Kesin kontrol faturadaki kademe satırlarıyla yapılır: 2. kademe satırı uygulamanın hesabından fazlaysa ana ekranda uyarır. Yalnızca tutar yazılmışsa ve kademe tutardan anlaşılamıyorsa satırları ister; tutar ile satırlar tutmuyorsa ya da kademe belirsizse o faturadan fiyat öğrenmez.
+- BOTAŞ'ın henüz açıklamadığı ayların (ör. Ocak) limitini "henüz açıklanmadı" diye belirtir. Yeni BOTAŞ fiyatı, dönemine giren ayların yeni limitleri ya da ilinin yeni tarifesi gelince ana ekranda ne değiştiğini yazar.
+- Android'de ana ekrandaki simgeye basılı tutunca "Sayacı oku" ve "Fatura geldi" kısayolları çıkar.
+- Her giriş kutusunun altında neyin faturanın ya da sayacın neresinde yazdığı ve neden sorulduğu anlatılır; kartlardaki "Bu rakam ne demek?" ve "Limit nasıl işliyor?" bölümleri rakamları açıklar.
 - Termostat tipine göre görevler sunar: akıllı, normal ya da termostatsız ev.
 
 ## Veriler nasıl güncel kalıyor?
 
 - **Kademe limitleri ve BOTAŞ fiyatı** `veri/tarife.json` dosyasındadır. Uygulama bu dosyayı her açılışta okur. Dosya her gün BOTAŞ'ın resmi duyurularıyla karşılaştırılır; yöntem `tools/GUNCELLEME.md` dosyasında anlatılıyor. Yeni bir zam ya da limit tablosu çıkınca dosya güncellenir ve herkesin uygulaması yeni değerlere kendiliğinden geçer.
-- **İl fiyatları:** Her ilin farkı (dağıtım şirketinin sistem kullanım bedeli ve ÖTV) o ildeki dağıtım şirketinin yayımladığı birim fiyattan hesaplanır ve aynı dosyada durur. BOTAŞ zam yapınca il fiyatları kendiliğinden güncellenir. EPDK dağıtım bedellerini her ay biraz artırdığı için iller her gün 10'ar 10'ar yeniden kontrol edilir; ikinci bir kaynakla doğrulanamayan ilin yanında "teyit bekliyor" yazar. Tutarı yazılı bir fatura girersen uygulama farkı senin faturandan hesaplar.
+- **İl fiyatları:** Her ilin farkı (dağıtım şirketinin sistem kullanım bedeli ve ÖTV) o ildeki dağıtım şirketinin yayımladığı birim fiyattan hesaplanır ve aynı dosyada durur. BOTAŞ zam yapınca il fiyatları kendiliğinden güncellenir. EPDK dağıtım bedellerini her ay biraz artırdığı için iller her gün 10'ar 10'ar, bir önceki günün kaldığı yerden devam edilerek yeniden kontrol edilir; ikinci bir kaynakla doğrulanamayan ilin yanında "teyit bekliyor" yazar. Tutarı yazılı bir fatura girersen uygulama farkı senin faturandan hesaplar.
 - **Hava durumu** her telefonda Open-Meteo'dan 3 saatte bir çekilir.
 - Veri dosyası 35 günden uzun süre kontrol edilmezse uygulama kullanıcıyı uyarır.
 

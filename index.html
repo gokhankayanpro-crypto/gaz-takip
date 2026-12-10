@@ -35,9 +35,9 @@
    TYPE    Barlow for text and figures, Barlow Condensed only for meter digits
    LAYOUT  one phone column up to 560px: tonight, limit, bill, chart; everything else folds into "Ayrıntılar";
            fixed tab bar with a labelled read button in the middle */
-:root{color-scheme:light;--bg:#f3f5f9;--card:#fff;--ink:#101828;--mut:#5b6576;--line:#e3e8ef;--soft:#eef2f7;--blue:#2563eb;--onblue:#fff;--bsoft:#e8effd;--ghost:rgba(37,99,235,.17);--green:#11904d;--gsoft:#e2f4e9;--amber:#b87700;--asoft:#fff3d8;--red:#d6392f;--rsoft:#fde8e6;--shadow:0 1px 2px rgba(16,24,40,.05),0 6px 20px -10px rgba(16,24,40,.14);--fab:#2563eb}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0b1017;--card:#151c27;--ink:#e9eef6;--mut:#a3adbc;--line:#263142;--soft:#1c2534;--blue:#5e9dff;--onblue:#07101e;--bsoft:#18273f;--ghost:rgba(94,157,255,.27);--green:#43d27e;--gsoft:#13291d;--amber:#f2b744;--asoft:#2d2513;--red:#ff6f66;--rsoft:#341c1b;--shadow:0 0 0 1px rgba(255,255,255,.045),0 10px 26px -14px rgba(0,0,0,.8);--fab:#5e9dff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1017;--card:#151c27;--ink:#e9eef6;--mut:#a3adbc;--line:#263142;--soft:#1c2534;--blue:#5e9dff;--onblue:#07101e;--bsoft:#18273f;--ghost:rgba(94,157,255,.27);--green:#43d27e;--gsoft:#13291d;--amber:#f2b744;--asoft:#2d2513;--red:#ff6f66;--rsoft:#341c1b;--shadow:0 0 0 1px rgba(255,255,255,.045),0 10px 26px -14px rgba(0,0,0,.8);--fab:#5e9dff}}
+:root{color-scheme:light;--bg:#f3f5f9;--card:#fff;--ink:#101828;--mut:#5b6576;--line:#e3e8ef;--soft:#eef2f7;--blue:#2563eb;--onblue:#fff;--bsoft:#e8effd;--ghost:rgba(37,99,235,.17);--green:#11904d;--gt:#0b7a3f;--gsoft:#e2f4e9;--amber:#b87700;--at:#8a5a00;--asoft:#fff3d8;--red:#d6392f;--rsoft:#fde8e6;--shadow:0 1px 2px rgba(16,24,40,.05),0 6px 20px -10px rgba(16,24,40,.14);--fab:#2563eb}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1017;--card:#151c27;--ink:#e9eef6;--mut:#a3adbc;--line:#263142;--soft:#1c2534;--blue:#5e9dff;--onblue:#07101e;--bsoft:#18273f;--ghost:rgba(94,157,255,.27);--green:#43d27e;--gt:#5fdc93;--gsoft:#13291d;--amber:#f2b744;--at:#f5c65f;--asoft:#2d2513;--red:#ff6f66;--rsoft:#341c1b;--shadow:0 0 0 1px rgba(255,255,255,.045),0 10px 26px -14px rgba(0,0,0,.8);--fab:#5e9dff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1017;--card:#151c27;--ink:#e9eef6;--mut:#a3adbc;--line:#263142;--soft:#1c2534;--blue:#5e9dff;--onblue:#07101e;--bsoft:#18273f;--ghost:rgba(94,157,255,.27);--green:#43d27e;--gt:#5fdc93;--gsoft:#13291d;--amber:#f2b744;--at:#f5c65f;--asoft:#2d2513;--red:#ff6f66;--rsoft:#341c1b;--shadow:0 0 0 1px rgba(255,255,255,.045),0 10px 26px -14px rgba(0,0,0,.8);--fab:#5e9dff}}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(108px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -65,7 +65,7 @@ a{color:var(--blue)}
 
 /* cards */
 .card{margin-top:12px;padding:18px;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
-.chd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.chd{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .ct,.h2{font-size:17px;font-weight:600;line-height:1.3;text-wrap:balance}
 .lab{font-size:14px;color:var(--mut)}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -351,6 +351,40 @@ dialog h2{font-size:22px;font-weight:700;line-height:1.2}
 body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .tact{min-height:36px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:inherit;font-weight:700;text-decoration:underline;pointer-events:auto}
+
+/* card titles with a small icon */
+.cti{display:flex;align-items:center;gap:10px;min-width:0}
+.tic{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:10px;background:var(--bsoft);color:var(--blue)}
+.tic svg{width:18px;height:18px}
+/* "what does this mean?" folds and plain notes */
+.why{margin-top:8px}
+.why>summary{min-height:40px;font-size:15px;list-style:none}
+.why>summary::-webkit-details-marker{display:none}
+.why>summary::before{content:"i";display:grid;place-items:center;flex:none;width:20px;height:20px;margin-right:8px;border-radius:50%;background:var(--bsoft);color:var(--blue);font:700 13px/1 Barlow,sans-serif}
+.why>p{font-size:15px;line-height:1.5;color:var(--mut);text-wrap:pretty}
+.lnote{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--bsoft);font-size:15px;line-height:1.45;text-wrap:pretty}
+.price{margin-top:12px;font-size:14px;line-height:1.45;color:var(--mut)}
+/* notices on the main screen */
+.news{background:var(--bsoft);box-shadow:none}
+.news.warn{background:var(--asoft)}
+.nl{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.45}
+.nl li{margin-top:6px}
+.nl li::marker{color:var(--blue)}
+.news .btns{margin-top:12px}
+/* bill check */
+.chkbox{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--soft);font-size:15px;line-height:1.45;text-wrap:pretty}
+.chkbox b{display:block;margin-bottom:2px}
+.chkbox[data-k=ok]{background:var(--gsoft)}
+.chkbox[data-k=fazla],.chkbox[data-k=odd],.chkbox[data-k=uyumsuz]{background:var(--asoft)}
+.bst{display:block;margin-top:3px;font-size:13.5px;font-weight:600;color:var(--mut)}
+.bst.ok{color:var(--gt)}.bst.bad{color:var(--at)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pair>div{display:grid;gap:6px}
+.pair label{font-size:15px}
+.fld .lead{font-weight:600}
+.billfig{display:block;width:100%;height:auto;margin-top:10px}
+.billfig text{font-family:Barlow,system-ui,sans-serif}
+.hint b{color:var(--ink);font-weight:600}
 </style>
 </head>
 <body>
@@ -366,6 +400,16 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 <main id="v-takip" class="view">
 <div class="wrap">
  <p class="ban" id="ban" role="alert" hidden></p>
+ <section class="card news" id="news" aria-labelledby="newsh" hidden>
+  <h2 class="h2" id="newsh">Fiyat ve limitlerde değişiklik</h2>
+  <ul class="nl" id="newsl"></ul>
+  <div class="btns"><button class="btn" id="newsOk" type="button">Tamam, okudum</button></div>
+ </section>
+ <section class="card news warn" id="bwarn" aria-labelledby="bwarnh" hidden>
+  <h2 class="h2" id="bwarnh">Son faturanı kontrol et</h2>
+  <p id="bwarnt" style="margin-top:6px;font-size:15px;line-height:1.45"></p>
+  <div class="btns"><button class="btn pri" id="bwarnGo" type="button">Faturayı aç</button><button class="btn" id="bwarnOk" type="button">Kontrol ettim</button></div>
+ </section>
  <section class="card kurc" id="kurC" aria-labelledby="kch" hidden>
   <div class="row" style="align-items:center"><h2 class="h2" id="kch">Kurulumu tamamla</h2><button class="ib x" id="kcX" type="button" aria-label="Kapat">×</button></div>
   <div class="kstep" id="kc-in"><b>Ana ekrana ekle</b><p class="mut" id="kc-inT"></p><button class="btn pri" id="kc-inB" type="button" style="margin-top:10px" hidden>Ana ekrana ekle</button></div>
@@ -378,6 +422,7 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   <div class="hero"><strong id="big">…</strong><span id="bigU">m³</span></div>
   <p class="verdict" id="verdict">Okumaların yükleniyor.</p>
   <p class="hcap" id="bigC"></p>
+  <details class="why" id="bigWhy" hidden><summary>Bu rakam ne demek?</summary><p id="bigWhyT"></p></details>
   <button class="cta" id="cta" type="button" hidden>Sayacı oku</button>
   <div class="meter">
    <div class="drums ni" id="drums" role="img" aria-label="Sayaç"></div>
@@ -385,8 +430,19 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   </div>
  </section>
 
+ <section class="card yeni news" id="yeni" aria-labelledby="yenih" hidden>
+  <div class="row" style="align-items:center;flex-wrap:nowrap"><h2 class="h2" id="yenih">Gaz Takip’te yenilikler</h2><button class="ib x" id="yeniX" type="button" aria-label="Yenilikleri kapat">×</button></div>
+  <ul class="nl">
+   <li><b>Faturam doğru mu?</b> Fatura girerken tutarı ya da kademe satırlarını yazarsan uygulama faturanın doğru kademeden kesilip kesilmediğini söyler. Şüpheli bir durum varsa burada uyarır.</li>
+   <li><b>Açıklanmamış limitler:</b> Dönemin BOTAŞ’ın henüz açıklamadığı bir aya (ör. Ocak) uzanıyorsa “Dönem limiti” kartında yazar. Yeni limitler ya da yeni fiyat gelince burada haber verilir.</li>
+   <li><b>Kısayol:</b> Android’de Gaz Takip simgesine basılı tutunca “Sayacı oku” ve “Fatura geldi” çıkar.</li>
+   <li><b>Açıklamalar:</b> Her kutunun altında neyi faturanın neresinden yazacağın ve neden sorulduğu yazıyor. Kartlardaki “Bu rakam ne demek?” gibi bağlantılar rakamları anlatır.</li>
+  </ul>
+  <div class="btns"><button class="btn pri" id="yeniOk" type="button">Anladım</button></div>
+ </section>
+
  <section class="card dep" aria-labelledby="limh">
-  <div class="chd"><h2 class="ct" id="limh">Dönem limiti</h2><p class="lab nw" id="udays"></p></div>
+  <div class="chd"><div class="cti"><span class="tic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3"/><path d="M14 5.5v13"/></svg></span><h2 class="ct" id="limh">Dönem limiti</h2></div><p class="lab nw" id="udays"></p></div>
   <div class="big2"><strong id="kal">–</strong><span id="kalS"></span></div>
   <div class="bar" id="ubar" data-s="ok" role="img" aria-label="Kullanım çubuğu"><i id="ufill" style="width:0"></i><u id="utick" style="left:0"></u></div>
   <div class="row"><p class="lab"><span class="tk" aria-hidden="true"></span><span id="uplan"></span></p><p class="lab nw" id="lt"></p></div>
@@ -394,17 +450,20 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
    <div><p class="lab">Şu ana kadar</p><p class="fv" id="f1">–</p><p class="fs" id="f1s"></p></div>
    <div><p class="lab">Günlük ortalaman</p><p class="fv" id="f2">–</p><p class="fs" id="f2s"></p></div>
   </div>
+  <p class="lnote" id="lnote" hidden></p>
+  <details class="why"><summary>Limit nasıl işliyor?</summary><p id="limWhy"></p></details>
  </section>
 
  <section class="card dep" aria-labelledby="fh">
-  <div class="chd"><h2 class="ct" id="fh">Tahmini fatura</h2></div>
+  <div class="chd"><div class="cti"><span class="tic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9 8.5h6M9 12.5h6"/></svg></span><h2 class="ct" id="fh">Tahmini fatura</h2></div></div>
   <div class="big2"><strong id="f4">–</strong><span class="fs" id="f4s"></span></div>
   <div class="figs one"><div><p class="lab">Dönem sonu tahmini</p><p class="fv" id="f3">–</p><p class="fs" id="f3s"></p></div></div>
   <p class="cliff" id="cliff"></p>
+  <p class="price" id="fprice"></p>
  </section>
 
  <section class="card dep" aria-labelledby="ch">
-  <div class="chd"><h2 class="ct" id="ch">Günlük kullanım ve plan</h2></div>
+  <div class="chd"><div class="cti"><span class="tic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20v-8M10 20V6M15 20v-5M20 20V9"/></svg></span><h2 class="ct" id="ch">Günlük kullanım ve plan</h2></div></div>
   <p class="read" id="read" aria-live="polite"></p>
   <div class="fig" id="fig" tabindex="0" role="img" aria-label="Günlük kullanım ve plan grafiği. Bir güne dokun ya da ok tuşlarıyla gez."><svg id="svg" aria-hidden="true"></svg></div>
   <div class="leg"><span><i style="background:var(--blue)"></i>Kullanım (m³)</span><span><i style="background:var(--red)"></i>Planı aşan kısım</span><span><i style="background:var(--ghost)"></i>Plan (hava dahil)</span></div>
@@ -466,7 +525,7 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 <div class="wrap">
  <div class="vh"><div class="row"><h2>Geçmiş</h2><button class="sm" id="copyB" type="button">Kopyala</button></div><p class="mut" id="hsum"></p></div>
  <div class="card lc"><h3 class="lh">Okumalar</h3><ul class="list" id="hl"></ul></div>
- <div class="card lc" id="pastBox"><div class="row" style="align-items:center"><h3 class="lh">Önceki faturalar</h3><button class="sm" id="pastAdd" type="button">Eski fatura ekle</button></div><ul class="list" id="pl"></ul><p class="hint">Geçen kışın faturalarını eklersen geçen yılla karşılaştırma açılır. Eski faturalarını e-Devlet’te gaz dağıtım şirketinin “Doğal Gaz Faturası Sorgulama” hizmetinde bulabilirsin. Bir faturayı düzeltmek için üstüne dokun.</p></div>
+ <div class="card lc" id="pastBox"><div class="row" style="align-items:center"><h3 class="lh">Önceki faturalar</h3><button class="sm" id="pastAdd" type="button">Eski fatura ekle</button></div><ul class="list" id="pl"></ul><p class="hint">Geçen kışın faturalarını eklersen geçen yılla karşılaştırma açılır. Tutarı ya da kademe satırları yazılı faturaların altında, faturanın doğru kademeden kesilip kesilmediği yazar. Eski faturalarını e-Devlet’te gaz dağıtım şirketinin “Doğal Gaz Faturası Sorgulama” hizmetinde bulabilirsin. Bir faturayı düzeltmek için üstüne dokun.</p></div>
 </div>
 </main>
 
@@ -513,13 +572,14 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 <main id="v-ayar" class="view" hidden>
 <div class="wrap">
  <div class="vh"><h2>Ayarlar</h2><p class="mut">Rakamlar son faturandan ve ilinin BOTAŞ limitlerinden geliyor.</p></div>
- <div class="card"><button class="btn pri wide" id="newB" type="button">Yeni fatura geldi</button><p class="hint" style="margin-top:8px">Faturadaki son endeksi girince yeni dönem başlar; eski dönem Geçmiş’te kalır.</p></div>
+ <div class="card"><button class="btn pri wide" id="newB" type="button">Yeni fatura geldi</button><p class="hint" style="margin-top:8px">Faturadaki son endeksi girince yeni dönem başlar; eski dönem Geçmiş’te kalır. Tutarı ve kademe satırlarını da yazarsan uygulama faturanın doğru kesilip kesilmediğini kontrol eder.</p></div>
 
  <h3 class="gh">Evin</h3>
  <div class="card">
-  <div class="fld"><span class="gl" id="s-ill">İlin</span><button type="button" class="ilb" id="s-il" aria-labelledby="s-ill s-il"><span class="ilbn"></span></button><span class="hint">Kademe limitleri (BOTAŞ), birim fiyat ve hava durumu bu ile göre gelir. Dokununca 81 ilin 1 m³ fiyatını görüp karşılaştırabilirsin.</span></div>
+  <div class="fld"><span class="gl" id="s-ill">İlin</span><button type="button" class="ilb" id="s-il" aria-labelledby="s-ill s-il"><span class="ilbn"></span></button><span class="hint">Doğalgaz aboneliğinin olduğu il. Kademe limitleri (BOTAŞ), birim fiyat ve hava durumu bu ile göre gelir. Dokununca 81 ilin 1 m³ fiyatını görüp karşılaştırabilirsin.</span></div>
   <div class="fsep"></div>
   <p class="gl" id="s-trl">Tarifen</p><div class="seg two" role="radiogroup" aria-labelledby="s-trl"><label><input type="radio" name="trf" value="n"><span><b>Normal konut</b><small>Kademeli: limit aşılırsa o ay 2. kademe</small></span></label><label><input type="radio" name="trf" value="ind"><span><b>Şehit yakını / gazi</b><small>Kademesiz, BOTAŞ fiyatında %50 indirim</small></span></label></div>
+  <p class="hint" style="margin-top:8px">Faturanda şehit yakını ya da gazi indirimi görünüyorsa ikincisini seç; hesaplar indirimli ve kademesiz fiyatla yapılır.</p>
   <div class="fsep"></div>
   <div id="thGrp"><h3 class="gl" id="thh">Evin ısıtması</h3><p class="hint" style="margin-top:2px">Oda termostatın var mı? Görevler ve öneriler buna göre değişir.</p><div class="seg" role="radiogroup" aria-labelledby="thh"><label><input type="radio" name="th" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen, Cosa gibi</small></span></label><label><input type="radio" name="th" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla çalışıyor</small></span></label></div></div>
  </div>
@@ -528,16 +588,17 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   <h3 class="gh">Sayaç ve dönem</h3>
   <div class="card">
    <div class="fld"><label for="s-ser">Sayaç seri no</label><input id="s-ser" autocomplete="off" inputmode="numeric"><span class="hint">İsteğe bağlı. Sayacın etiketinde “Seri No” yazar; yardım ekranında görünür, apartmanda yanlış sayacı okumazsın.</span></div>
-   <div class="fld"><label for="s-rt">Her gün okuma saatin</label><input id="s-rt" type="time"><span class="hint">Sonraki okuma hedefi bu saate göre hesaplanır.</span></div>
+   <div class="fld"><label for="s-rt">Her gün okuma saatin</label><input id="s-rt" type="time"><span class="hint">Sonraki okuma hedefi bu saate göre hesaplanır; takvim hatırlatıcısı da bu saatte çalar.</span></div>
    <div class="fsep"></div>
-   <div class="fld"><label for="s-st">Fatura okuma zamanı</label><input id="s-st" type="datetime-local"></div>
-   <div class="fld"><label for="s-sv">Faturadaki son endeks (m³)</label><input id="s-sv" inputmode="decimal" autocomplete="off"></div>
-   <div class="fld"><label for="s-et">Sonraki okuma (tahmini)</label><input id="s-et" type="datetime-local"></div>
+   <p class="hint" style="margin-bottom:-4px">Bu üç kutu şimdiki fatura dönemini tanımlar. Yeni fatura gelince elle değiştirme; yukarıdaki “Yeni fatura geldi”yi kullan.</p>
+   <div class="fld"><label for="s-st">Fatura okuma zamanı</label><input id="s-st" type="datetime-local"><span class="hint">Son faturadaki “Son Okuma Tarihi”. Dönem bu andan başlar; faturada saat yazmıyorsa faturanın basıldığı “Tebliğ saati”ni yaz.</span></div>
+   <div class="fld"><label for="s-sv">Faturadaki son endeks (m³)</label><input id="s-sv" inputmode="decimal" autocomplete="off"><span class="hint">Son faturadaki “Son Endeks”. Bu dönemde yaktığın gaz bu değerden itibaren sayılır.</span></div>
+   <div class="fld"><label for="s-et">Sonraki okuma (tahmini)</label><input id="s-et" type="datetime-local"><span class="hint">Dağıtım şirketinin bir sonraki okuma zamanı. Faturada “Sonraki okuma tarihi” yazıyorsa onu gir, yazmıyorsa bir ay sonrası kalsın. Dönem limiti bu güne kadar hesaplanır.</span></div>
    <details class="adv" id="adv"><summary>Gelişmiş: limit, hedef ve fiyat</summary>
     <p class="hint" id="advNote" style="margin-top:2px"></p>
     <div id="s-lims"></div>
     <div class="fld"><label for="s-f">Dönüşüm katsayısı (Sm³ / m³)</label><input id="s-f" inputmode="decimal" autocomplete="off"><span class="hint" id="s-fh"></span></div>
-    <div class="fld"><label for="s-tg">Günlük hedefin (m³)</label><input id="s-tg" inputmode="decimal" autocomplete="off"><span class="hint">Limitin biraz altında tut: okuma günü ve gazın ısıl değeri oynayabilir.</span></div>
+    <div class="fld"><label for="s-tg">Günlük hedefin (m³)</label><input id="s-tg" inputmode="decimal" autocomplete="off"><span class="hint">Uygulama bunu günlük limitin %97’si olarak kendisi ayarlar. Değiştireceksen limitin biraz altında tut: okuma günü ve gazın ısıl değeri oynayabilir.</span></div>
     <div class="fld"><label for="s-k1" id="s-k1l">1. kademe birim fiyatın (TL / Sm³, KDV hariç)</label><input id="s-k1" inputmode="decimal" autocomplete="off"><span class="hint" id="s-k1h"></span></div>
    </details>
    <p class="err" id="serr" role="alert" style="margin-top:12px"></p>
@@ -590,12 +651,12 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   <p>Doğalgaz sayacını her akşam oku. Uygulama, kademe limitini aşmaman için bir sonraki okumada sayacın en fazla kaç olabileceğini söyler.</p>
  </div>
  <form id="kf" novalidate>
-  <div class="card kst"><span class="kn" aria-hidden="true">1</span><div class="fld" style="margin-top:0"><span class="klab" id="k-ill">İlin</span><button type="button" class="ilb ph" id="k-il" value="" aria-labelledby="k-ill k-il"><span class="ilbn">İlini seç</span></button><span class="hint">Kademe limiti (BOTAŞ), birim fiyat ve hava durumu bu ile göre gelir. Listede her ilin 1 m³ fiyatı da yazar.</span></div></div>
-  <div class="card kst"><span class="kn" aria-hidden="true">2</span><div><p class="klab" id="k-thh">Evinde oda termostatı var mı?</p><div class="seg" role="radiogroup" aria-labelledby="k-thh"><label><input type="radio" name="th3" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen</small></span></label><label><input type="radio" name="th3" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th3" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla</small></span></label></div>
-   <label class="chk" style="margin-top:16px"><input type="checkbox" id="k-ind"><span>Şehit yakını ya da gazi indirimiyle doğalgaz kullanıyorum<small>Bu abonelere kademe uygulanmaz; hesaplar indirimli fiyatla yapılır.</small></span></label></div></div>
-  <div class="card kst"><span class="kn" aria-hidden="true">3</span><div><p class="klab">Son doğalgaz faturan</p><p class="hint" style="margin-top:0">Faturada “Son Okuma Tarihi” ve “Son Endeks” yazar.</p>
-   <div class="fld"><label for="k-st">Son okuma tarihi</label><input id="k-st" type="date"></div>
-   <div class="fld"><label for="k-sv">Son endeks (m³)</label><input id="k-sv" inputmode="decimal" autocomplete="off" placeholder="ör. 12345"></div>
+  <div class="card kst"><span class="kn" aria-hidden="true">1</span><div class="fld" style="margin-top:0"><span class="klab" id="k-ill">İlin</span><button type="button" class="ilb ph" id="k-il" value="" aria-labelledby="k-ill k-il"><span class="ilbn">İlini seç</span></button><span class="hint">Doğalgaz aboneliğinin olduğu il. Kademe limiti (BOTAŞ), birim fiyat ve hava durumu ile göre değişir. Listede her ilin 1 m³ fiyatı da yazar.</span></div></div>
+  <div class="card kst"><span class="kn" aria-hidden="true">2</span><div><p class="klab" id="k-thh">Evinde oda termostatı var mı?</p><p class="hint" style="margin-top:0">Görevler ve tasarruf önerileri buna göre seçilir. Emin değilsen “Normal”i seç; sonra Ayarlar’dan değiştirebilirsin.</p><div class="seg" role="radiogroup" aria-labelledby="k-thh"><label><input type="radio" name="th3" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen</small></span></label><label><input type="radio" name="th3" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th3" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla</small></span></label></div>
+   <label class="chk" style="margin-top:16px"><input type="checkbox" id="k-ind"><span>Şehit yakını ya da gazi indirimiyle doğalgaz kullanıyorum<small>Faturanda bu indirim görünüyorsa işaretle. Bu abonelere kademe uygulanmaz; hesaplar indirimli fiyatla yapılır.</small></span></label></div></div>
+  <div class="card kst"><span class="kn" aria-hidden="true">3</span><div><p class="klab">Son doğalgaz faturan</p><p class="hint" style="margin-top:0">Dönem bu okumayla başlar: limit ve hedef, bu okumadan sonra yaktığın gaza göre hesaplanır. İkisi de faturanın okuma bilgilerinin olduğu kutuda yazar.</p>
+   <div class="fld"><label for="k-st">Son okuma tarihi</label><input id="k-st" type="date"><span class="hint">Faturadaki “Son Okuma Tarihi” (bazı faturalarda yalnızca “Okuma Tarihi”).</span></div>
+   <div class="fld"><label for="k-sv">Son endeks (m³)</label><input id="k-sv" inputmode="decimal" autocomplete="off" placeholder="ör. 12345"><span class="hint">Faturadaki “Son Endeks”: o gün sayaçta okunan rakam.</span></div>
    <p class="vprev" id="k-svp" aria-live="polite"></p>
    <p class="hint" style="margin-top:8px">Faturan yanında değilse bugünü seç ve sayaçtaki değeri yaz: siyah 5 rakam, virgül, kırmızının ilk 2 rakamı <span class="mini" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i>,<i class="r">6</i><i class="r">7</i></span>. Fatura gelince Ayarlar’daki “Yeni fatura geldi” ile güncellersin.</p>
    <details class="kdet"><summary>Sayaç nasıl okunur?</summary><ol class="how2">
@@ -605,7 +666,7 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
     <li><b>Yanlış yazarsan</b> sonra Özet’teki son okumanın yanındaki “Düzelt”ten ya da Geçmiş’ten düzeltebilirsin.</li>
    </ol></details>
   </div></div>
-  <div class="card kst"><span class="kn" aria-hidden="true">4</span><div class="fld" style="margin-top:0"><label class="klab" for="k-rt">Her gün sayacı okuyacağın saat</label><input id="k-rt" type="time" value="21:00"><span class="hint">Her akşam aynı saatte okumak en doğru sonucu verir.</span></div></div>
+  <div class="card kst"><span class="kn" aria-hidden="true">4</span><div class="fld" style="margin-top:0"><label class="klab" for="k-rt">Her gün sayacı okuyacağın saat</label><input id="k-rt" type="time" value="21:00"><span class="hint">Her akşam aynı saatte okumak en doğru sonucu verir. Uygulama sonraki hedefini bu saate göre hesaplar; istersen telefonunun takvimi bu saatte hatırlatır.</span></div></div>
   <p class="err" id="k-err" role="alert" style="margin-top:14px"></p>
   <button class="btn pri wide kgo" type="submit">Başla</button>
  </form>
@@ -630,6 +691,7 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   <p class="hint" id="a-last"></p>
   <div class="when"><span id="a-wt">Zaman: şimdi</span><button type="button" class="lnk" id="a-wb">Değiştir</button></div>
   <input id="a-t" type="datetime-local" hidden aria-label="Okuma zamanı">
+  <p class="hint" id="a-wh"></p>
   <div class="prev" id="a-p" aria-live="polite"></div>
   <div class="acts"><button type="button" class="btn" id="a-c">Vazgeç</button><button type="submit" class="btn pri" id="a-s">Kaydet</button></div>
  </form>
@@ -638,19 +700,37 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
  <form id="bf" novalidate>
   <h2 id="bh">Yeni fatura</h2>
   <p class="hint" id="b-info" style="margin-top:6px"></p>
-  <div class="fld" id="b-svf"><label for="b-sv">İlk endeks (m³)</label><input id="b-sv" inputmode="decimal" autocomplete="off"></div>
-  <div class="fld" id="b-stf"><label for="b-st">İlk okuma tarihi ve saati</label><input id="b-st" type="datetime-local"></div>
-  <div class="fld"><label for="b-v">Son endeks (m³)</label><input id="b-v" inputmode="decimal" autocomplete="off"></div>
-  <div class="fld"><label for="b-t" id="b-tlab">Okuma tarihi ve saati</label><input id="b-t" type="datetime-local"></div>
-  <div class="fld"><label for="b-tl">Fatura tutarı (TL)</label><input id="b-tl" inputmode="decimal" autocomplete="off"><span class="hint">İsteğe bağlı: tüketim bedeli ile KDV’nin toplamı. Yazarsan fiyat hesabı faturana göre düzelir.</span></div>
-  <div class="fld"><label for="b-sm">Faturadaki tüketim (Sm³)</label><input id="b-sm" inputmode="decimal" autocomplete="off"><span class="hint">İsteğe bağlı. Yazarsan uygulama sayaçtaki m³’ü Sm³’e çevirme oranını faturandan öğrenir.</span></div>
-  <details class="kdet" id="b-help"><summary>Faturada nerede yazar?</summary><ul class="how2">
-   <li><b>Endeksler:</b> “İlk/Son Endeks” kutusunda iki sayı alt alta yazar: üstteki ilk endeks, alttaki son endeks.</li>
-   <li><b>Tarihler:</b> “İlk/Son Okuma Tarihi” kutusunda. Saat yazmıyorsa okuyucunun faturayı bastığı “Tebliğ Tarihi / Saati”ni kullan.</li>
-   <li><b>Tutar:</b> “Tüketim Bedeli” ile “KDV”yi topla. “Toplam ödenecek” satırında gecikme bedeli ve kuruş yuvarlaması da olabilir.</li>
-   <li><b>Sm³:</b> Faturanın alt kısmında “Kademe 1 tüketimi … sm3” yazar. “Kademe 2 tüketimi” de varsa ikisini topla.</li>
-   <li>Kutu adları dağıtım şirketine göre biraz değişebilir.</li>
-  </ul></details>
+  <details class="kdet" id="b-help"><summary>Faturada nerede yazar?</summary>
+   <svg class="billfig" viewBox="0 0 300 262" role="img" aria-label="Örnek doğalgaz faturası: 1 endeksler, 2 okuma tarihleri, 3 kademe satırları, 4 tüketim bedeli ve KDV">
+    <rect x="1" y="1" width="298" height="260" rx="12" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+    <text x="16" y="26" style="font-size:13px;font-weight:700;fill:var(--ink);letter-spacing:.04em">DOĞAL GAZ FATURASI</text>
+    <text x="16" y="44" style="font-size:11.5px;fill:var(--mut)">Abone No 1234567 · Sayaç No 98765</text>
+    <rect x="12" y="54" width="276" height="74" rx="10" style="fill:var(--bsoft)"/>
+    <g style="font-size:11.5px;fill:var(--mut)"><text x="38" y="74">İlk / Son Okuma Tarihi</text><text x="178" y="74">İlk / Son Endeks</text></g>
+    <g style="font-size:13.5px;font-weight:600;fill:var(--ink)"><text x="38" y="96">03.12.2026</text><text x="38" y="116">03.01.2027</text><text x="178" y="96">10.420</text><text x="178" y="116">10.600</text></g>
+    <rect x="12" y="136" width="276" height="44" rx="10" style="fill:var(--bsoft)"/>
+    <g style="font-size:12.5px;fill:var(--ink)"><text x="40" y="154">Kademe 1 tüketimi</text><text x="278" y="154" text-anchor="end">183,60 sm3</text><text x="40" y="172">Kademe 2 tüketimi</text><text x="278" y="172" text-anchor="end">0,00 sm3</text></g>
+    <rect x="12" y="186" width="276" height="44" rx="10" style="fill:var(--bsoft)"/>
+    <g style="font-size:12.5px;fill:var(--ink)"><text x="40" y="204">Tüketim Bedeli</text><text x="278" y="204" text-anchor="end">2.539,80 TL</text><text x="40" y="222">KDV (%20)</text><text x="278" y="222" text-anchor="end">507,96 TL</text></g>
+    <g style="font-size:12.5px;font-weight:700;fill:var(--ink)"><text x="40" y="249">Toplam ödenecek</text><text x="278" y="249" text-anchor="end">3.047,76 TL</text></g>
+    <g style="font-size:11px;font-weight:700;fill:var(--onblue)" text-anchor="middle"><circle cx="166" cy="70" r="8" style="fill:var(--blue)"/><text x="166" y="74">1</text><circle cx="26" cy="70" r="8" style="fill:var(--blue)"/><text x="26" y="74">2</text><circle cx="26" cy="163" r="8" style="fill:var(--blue)"/><text x="26" y="167">3</text><circle cx="26" cy="213" r="8" style="fill:var(--blue)"/><text x="26" y="217">4</text></g>
+   </svg>
+   <ul class="how2">
+    <li><b>1. Endeksler:</b> “İlk/Son Endeks” kutusunda iki sayı alt alta yazar: üstteki ilk endeks, alttaki son endeks.</li>
+    <li><b>2. Tarihler:</b> “İlk/Son Okuma Tarihi” kutusunda. Saat yazmıyorsa okuyucunun faturayı bastığı “Tebliğ Tarihi / Saati”ni kullan.</li>
+    <li><b>3. Kademe satırları:</b> Faturanın alt kısmında “Kademe 1 tüketimi … sm3” ve varsa “Kademe 2 tüketimi … sm3” yazar. İkisini ayrı kutulara yaz.</li>
+    <li><b>4. Tutar:</b> “Tüketim Bedeli” ile “KDV”yi topla. “Toplam ödenecek” satırında gecikme bedeli ve kuruş yuvarlaması da olabilir.</li>
+    <li>Kutu adları dağıtım şirketine göre biraz değişebilir; rakamlar yalnızca örnektir.</li>
+   </ul></details>
+  <div class="fld" id="b-svf"><label for="b-sv">İlk endeks (m³)</label><input id="b-sv" inputmode="decimal" autocomplete="off"><span class="hint">Faturadaki “İlk Endeks”: bir önceki okumada sayaçta okunan rakam.</span></div>
+  <div class="fld" id="b-stf"><label for="b-st">İlk okuma tarihi ve saati</label><input id="b-st" type="datetime-local"><span class="hint">Faturadaki “İlk Okuma Tarihi”.</span></div>
+  <div class="fld"><label for="b-v">Son endeks (m³)</label><input id="b-v" inputmode="decimal" autocomplete="off"><span class="hint" id="b-vh">Faturadaki “Son Endeks”.</span></div>
+  <div class="fld"><label for="b-t" id="b-tlab">Okuma tarihi ve saati</label><input id="b-t" type="datetime-local"><span class="hint">Faturadaki “Son Okuma Tarihi”. Saat yazmıyorsa faturanın basıldığı “Tebliğ saati”ni yaz.</span></div>
+  <div class="fld"><label for="b-tl">Fatura tutarı (TL)</label><input id="b-tl" inputmode="decimal" autocomplete="off"><span class="hint">İsteğe bağlı ama önerilir: “Tüketim Bedeli” ile “KDV”nin toplamı (gecikme bedeli hariç). Yazarsan iline özel dağıtım bedelin faturandan hesaplanır ve faturanın doğru kademeden kesilip kesilmediği kontrol edilir.</span></div>
+  <div class="fld"><span class="lead" id="b-sml">Faturadaki tüketim (Sm³)</span>
+   <div class="pair"><div><label for="b-sm1" id="b-sm1l">Kademe 1</label><input id="b-sm1" inputmode="decimal" autocomplete="off"></div><div id="b-sm2f"><label for="b-sm2">Kademe 2</label><input id="b-sm2" inputmode="decimal" autocomplete="off" placeholder="yoksa boş"></div></div>
+   <span class="hint" id="b-smh">İsteğe bağlı. Faturanın alt kısmındaki “Kademe 1 tüketimi … sm3” ve varsa “Kademe 2 tüketimi … sm3” satırları. Yazarsan sayaçtaki m³’ü faturadaki Sm³’e çevirme oranı faturandan öğrenilir ve 2. kademe kesin olarak kontrol edilir.</span></div>
+  <div class="chkbox" id="b-chk" aria-live="polite" hidden></div>
   <p class="hint" style="margin-top:6px"><button type="button" class="lnk" id="b-sw"></button></p>
   <p class="err" id="b-err" role="alert" style="margin-top:10px"></p>
   <div class="acts"><button type="button" class="btn" id="b-c">Vazgeç</button><button type="submit" class="btn pri" id="b-s">Yeni dönemi başlat</button></div>
@@ -666,8 +746,9 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   <li><b>Renkler:</b> yeşil iyi gidiyorsun, sarı hedefin biraz üstünde, kırmızı limit riski var.</li>
   <li><b>Kural şu:</b> <span id="h-rule">Bir ayın payı o ayın günlük sınırını aşarsa o ayın tamamı pahalı 2. kademeden hesaplanır.</span></li>
   <li><b>Plan hava durumuna göre.</b> Soğuk günlere daha çok, ılık günlere daha az pay ayrılır; her okumada yeniden hesaplanır.</li>
-  <li><b>Fatura gelince:</b> Ayarlar’da “Yeni fatura geldi”ye bas; yeni dönem başlar.</li>
+  <li><b>Fatura gelince:</b> Ayarlar’da “Yeni fatura geldi”ye bas; yeni dönem başlar. Tutarı ve kademe satırlarını da yazarsan uygulama faturanın doğru kademeden kesilip kesilmediğini söyler.</li>
   <li><b>Yanlış mı yazdın?</b> Son okumanın yanındaki “Düzelt”e ya da Geçmiş’te okumanın üstüne dokun; ilk okuma dahil hepsi düzeltilir.</li>
+  <li><b>Kısayol:</b> Android’de ana ekrandaki Gaz Takip simgesine basılı tut; “Sayacı oku” ile okuma ekranı doğrudan açılır.</li>
  </ol>
  <h3 class="gl" id="thh2" style="margin-top:18px">Evinde oda termostatı var mı?</h3><div class="seg" role="radiogroup" aria-labelledby="thh2"><label><input type="radio" name="th2" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen, Cosa gibi</small></span></label><label><input type="radio" name="th2" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th2" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla çalışıyor</small></span></label></div>
  <p class="hint" id="h-price" style="margin-top:10px"></p>
@@ -864,7 +945,7 @@ const cleanS = o => {
   if (o.ser === '' || (typeof o.ser === 'string' && /^[0-9A-Za-z-]{3,24}$/.test(o.ser))) S.ser = o.ser;
   if (o.lim && typeof o.lim === 'object') for (const k of Object.keys(o.lim)) if (/^\d{4}-\d{2}$/.test(k) && okn(o.lim[k], 1, 1e5)) S.lim[k] = o.lim[k];
   if (Array.isArray(o.past)) {
-    S.past = o.past.filter(okP).map(p => ({ st: p.st, et: p.et, sv: p.sv, ev: p.ev, tl: okn(p.tl, 0, 1e6) ? p.tl : null, sm: okn(p.sm, 0.01, 1e6) ? p.sm : null }));
+    S.past = o.past.filter(okP).map(p => { const sm = okn(p.sm, 0.01, 1e6) ? p.sm : null; return { st: p.st, et: p.et, sv: p.sv, ev: p.ev, tl: okn(p.tl, 0, 1e6) ? p.tl : null, sm, sm2: sm !== null && okn(p.sm2, 0, sm + 1e-6) ? p.sm2 : null }; });
     if (o.pv !== 3) for (const dp of DEF.past) if (!S.past.some(p => Math.abs(p.st - dp.st) < D)) S.past.push(clone(dp));
     S.past = S.past.sort((a, b) => a.st - b.st).slice(-24);
   }
@@ -985,7 +1066,7 @@ const drums = v => {
 
 const renderTop = M => {
   const S = st.S, L = M.L || { t: S.st, v: S.sv, start: 1 }, age = Date.now() - L.t;
-  $('per').textContent = fDM.format(S.st) + ' – ' + fDM.format(S.et) + ' dönemi';
+  $('per').textContent = S.il + ' · ' + fDM.format(S.st) + ' – ' + fDM.format(S.et) + ' dönemi';
   drums(L.v);
   $('mlab').textContent = L.start ? 'Başlangıç okuması' : 'Son okuma';
   $('mfix').setAttribute('aria-label', L.start ? 'Başlangıç okumasını düzelt' : 'Son okumayı düzelt');
@@ -997,16 +1078,20 @@ const renderTop = M => {
   cta.hidden = s === 'load';
   cta.textContent = s === 'none' ? 'İlk okumanı gir' : s === 'done' ? 'Yeni faturayı gir' : 'Sayacı oku';
   cta.dataset.act = s === 'done' ? 'bill' : 'add';
-  let lab = '', big = '…', unit = 'm³', cap = '', v = 'Okumaların yükleniyor.';
+  let lab = '', big = '…', unit = 'm³', cap = '', v = 'Okumaların yükleniyor.', why = '';
   if (s === 'bad') { big = '–'; unit = ''; v = (M.miss.map(mName).join(', ') || 'Dönem') + ' limiti eksik. Ayarlar › Gelişmiş bölümünden gir.'; }
-  else if (s === 'none') { lab = 'Plana göre şu an sayaç en fazla'; big = nf(M.v0 + M.plan, 1); cap = 'Sayacı okuyup aşağıdaki düğmeyle gir; sonraki okuma hedefin hemen hesaplanır.'; v = ''; }
+  else if (s === 'none') { lab = 'Plana göre şu an sayaç en fazla'; big = nf(M.v0 + M.plan, 1); cap = 'Sayacı okuyup aşağıdaki düğmeyle gir; sonraki okuma hedefin hemen hesaplanır.'; v = ''; why = 'Henüz bu dönemin okumasını girmedin. Bu sayı, fatura okumasından (' + nf(M.v0, 1) + ' m³) bu yana plana göre sayacın şu an en fazla kaç olması gerektiğini gösterir. Sayacı okuyup gir; bir sonraki okumada sayacın en fazla kaç olabileceği hemen hesaplanır.'; }
   else if (s === 'done') { lab = 'Dönem toplamı'; big = M.none ? '–' : nf(M.used, 1); v = 'Dönem bitti. Yeni faturadaki son endeksi gir; yeni dönem başlasın.'; }
-  else if (s === 'lost') { lab = 'Dönem limitinin üstünde'; big = '+' + nf(M.used - M.LT, 1); v = M.bind.map(mName).join(' ve ') + ' payı 2. kademeden hesaplanacak. Yine de her m³ yaklaşık ' + tl(S.k2 * S.f * (1 + S.kdv / 100)) + '; az yakmak faturayı düşürür.'; }
+  else if (s === 'lost') { lab = 'Dönem limitinin üstünde'; big = '+' + nf(M.used - M.LT, 1); v = M.bind.map(mName).join(' ve ') + ' payı 2. kademeden hesaplanacak. Yine de her m³ yaklaşık ' + tl(S.k2 * S.f * (1 + S.kdv / 100)) + '; az yakmak faturayı düşürür.'; why = 'Bu dönemde şu ana kadar ' + m3(M.used) + ' yaktın; dönem limiti ' + m3(M.LT) + '. Limit aşıldığı için o ayın tüketiminin tamamı pahalı 2. kademeden faturalanacak. Artık her az yaktığın m³ doğrudan 2. kademe fiyatı kadar kazandırır.'; }
   else if (s !== 'load') {
     const useT = M.remT > 0.05, al = useT ? M.allowT : S.ind ? M.planNext : M.allowL;
     lab = useT ? 'Sonraki okumada sayaç en fazla' : S.ind ? 'Plana göre sonraki okumada en fazla' : 'Limit için sonraki okumada en fazla';
     big = nf(L.v + al, 1);
     cap = 'Hedef zaman: ' + whenLabel(M.tn) + '. Son okumadan sonra ' + m3(al) + ' payın var' + (M.hot > 1.1 ? '; hava soğuk, pay normalden fazla.' : M.hot < 0.9 ? '; hava ılık, pay normalden az.' : '.');
+    const plan = ' Pay günlere hava durumuna göre dağıtılır: soğuk günlere daha çok, ılık günlere daha az. Her okumadan sonra yeniden hesaplanır.';
+    why = useT ? 'Bir sonraki okumada (' + whenLabel(M.tn) + ') sayaç ' + big + ' m³’ü geçmiyorsa hedefindesin. Bu sayı, son okumana (' + nf(L.v, 1) + ' m³) dönem sonuna kadar kalan hedef payının o okumaya düşen kısmı (' + m3(al) + ') eklenerek bulunur. Dönem hedefin ' + m3(M.TT, 0) + ', limitin ' + m3(M.LT, 0) + '; hedef, limitin biraz altında tutulur.' + plan
+      : S.ind ? 'Plana göre ayırdığın payı aştın. Sana kademe uygulanmıyor; bu sayı, ilinin BOTAŞ limitine göre bir sonraki okumada (' + whenLabel(M.tn) + ') sayacın en fazla kaç olması gerektiğini gösterir.' + plan
+      : 'Kendine koyduğun hedefi aştın ama limitin altındasın. Bu sayı, dönem limitini (' + m3(M.LT, 0) + ') aşmaman için bir sonraki okumada (' + whenLabel(M.tn) + ') sayacın en fazla kaç olabileceğini gösterir. Limitin altında kalırsan fatura 1. kademeden kesilir.' + plan;
     const save = isFinite(M.avg) ? 0.05 * M.avg : NaN;
     if (s === 'ok') v = M.plan - M.used < 0.05 ? 'Tam hedef çizgisindesin.' : 'Hedefinin ' + m3(M.plan - M.used) + ' altındasın. Böyle devam.';
     else if (s === 'warn') v = 'Hedefini ' + m3(M.used - M.plan) + (S.ind ? ' aştın. Sana kademe uygulanmıyor ama her m³ yaklaşık ' + tl(S.k1 * S.f * (1 + S.kdv / 100)) + '. ' : ' aştın ama limitin altındasın. ') + (S.th === 'none' ? 'Petek ayarını biraz kısman yeter.' : 'Termostatı yarım derece düşürmen yeter.');
@@ -1017,6 +1102,7 @@ const renderTop = M => {
   $('big').textContent = big; $('bigU').textContent = unit;
   $('bigC').textContent = cap; $('bigC').hidden = !cap;
   $('verdict').textContent = v; $('verdict').hidden = !v;
+  $('bigWhyT').textContent = why; $('bigWhy').hidden = !why;
 };
 
 const renderBill = M => {
@@ -1046,6 +1132,15 @@ const renderBill = M => {
   $('f4s').textContent = 'yaklaşık' + (isFinite(M.projBill) ? ', ' + (S.ind ? 'indirimli tarife' : k2 ? '2. kademe' : '1. kademe') : '');
   $('f4s').classList.toggle('bad', k2);
   $('cliff').textContent = S.ind ? 'Şehit yakını ve gazi tarifesinde kademe yok: her m³ aynı indirimli fiyattan hesaplanır.' : 'Limit 1 m³ bile aşılırsa ' + M.bind.map(mName).join(' ve ') + ' payı 2. kademeden hesaplanır; fatura yaklaşık ' + tl(M.cliff) + ' artar.';
+  /* a month BOTAŞ has not published yet: say which value stands in for it */
+  const pend = M.months.filter(k => limSrc(S, k) === 'ay');
+  $('lnote').hidden = !pend.length;
+  if (pend.length) $('lnote').textContent = pend.map(k => mName(k) + ' ' + k.slice(0, 4)).join(' ve ') + ' limiti henüz açıklanmadı. Dönemin ' + pend.map(k => M.cnt[k] + ' günü').join(' ve ') + ' için şimdilik son tablodaki ' + pend.map(k => mName(k) + ' değeri (' + nf(tlim(S, k), 2) + ' Sm³)').join(' ve ') + ' kullanılıyor; BOTAŞ açıklayınca hedefin kendiliğinden güncellenir ve haber verilir.';
+  const lm = M.months.map(k => mName(k) + ' ' + nf(limOf(S, k), 2) + ' Sm³ (günde ' + nf(dl(S, k), 2) + ')').join(', ');
+  $('limWhy').textContent = S.ind ? 'Sana kademe uygulanmıyor (şehit yakını / gazi tarifesi). Buradaki limit, BOTAŞ’ın ' + S.il + ' için açıkladığı aylık sınırdır: ' + lm + '. Uygulama günlük hedefini buna göre ayarlar; aşman faturayı kademeyle artırmaz.'
+    : 'BOTAŞ her il için her ayın tüketim sınırını açıklar. ' + S.il + ' için bu dönemde: ' + lm + '. Faturan iki aya yayılıyorsa her ayın payı o ayın günlük sınırıyla ayrı karşılaştırılır; bir ayın payı sınırı 1 m³ bile aşarsa o ayın tüketiminin tamamı pahalı 2. kademeden faturalanır. Güvende kalman için uygulama dönemin en düşük günlük sınırını hedef alır: günde ' + nf(M.pdS, 2) + ' Sm³, sayaçta yaklaşık ' + nf(M.pd, 2) + ' m³. Sayaçtaki m³ faturada ' + nf(S.f, 2) + ' ile çarpılıp Sm³’e çevrilir.';
+  const K = 1 + S.kdv / 100, fsrc = S.feeSrc === 'fatura' ? 'faturandan hesaplandı' : S.feeSrc === 'elle' ? 'senin yazdığın fiyat' : ilFiyat(S.il, Date.now()) ? S.il + ' dağıtım şirketinin tarifesi' : 'tahmini';
+  $('fprice').textContent = 'Birim fiyat, KDV dahil: ' + nf(S.k1 * K, 2) + ' TL/Sm³' + (S.ind ? ', kademesiz' : '; 2. kademede ' + nf(S.k2 * K, 2) + ' TL') + ' (' + fsrc + ').';
 };
 
 const renderWeek = M => {
@@ -1189,7 +1284,10 @@ const renderHist = M => {
     const sub = (p.tl != null ? 'fatura ' + tl(p.tl) : '') + (isFinite(est) ? (p.tl != null ? ', ' : '') + 'hesap ' + tl(est) : '');
     const del = el('button', { class: 'ib', type: 'button', 'aria-label': 'Faturayı sil: ' + fDM.format(p.st) + ' – ' + fDM.format(p.et) }); del.innerHTML = IC.trash;
     del.addEventListener('click', () => { const S2 = clone(st.S); S2.past = (S2.past || []).filter(x => !(x.st === p.st && x.et === p.et)); setS(recal(S2)); toast('Fatura silindi', 'Geri al', () => { const S3 = clone(st.S); S3.past = (S3.past || []).concat([p]).sort((a, b) => a.st - b.st); setS(recal(S3)); }); });
-    const main = el('button', { class: 'rowb', type: 'button', 'aria-label': 'Faturayı düzelt: ' + fDM.format(p.st) + ' – ' + fDM.format(p.et) }, el('div', null, el('p', { class: 'd' }, fDMY.format(p.st) + ' – ' + fDM.format(p.et)), el('p', { class: 't' }, el('span', null, nf(p.sv, decOf(p.sv)) + ' → ' + nf(p.ev, decOf(p.ev)) + (p.sm != null ? ' · ' + nf(p.sm, 2) + ' Sm³' : '')))), el('div', { class: 'v' }, m3(p.ev - p.sv), sub ? el('p', { class: 'r' }, sub) : null));
+    let ck = null; try { ck = billCheck(S, p); } catch (e) { }
+    const BST = { ok: [' ok', '✓ Kademe hesabı uyumlu'], yakin: ['', 'Kademe büyük ölçüde uyumlu'], belirsiz: ['', 'Kademe satırlarını yazarsan kontrol edilir'], fazla: [' bad', '⚠ 2. kademe fazla görünüyor'], eksik: ['', '2. kademe beklenenden az'], uyumsuz: [' bad', '⚠ Tutar kademe satırlarıyla tutmuyor'], odd: [' bad', '⚠ Tutar beklenmedik'] };
+    const bs = ck && BST[ck.k] ? el('span', { class: 'bst' + BST[ck.k][0] }, BST[ck.k][1]) : null;
+    const main = el('button', { class: 'rowb', type: 'button', 'aria-label': 'Faturayı düzelt: ' + fDM.format(p.st) + ' – ' + fDM.format(p.et) }, el('div', null, el('p', { class: 'd' }, fDMY.format(p.st) + ' – ' + fDM.format(p.et)), el('p', { class: 't' }, el('span', null, nf(p.sv, decOf(p.sv)) + ' → ' + nf(p.ev, decOf(p.ev)) + (p.sm != null ? ' · ' + nf(p.sm, 2) + ' Sm³' : ''))), bs), el('div', { class: 'v' }, m3(p.ev - p.sv), sub ? el('p', { class: 'r' }, sub) : null));
     main.addEventListener('click', () => openBill('past', p));
     pl.append(el('li', { class: 'li' }, main, del));
   }
@@ -1246,7 +1344,7 @@ const render = () => {
   Object.assign(st.S, pricesAt(st.S, Date.now()));
   const M = build(st.S, st.R, Date.now()); st.M = M;
   $('v-takip').classList.toggle('isbad', !!M.bad);
-  renderTop(M); renderBill(M); renderWeek(M); renderWhatIf(M); renderChart(M); renderWx(M); renderLastYear(M); renderHist(M); renderTasks(); renderKV(M); renderHelp(M); renderSync(); renderExtras();
+  renderTop(M); renderBill(M); renderWeek(M); renderWhatIf(M); renderChart(M); renderWx(M); renderLastYear(M); renderHist(M); renderTasks(); renderKV(M); renderHelp(M); renderSync(); renderExtras(); renderNotices();
   const bt = st.err || staleText();
   $('ban').hidden = !bt; $('ban').textContent = bt;
   if (st.view === 'ayar' && !st.dirty) fillForm();
@@ -1298,7 +1396,8 @@ const saveDone = () => saveLocal();
    (distribution company's system usage fee and ÖTV). Each province's add-on comes from its distribution
    company's published price; once the user enters a bill with its amount, the add-on is worked out from that bill. */
 const TAR0 = {"surum":2,"kontrol":"2026-12-07","fiyat":[{"bas":"2026-04-04","k1":10.625,"k2":18.0,"ind":5.3125}],"kdv":20,"fark":{"varsayilan":4.0333,"iller":{"Adana":7.5167,"Adıyaman":6.4833,"Afyonkarahisar":5.1667,"Ağrı":6.0167,"Aksaray":5.2667,"Amasya":3.45,"Ankara":3.9083,"Antalya":7.2583,"Ardahan":3.5583,"Artvin":6.9333,"Aydın":5.2667,"Balıkesir":4.475,"Bartın":4.1667,"Batman":3.2083,"Bayburt":4.45,"Bilecik":3.45,"Bingöl":5.4917,"Bitlis":5.4333,"Bolu":3.45,"Burdur":4.7917,"Bursa":2.7333,"Çanakkale":4.4417,"Çankırı":4.4583,"Çorum":4.1833,"Denizli":3.2083,"Diyarbakır":3.1167,"Düzce":3.1667,"Edirne":3.525,"Elazığ":2.1667,"Erzincan":4.6917,"Erzurum":6.4167,"Eskişehir":3.5333,"Gaziantep":2.1417,"Giresun":3.625,"Gümüşhane":4.45,"Hakkari":5.5333,"Hatay":7.5167,"Iğdır":3.6417,"Isparta":4.7917,"İstanbul":3.2417,"İzmir":5.1167,"Kahramanmaraş":5.9417,"Karabük":4.4583,"Karaman":4.1417,"Kars":3.5583,"Kastamonu":4.4583,"Kayseri":4.075,"Kırıkkale":3.5583,"Kırklareli":3.525,"Kırşehir":3.5583,"Kilis":2.1417,"Kocaeli":3.6917,"Konya":3.475,"Kütahya":4.4917,"Malatya":5.3,"Manisa":3.9333,"Mardin":6.3167,"Mersin":7.5167,"Muğla":8.225,"Muş":5.4333,"Nevşehir":2.9083,"Niğde":2.9083,"Ordu":3.625,"Osmaniye":7.5167,"Rize":3.2083,"Sakarya":3.2833,"Samsun":2.6833,"Siirt":3.2083,"Sinop":7.0417,"Sivas":3.8667,"Şanlıurfa":3.9833,"Şırnak":5.5333,"Tekirdağ":3.525,"Tokat":3.45,"Trabzon":3.2083,"Tunceli":7.1917,"Uşak":3.5083,"Van":1.95,"Yalova":3.6333,"Yozgat":4.0333,"Zonguldak":4.1667},"teyitsiz":["Adıyaman"]}};
-TAR0.limit = { ay: Object.fromEntries(Object.entries(PROV).map(([n, p]) => [n, p[2]])), ym: {} };
+/* the built-in copy also knows which months BOTAŞ has published (April–December 2026), so offline it never calls them unpublished */
+TAR0.limit = { ay: Object.fromEntries(Object.entries(PROV).map(([n, p]) => [n, p[2]])), ym: Object.fromEntries([4, 5, 6, 7, 8, 9, 10, 11, 12].map(m => ['2026-' + pad(m), Object.fromEntries(Object.entries(PROV).map(([n, p]) => [n, p[2][m - 1]]))])) };
 const TK = 'gt-tarife';
 let TAR = TAR0, tarAt = 0, tarBusy = false;
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '');
@@ -1326,13 +1425,67 @@ const pricesAt = (S, t) => { const w = Wat(t), f = feeOf(S), a = S.ind ? indOf(w
 /* a province's price per m³ (Sm³ on the bill) with VAT, from BOTAŞ's price and that province's published add-on */
 const ilFiyat = (il, t) => { const f = TAR.fark && TAR.fark.iller ? TAR.fark.iller[il] : NaN; if (!okn(f, 0, 30)) return null; const w = Wat(t), m = 1 + TAR.kdv / 100; return { k1: (w.k1 + f) * m, k2: (w.k2 + f) * m }; };
 const tarNew = o => (o.surum || 1) >= TAR0.surum && o.kontrol >= TAR0.kontrol;
-/* the local add-on implied by a bill: (amount without VAT − BOTAŞ part) ÷ Sm³ */
+/* where a month's limit comes from: the user's own number, BOTAŞ's table for that very month,
+   or (not published yet) the latest known value for that calendar month */
+const limSrc = (S, k) => { if (okn(S.lim[k], 1, 1e5)) return 'own'; const L = TAR.limit || {}, y = L.ym && L.ym[k]; return y && okn(y[S.il], 1, 1e5) ? 'ym' : 'ay'; };
+/* bill check: was the bill charged at the tier the app's own rule gives? Read from the bill's tier lines,
+   or else worked out from its amount with the province's published add-on (a rough reading, so a wide margin) */
+const billCheck = (S, p) => {
+  if (!p || S.ind || !(p.st >= TIERED)) return null;
+  const sm = okn(p.sm, 0.01, 1e6) ? p.sm : (p.ev - p.sv) * S.f; if (!(sm >= 5)) return null;
+  const Mp = build(Object.assign(clone(S), { st: p.st, et: p.et, sv: p.sv }), [], p.et, 0);
+  if (Mp.bad) return null;
+  const pd = sm / Mp.dc, over = Mp.months.filter(k => pd > dl(S, k) + 1e-9), sh = k => Mp.cnt[k] / Mp.dc;
+  const r = { sm, pd, over, Mp, exp2: over.reduce((a, k) => a + sm * sh(k), 0), b1: Mp.months.reduce((a, k) => a + sh(k) * Mp.pk1[k], 0), b2: Mp.months.reduce((a, k) => a + sh(k) * Mp.pk2[k], 0) };
+  r.near = Mp.months.some(k => Math.abs(pd - dl(S, k)) < 0.03 * dl(S, k));
+  /* the amount, read against the province's published add-on: share of the bill at tier 2 (0 = none, 1 = all).
+     A distributor whose add-on differs from the province's shifts this too, so it is never enough for an alarm */
+  const hasTl = okn(p.tl, 1, 1e6) && r.b2 - r.b1 > 0.5;
+  if (hasTl) { r.x = (p.tl / (1 + Mp.kdv / 100) / sm - r.b1 - feeDef(S.il)) / (r.b2 - r.b1); if (r.x < -0.6 || r.x > 1.6) { r.k = 'odd'; return r; } }
+  if (okn(p.sm2, 0, 1e6)) {
+    r.act2 = Math.min(p.sm2, sm); r.src = 'satir';
+    /* amount and tier lines far apart: most often the tier-2 line was typed into the tier-1 box */
+    if (hasTl && Math.abs(r.x - r.act2 / sm) > 0.75) { r.k = 'uyumsuz'; return r; }
+    const tol = r.near ? Math.max(2, 0.1 * sm) : r.exp2 < 0.5 ? 1 : Math.max(1.5, 0.05 * sm);
+    r.k = Math.abs(r.act2 - r.exp2) <= tol ? 'ok' : r.act2 > r.exp2 ? 'fazla' : 'eksik';
+  } else if (hasTl) {
+    r.src = 'tutar'; const d = Math.abs(r.x - r.exp2 / sm);
+    r.k = d <= 0.25 ? 'ok' : d <= 0.5 ? 'yakin' : 'belirsiz';
+  } else r.k = 'na';
+  return r;
+};
+const CHKT = { ok: 'Fatura kontrolü: uyumlu', yakin: 'Fatura kontrolü: büyük ölçüde uyumlu', belirsiz: 'Fatura kontrolü: kademe satırlarını yaz', fazla: 'Fatura kontrolü: 2. kademe fazla görünüyor', eksik: 'Fatura kontrolü: 2. kademe beklenenden az', uyumsuz: 'Fatura kontrolü: tutar satırlarla tutmuyor', odd: 'Fatura kontrolü: tutar beklenmedik', na: 'Fatura kontrolü' };
+const billMsg = c => {
+  const S = st.S, use = 'Bu dönemde günde ortalama ' + nf(c.pd, 2) + ' Sm³ yakmışsın; günlük sınır ' + c.Mp.months.map(k => mName(k) + ' ' + nf(dl(S, k), 2)).join(', ') + ' Sm³.';
+  const near = c.near ? ' Tüketimin sınıra çok yakın; okuma saatindeki küçük farklar kademeyi değiştirebilir.' : '', ov = c.over.map(mName).join(' ve '), e = c.exp2 / c.sm;
+  const lines = ' Kesin kontrol için faturadaki “Kademe 1” ve “Kademe 2” tüketim satırlarını yaz.';
+  if (c.k === 'na') return 'Fatura tutarını ya da kademe satırlarını yazarsan uygulama faturanın doğru kademeden kesilip kesilmediğini kontrol eder.';
+  if (c.k === 'odd') return 'Tutar bu tüketim için beklenenden çok ' + (c.x > 1 ? 'yüksek' : 'düşük') + '. Yalnızca “Tüketim Bedeli” ile “KDV”nin toplamını yazdığından emin ol; gecikme ya da güvence bedeli gibi kalemleri katma. Bu faturadan fiyat öğrenilmedi.';
+  if (c.k === 'uyumsuz') return 'Yazdığın tutar kademe satırlarıyla tutmuyor: tutara göre yaklaşık ' + nf(Math.max(0, Math.min(1, c.x)) * c.sm, 0) + ' Sm³ 2. kademeden kesilmiş olmalı, Kademe 2 kutusunda ' + nf(c.act2, 1) + ' Sm³ var. Faturadaki “Kademe 2 tüketimi” satırını ayrı kutuya yazdığından ve tutarın yalnızca tüketim bedeli ile KDV’nin toplamı olduğundan emin ol. Bu faturadan fiyat öğrenilmedi.';
+  if (c.src === 'tutar') {
+    if (c.k === 'ok') return (e < 0.05 ? 'Tutar 1. kademe fiyatıyla uyumlu; uygulamanın hesabına göre de bu dönemde limitin altındaydın. ' : 'Tutar uygulamanın hesabıyla uyumlu: ' + ov + ' payın 2. kademeden. ') + use + lines;
+    if (c.k === 'yakin') return 'Tutar ' + (c.x > e ? 'ilinin listedeki fiyatına göre biraz yüksek. Dağıtım bedelin listedekinden farklı olabilir ya da faturada bir miktar 2. kademe olabilir.' : 'beklenenden biraz düşük. Dağıtım bedelin listedekinden farklı olabilir.') + ' ' + use + lines;
+    return (c.x > e ? 'Tutar ilinin listedeki fiyatından belirgin şekilde yüksek: ya bu faturada 2. kademe var ya da dağıtım bedelin listedekinden yüksek.' : 'Tutar beklenenden düşük: uygulamanın hesabına göre bu dönemde ' + ov + ' payın 2. kademeden kesilmeliydi.') + ' Hangisi olduğunu görmek için faturadaki “Kademe 1” ve “Kademe 2” tüketim satırlarını yaz. O zamana kadar bu faturadan fiyat öğrenilmedi; ilinin tarifesi kullanılıyor.';
+  }
+  if (c.k === 'ok') return (c.act2 < 0.5 ? 'Faturada 2. kademe yok; uygulamanın hesabıyla uyumlu. ' : 'Faturadaki 2. kademe (' + nf(c.act2, 1) + ' Sm³) uygulamanın hesabıyla uyumlu: ' + ov + ' payın o ayın sınırını aşmış. ') + use;
+  if (c.k === 'fazla') return 'Faturada ' + nf(c.act2, 1) + ' Sm³ 2. kademeden kesilmiş, ama uygulamanın hesabına göre bu dönemde ' + (c.exp2 < 0.5 ? 'limitin altındaydın' : 'yalnızca ' + nf(c.exp2, 1) + ' Sm³ 2. kademe olmalıydı') + '. ' + use + near + ' Önce yazdığın endeksleri ve okuma tarihlerini faturayla karşılaştır; hepsi doğruysa dağıtım şirketinden faturanın kademe hesabını iste.';
+  return 'Uygulamanın hesabına göre bu dönemde ' + ov + ' payın (yaklaşık ' + nf(c.exp2, 0) + ' Sm³) 2. kademeden kesilmeliydi; faturada ' + (c.act2 < 0.5 ? '2. kademe yok' : 'yalnızca ' + nf(c.act2, 1) + ' Sm³ var') + '. Bu senin lehine. ' + use + near + ' Yine de yazdığın endeksleri ve tarihleri faturayla karşılaştır.';
+};
+/* the short form for the main screen (only for the bill's own tier lines); the full one is in the bill itself */
+const billShort = c => nf(c.act2, 1) + ' Sm³ 2. kademeden kesilmiş; uygulamanın hesabına göre ' + (c.exp2 < 0.5 ? 'bu dönemde limitin altındaydın' : 'yalnızca ' + nf(c.exp2, 1) + ' Sm³ olmalıydı') + ' (günde ' + nf(c.pd, 2) + ' Sm³; sınır ' + c.Mp.months.map(k => mName(k) + ' ' + nf(dl(st.S, k), 2)).join(', ') + '). Faturayı açıp endeksleri ve tarihleri kontrol et; hepsi doğruysa dağıtım şirketine sor.';
+/* the local add-on implied by a bill: (amount without VAT − BOTAŞ part) ÷ Sm³. With the bill's own tier lines
+   the BOTAŞ part is exact; from the amount alone only when the amount fits the app's tier rule */
 const feeFromBill = (S, p) => {
   if (!p || !okn(p.tl, 1, 1e6) || !(p.st >= TIERED)) return NaN;
-  const sm = okn(p.sm, 0.01, 1e6) ? p.sm : (p.ev - p.sv) * S.f; if (!(sm >= 5)) return NaN;
-  const Mp = build(Object.assign(clone(S), { st: p.st, et: p.et, sv: p.sv }), [], p.et, 0);
-  if (Mp.bad) return NaN;
-  const F = (p.tl - Mp.bill(sm)) / (1 + Mp.kdv / 100) / sm;
+  const c = billCheck(S, p); let F;
+  if (c && c.src === 'satir' && c.k !== 'uyumsuz') F = (p.tl / (1 + c.Mp.kdv / 100) - (c.sm - c.act2) * c.b1 - c.act2 * c.b2) / c.sm;
+  else {
+    if (c && c.k !== 'ok' && c.k !== 'yakin') return NaN;
+    const sm = okn(p.sm, 0.01, 1e6) ? p.sm : (p.ev - p.sv) * S.f; if (!(sm >= 5)) return NaN;
+    const Mp = build(Object.assign(clone(S), { st: p.st, et: p.et, sv: p.sv }), [], p.et, 0);
+    if (Mp.bad) return NaN;
+    F = (p.tl - Mp.bill(sm)) / (1 + Mp.kdv / 100) / sm;
+  }
   return okn(F, 0.3, 12) ? Math.round(F * 1000) / 1000 : NaN;
 };
 /* meter m³ → billed Sm³ changes with the season (pressure and heat value), so it is learned from the newest bill
@@ -1345,8 +1498,16 @@ const recalF = S => {
   else if (S.fSrc === 'fatura') { S.f = DEF.f; S.fSrc = null; S.fAt = null; }
   return S;
 };
-const smIn = () => { const x = $('b-sm').value.trim(); return x ? num(x) : null; };
-const smErr = (sm, du) => sm === null ? '' : !okn(sm, 0.01, 1e6) ? 'Sm³ değerini rakamla yaz, ör. 57,58.' : du >= 3 && !okn(sm / du, 0.85, 1.15) ? 'Sm³, sayaçtaki farkla (' + m3(du, 0) + ') tutmuyor. Faturanın altındaki Kademe 1 ve Kademe 2 sm3 değerlerinin toplamını yaz.' : '';
+/* the bill's Sm³ in two boxes, as printed: tier 1 and tier 2. Their sum is the bill's Sm³; the tier-2 part is checked */
+const smIn = () => {
+  const a = $('b-sm1').value.trim(), b = $('b-sm2').value.trim(), x = a ? num(a) : null, y = b ? num(b) : null;
+  if ((a && !okn(x, 0, 1e6)) || (b && !okn(y, 0, 1e6))) return { err: 'Sm³ değerlerini rakamla yaz, ör. 157,58.' };
+  const sm = Math.round(((x || 0) + (y || 0)) * 1000) / 1000;
+  /* an older bill saved as one total: empty boxes keep that total, with the tier split still unknown */
+  if (!(sm > 0)) return billEdit && billEdit.sm != null && billEdit.sm2 == null && x === null && y === null ? { sm: billEdit.sm, sm2: null } : { sm: null, sm2: null };
+  return { sm, sm2: st.S.ind ? null : y === null ? 0 : Math.round(y * 1000) / 1000 };
+};
+const smErr = (sm, du) => sm === null ? '' : !okn(sm, 0.01, 1e6) ? 'Sm³ değerini rakamla yaz, ör. 57,58.' : du >= 3 && !okn(sm / du, 0.85, 1.15) ? 'Kademe 1 ve 2 toplamı (' + nf(sm, 2) + ' Sm³) endekslerin farkıyla (' + m3(du, 0) + ') tutmuyor. Faturanın alt kısmındaki kademe satırlarını ve endeksleri kontrol et.' : '';
 const recal = S => {
   recalF(S);
   if (S.feeSrc === 'elle') return S;
@@ -1358,13 +1519,32 @@ const staleText = () => {
   const d = (Date.now() - dayMs(TAR.kontrol)) / D;
   return d > 35 ? 'Fiyat ve limit bilgisi en son ' + fDMY.format(dayMs(TAR.kontrol)) + ' tarihinde kontrol edildi. BOTAŞ o günden sonra değiştirdiyse tahminler şaşabilir; internete bağlanınca kendiliğinden güncellenir.' : '';
 };
-const tarLoad = () => { try { const o = JSON.parse(lsGet(TK) || 'null'); if (o && okTar(o.d) && tarNew(o.d)) { TAR = o.d; tarAt = o.at || 0; } } catch (e) { } };
-const tarNews = (a, b) => {
-  const m = [], fa = a.fiyat[a.fiyat.length - 1], fb = b.fiyat[b.fiyat.length - 1];
-  if (fa.bas !== fb.bas || fa.k1 !== fb.k1 || fa.k2 !== fb.k2) m.push('BOTAŞ fiyatı ' + fDM.format(dayMs(fb.bas)) + ' itibarıyla ' + nf(fb.k1, 3) + ' / ' + nf(fb.k2, 3) + ' TL');
-  if (JSON.stringify(a.limit) !== JSON.stringify(b.limit)) m.push('il limitleri');
-  if (JSON.stringify((a.fark || {}).iller) !== JSON.stringify((b.fark || {}).iller)) m.push('il fiyatları');
-  if (a.kdv !== b.kdv) m.push('KDV %' + b.kdv);
+let tarLS = false;
+const tarLoad = () => { try { const o = JSON.parse(lsGet(TK) || 'null'); if (o && okTar(o.d) && tarNew(o.d)) { TAR = o.d; tarAt = o.at || 0; tarLS = true; } } catch (e) { } };
+/* what changed for this user since the data the phone last had: BOTAŞ price, the limits of the months
+   this period and the next one cover, the province's add-on (unless the user's own bill sets it), VAT.
+   Kept until the user dismisses it, so a change seen at night is still there in the evening. */
+const NK = 'gt-news';
+const newsGet = () => { try { const a = JSON.parse(lsGet(NK) || '[]'); return Array.isArray(a) ? a.filter(x => x && typeof x.m === 'string') : []; } catch (e) { return []; } };
+const newsAdd = ms => { const a = newsGet(), now = Date.now(); for (const x of ms) if (!a.some(y => y.m === x)) a.push({ t: now, m: x }); lsSet(NK, JSON.stringify(a.slice(-6))); };
+const ymv = (T, k, il) => { const y = T.limit && T.limit.ym && T.limit.ym[k]; return y && okn(y[il], 1, 1e5) ? y[il] : NaN; };
+const ayv = (T, k, il) => { const a = T.limit && T.limit.ay && T.limit.ay[il]; return a ? a[+k.slice(5, 7) - 1] : NaN; };
+const tarNewsFor = (S, a, b, tgAuto) => {
+  const m = [], il = S.il, K = 1 + b.kdv / 100, fa = a.fiyat[a.fiyat.length - 1], fb = b.fiyat[b.fiyat.length - 1], fee = feeOf(S);
+  const when = 'BOTAŞ ' + fDMY.format(dayMs(fb.bas)) + ' itibarıyla ', olur = fb.bas > dk(Date.now()) ? ' olacak' : ' oldu';
+  if (S.ind && indOf(fa) !== indOf(fb)) m.push(when + 'şehit yakını ve gazi fiyatını değiştirdi: ' + nf(indOf(fa), 4) + ' → ' + nf(indOf(fb), 4) + ' TL (Sm³ başına, KDV hariç). ' + il + ' için birim fiyatın yaklaşık ' + nf((indOf(fb) + fee) * K, 2) + ' TL' + olur + ' (KDV dahil). Hesaplar bu tarihten itibaren yeni fiyatla yapılıyor.');
+  if (!S.ind && (fa.k1 !== fb.k1 || fa.k2 !== fb.k2)) m.push(when + 'konut fiyatını değiştirdi: 1. kademe ' + nf(fa.k1, 3) + ' → ' + nf(fb.k1, 3) + ' TL, 2. kademe ' + nf(fa.k2, 3) + ' → ' + nf(fb.k2, 3) + ' TL (Sm³ başına, KDV hariç). ' + il + ' için birim fiyat yaklaşık ' + nf((fb.k1 + fee) * K, 2) + ' TL, 2. kademede ' + nf((fb.k2 + fee) * K, 2) + ' TL' + olur + ' (KDV dahil). Hesaplar bu tarihten itibaren yeni fiyatla yapılıyor.');
+  const ks = []; for (let t = sod(S.st); t < addMonth(S.et); t += D) { const k = dk(t).slice(0, 7); if (!ks.includes(k)) ks.push(k); }
+  const inNow = k => { for (let t = sod(S.st); t < S.et; t += D) if (dk(t).slice(0, 7) === k) return true; return false; };
+  for (const k of ks) {
+    const va = ymv(a, k, il), vb = ymv(b, k, il), was = ayv(a, k, il);
+    const own = okn(S.lim[k], 1, 1e5) ? ' Ayarlar’da kendi yazdığın limit kullanılmaya devam ediyor.' : !inNow(k) ? ' Sonraki dönemin hedefi buna göre hesaplanacak.' : tgAuto ? ' Bu dönemin hedefi buna göre güncellendi.' : ' Dönem limitin buna göre güncellendi; günlük hedefini Ayarlar’da kendin yazdığın için onu kontrol et.';
+    if (isFinite(vb) && !isFinite(va)) m.push('BOTAŞ ' + mName(k) + ' ' + k.slice(0, 4) + ' limitlerini açıkladı: ' + il + ' için ' + nf(vb, 2) + ' Sm³' + (isFinite(was) && Math.abs(was - vb) >= 0.005 ? ' (uygulama şimdiye kadar ' + nf(was, 2) + ' Sm³ varsayıyordu)' : '') + '.' + own);
+    else if (isFinite(vb) && isFinite(va) && Math.abs(vb - va) >= 0.005) m.push('BOTAŞ ' + mName(k) + ' ' + k.slice(0, 4) + ' limitini güncelledi: ' + il + ' için ' + nf(va, 2) + ' → ' + nf(vb, 2) + ' Sm³.' + own);
+  }
+  const da = ((a.fark || {}).iller || {})[il], db = ((b.fark || {}).iller || {})[il];
+  if (!S.feeSrc && okn(da, 0, 30) && okn(db, 0, 30) && Math.abs(db - da) >= 0.005) { const w = Wat(Date.now()), base = S.ind ? indOf(w) : w.k1; m.push(il + ' dağıtım şirketinin yeni tarifesi geldi: birim fiyat ' + nf((base + da) * K, 2) + ' → ' + nf((base + db) * K, 2) + ' TL (KDV dahil' + (S.ind ? '' : ', 1. kademe') + '). Hesaplar yeni fiyatla yapılıyor.'); }
+  if (a.kdv !== b.kdv) m.push('Doğalgazda KDV oranı değişti: %' + a.kdv + ' → %' + b.kdv + '. Hesaplar yeni orana göre yapılıyor.');
   return m;
 };
 const tarFetch = async force => {
@@ -1372,10 +1552,20 @@ const tarFetch = async force => {
   tarBusy = true;
   try {
     const o = await getJSON('veri/tarife.json', 15000);
-    if (!okTar(o) || !tarNew(o)) return;
-    const old = TAR, news = tarNews(old, o), changed = JSON.stringify(old) !== JSON.stringify(o);
-    TAR = o; tarAt = Date.now(); lsSet(TK, JSON.stringify({ at: tarAt, d: o }));
-    if (changed) { if (isSet(st.S)) { recal(st.S); saveLocal(); } render(); if (news.length && st.ready && isSet(st.S)) toast('Güncellendi: ' + news.join(', ') + '.'); }
+    /* never step back to an older file (a briefly stale copy from the web host) */
+    if (!okTar(o) || !tarNew(o) || (tarLS && o.kontrol < TAR.kontrol)) return;
+    const old = TAR, had = tarLS, changed = JSON.stringify(old) !== JSON.stringify(o);
+    const set = isSet(st.S), autoWas = set && Math.abs(st.S.tg - autoTg(st.S)) < 0.05;
+    TAR = o; tarAt = Date.now(); tarLS = true; lsSet(TK, JSON.stringify({ at: tarAt, d: o }));
+    if (changed) {
+      let news = [];
+      if (had && set) { try { news = tarNewsFor(st.S, old, o, autoWas); } catch (e) { } }
+      if (news.length) newsAdd(news);
+      /* a daily target the app set itself follows new limits; one the user typed stays */
+      if (set) { recal(st.S); if (autoWas) st.S.tg = autoTg(st.S); saveLocal(); }
+      render();
+      if (news.length && st.ready && isSet(st.S)) toast(news.length > 1 ? 'Fiyat ve limitlerde ' + news.length + ' değişiklik var; Özet’in üstünde yazıyor.' : 'Fiyat ya da limit değişti; Özet’in üstünde yazıyor.');
+    }
     else if (st.ready && isSet(st.S)) renderExtras();
   } catch (e) { }
   finally { tarBusy = false; }
@@ -1570,6 +1760,7 @@ const openAdd = r => {
   $('dh').textContent = edit ? 'Okumayı düzelt' : 'Sayaç okuması';
   av.value = edit ? inp(edit.v) : '';
   tEdited = !!edit; at.hidden = !edit; $('a-wb').hidden = !!edit; $('a-wt').textContent = edit ? 'Okuma zamanı' : 'Zaman: şimdi';
+  $('a-wh').textContent = edit ? 'Bu okumanın yapıldığı zaman. Yanlışsa düzelt; hedefler buna göre yeniden hesaplanır.' : 'Sayacı şimdi okuduysan zamana dokunma. Daha önce okuyup girmeyi unuttuysan “Değiştir”e dokunup okuduğun saati seç; hesap doğru çıkar.';
   if (edit) at.value = toIn(edit.t);
   const L = M && M.L && !M.L.start && !edit ? M.L : null;
   $('a-last').textContent = L ? 'Son okuma: ' + nf(L.v, decOf(L.v)) + ' m³, ' + fDT.format(L.t) + '.' : '';
@@ -1580,7 +1771,7 @@ const openAdd = r => {
 $('addB').addEventListener('click', () => openAdd());
 $('cta').addEventListener('click', () => { if ($('cta').dataset.act === 'bill') openBill('new'); else openAdd(); });
 $('a-c').addEventListener('click', () => closeD($('dlg')));
-$('a-wb').addEventListener('click', () => { tEdited = true; at.value = toIn(Date.now()); at.hidden = false; $('a-wb').hidden = true; $('a-wt').textContent = 'Okuma zamanı'; preview(); at.focus(); });
+$('a-wb').addEventListener('click', () => { tEdited = true; at.value = toIn(Date.now()); at.hidden = false; $('a-wb').hidden = true; $('a-wt').textContent = 'Okuma zamanı'; $('a-wh').textContent = 'Sayacı okuduğun günü ve saati seç.'; preview(); at.focus(); });
 av.addEventListener('input', () => { warned = false; preview(); });
 at.addEventListener('input', () => { warned = false; preview(); });
 $('af').addEventListener('submit', async e => {
@@ -1609,13 +1800,38 @@ const openBill = (mode, p) => {
   $('b-s').textContent = billEdit ? 'Kaydet' : past ? 'Faturayı ekle' : 'Yeni dönemi başlat';
   $('b-sw').textContent = past ? 'Elindeki yeni fatura mı? Yeni dönemi başlat' : 'Eski bir faturayı mı ekliyorsun? Eski fatura ekle';
   $('b-sw').parentNode.hidden = !!billEdit;
-  for (const id of ['b-v', 'b-tl', 'b-sv', 'b-st', 'b-sm']) $(id).value = '';
-  if (billEdit) { $('b-sv').value = inp(p.sv); $('b-st').value = toIn(p.st); $('b-v').value = inp(p.ev); $('b-t').value = toIn(p.et); if (p.tl != null) $('b-tl').value = inp(p.tl); if (p.sm != null) $('b-sm').value = inp(p.sm); }
+  for (const id of ['b-v', 'b-tl', 'b-sv', 'b-st', 'b-sm1', 'b-sm2']) $(id).value = '';
+  const ind = !!st.S.ind;
+  $('b-sm2f').hidden = ind; $('b-sm1l').textContent = ind ? 'Tüketim' : 'Kademe 1';
+  $('b-smh').textContent = ind ? 'İsteğe bağlı. Faturanın alt kısmındaki tüketim satırı (sm3). Yazarsan sayaçtaki m³’ü faturadaki Sm³’e çevirme oranı faturandan öğrenilir.' : 'İsteğe bağlı. Faturanın alt kısmındaki “Kademe 1 tüketimi … sm3” ve varsa “Kademe 2 tüketimi … sm3” satırları. Yazarsan sayaçtaki m³’ü faturadaki Sm³’e çevirme oranı faturandan öğrenilir ve 2. kademe kesin olarak kontrol edilir.';
+  $('b-vh').textContent = past ? 'Faturadaki “Son Endeks”: okuma günü sayaçta okunan rakam.' : 'Faturadaki “Son Endeks”: okuma günü sayaçta okunan rakam. Yeni dönem bu değerle başlar.';
+  if (billEdit) {
+    $('b-sv').value = inp(p.sv); $('b-st').value = toIn(p.st); $('b-v').value = inp(p.ev); $('b-t').value = toIn(p.et); if (p.tl != null) $('b-tl').value = inp(p.tl);
+    if (p.sm != null && (ind || p.sm2 != null)) { $('b-sm1').value = inp(Math.round((p.sm - (ind ? 0 : p.sm2)) * 1000) / 1000); if (!ind && p.sm2 > 0) $('b-sm2').value = inp(p.sm2); }
+    else if (p.sm != null) $('b-smh').textContent = 'Bu faturada daha önce yalnızca toplam yazılmıştı: ' + nf(p.sm, 2) + ' Sm³. Faturadaki “Kademe 1 tüketimi” ve varsa “Kademe 2 tüketimi” satırlarını ayrı ayrı yazarsan kontrol kesinleşir; boş bırakırsan toplam olduğu gibi kalır.';
+  }
   else $('b-t').value = past ? '' : toIn(end - (end % 6e4));
+  const linked = !!billEdit && Math.abs(billEdit.et - st.S.st) < H && Math.abs(billEdit.ev - st.S.sv) < 0.0005;
+  if (linked) $('b-info').textContent = 'Bu fatura şimdiki dönemin başlangıcı. Son endeksi ya da okuma tarihini düzeltirsen dönemin başlangıcı da buna göre düzeltilir.';
   $('b-err').textContent = ''; $('b-help').open = false;
+  billLive();
   if (!$('bdlg').open) openD($('bdlg'));
   if (!billEdit) (past ? $('b-sv') : $('b-v')).focus();
 };
+/* the bill being typed, as soon as its required boxes make sense: for the live tier check */
+const billFromForm = () => {
+  const S = st.S, v = numIdx($('b-v').value), t = fromIn($('b-t').value), tv = $('b-tl').value.trim() ? num($('b-tl').value) : null, si = smIn();
+  if (si.err || !okn(v, 0, 99999.999) || !isFinite(t) || (tv !== null && !okn(tv, 0, 1e6))) return null;
+  if (billMode === 'past') { const sv = numIdx($('b-sv').value), s0 = fromIn($('b-st').value); return okn(sv, 0, 99999.999) && v >= sv && isFinite(s0) && t >= s0 + 7 * D ? { st: s0, et: t, sv, ev: v, tl: tv, sm: si.sm, sm2: si.sm2 } : null; }
+  return v >= S.sv && t > S.st + 7 * D ? { st: S.st, et: t, sv: S.sv, ev: v, tl: tv, sm: si.sm, sm2: si.sm2 } : null;
+};
+const billLive = () => {
+  const box = $('b-chk'); let c = null;
+  try { const p = billFromForm(); c = p ? billCheck(st.S, p) : null; } catch (e) { }
+  box.hidden = !c; if (!c) return;
+  box.dataset.k = c.k; box.replaceChildren(el('b', null, CHKT[c.k]), billMsg(c));
+};
+$('bf').addEventListener('input', billLive);
 $('b-sw').addEventListener('click', () => openBill(billMode === 'past' ? 'new' : 'past'));
 $('bdlg').addEventListener('close', () => { billEdit = null; });
 $('newB').addEventListener('click', () => openBill('new'));
@@ -1623,25 +1839,31 @@ $('pastAdd').addEventListener('click', () => openBill('past'));
 $('b-c').addEventListener('click', () => closeD($('bdlg')));
 $('bf').addEventListener('submit', e => {
   e.preventDefault();
-  const S = st.S, v = numIdx($('b-v').value), t = fromIn($('b-t').value), tv = $('b-tl').value.trim() ? num($('b-tl').value) : null, sm = smIn();
+  const S = st.S, v = numIdx($('b-v').value), t = fromIn($('b-t').value), tv = $('b-tl').value.trim() ? num($('b-tl').value) : null, si = smIn(), sm = si.sm;
+  const warnOf = p => { let c = null; try { c = billCheck(st.S, p); } catch (e2) { } return c && c.k === 'fazla'; };
   if (billMode === 'past') {
     const sv = numIdx($('b-sv').value), s0 = fromIn($('b-st').value), others = (S.past || []).filter(x => !(billEdit && x.st === billEdit.st && x.et === billEdit.et));
-    const err = !okn(sv, 0, 1e7) ? 'İlk endeksi rakamla yaz.' : !okn(v, 0, 1e7) ? 'Son endeksi rakamla yaz.' : sv >= 1e5 ? endeksErr($('b-sv').value) : v >= 1e5 ? endeksErr($('b-v').value) : v < sv ? 'Son endeks ilk endeksten küçük olamaz.' : !isFinite(s0) || !isFinite(t) ? 'Okuma tarihlerini kontrol et.' : t < s0 + 7 * D || t > s0 + 70 * D ? 'İki okuma arasında 1 hafta ile 70 gün olmalı.' : t > S.st + D ? 'Bu, şimdiki dönemden önceki bir fatura olmalı.' : tv !== null && !okn(tv, 0, 1e6) ? 'Fatura tutarını rakamla yaz.' : others.some(p => Math.abs(p.st - s0) < 5 * D) ? 'Bu döneme ait bir fatura zaten var.' : smErr(sm, v - sv);
+    /* the bill that closed the previous period is where this period starts: correcting it moves the start too */
+    const lb = billEdit && Math.abs(billEdit.et - S.st) < H && Math.abs(billEdit.ev - S.sv) < 0.0005 ? billEdit : null, nx = lb ? firstAfter(S.st) : null;
+    const err = !okn(sv, 0, 1e7) ? 'İlk endeksi rakamla yaz.' : !okn(v, 0, 1e7) ? 'Son endeksi rakamla yaz.' : sv >= 1e5 ? endeksErr($('b-sv').value) : v >= 1e5 ? endeksErr($('b-v').value) : v < sv ? 'Son endeks ilk endeksten küçük olamaz.' : !isFinite(s0) || !isFinite(t) ? 'Okuma tarihlerini kontrol et.' : t < s0 + 7 * D || t > s0 + 70 * D ? 'İki okuma arasında 1 hafta ile 70 gün olmalı.' : t > S.st + D ? 'Bu, şimdiki dönemden önceki bir fatura olmalı.' : nx && (t >= nx.t || v > nx.v + 0.0005) ? 'Bu fatura şimdiki dönemin başlangıcı: son endeksi ilk okumandan (' + nf(nx.v, decOf(nx.v)) + ', ' + fDT.format(nx.t) + ') büyük, okuma zamanı da ondan sonra olamaz.' : tv !== null && !okn(tv, 0, 1e6) ? 'Fatura tutarını rakamla yaz.' : others.some(p => Math.abs(p.st - s0) < 5 * D) ? 'Bu döneme ait bir fatura zaten var.' : si.err || smErr(sm, v - sv);
     $('b-err').textContent = err;
     if (err) return;
-    const past = others.concat([{ st: s0, et: t, sv, ev: v, tl: tv, sm }]).sort((a, b) => a.st - b.st).slice(-24);
-    const wasEdit = !!billEdit; closeD($('bdlg')); st.dirty = false; const pS = recal(Object.assign(clone(S), { past })); setS(pS); fillForm();
-    toast((wasEdit ? 'Fatura düzeltildi' : 'Fatura eklendi') + (pS.fSrc === 'fatura' && Math.abs(pS.f - S.f) > 5e-5 ? '; katsayı faturandan: ' + nf(pS.f, 3) : '') + (tv !== null && pS.feeSrc === 'fatura' ? '; fiyat hesabı faturana göre düzeldi.' : '.'));
+    const bill = { st: s0, et: t, sv, ev: v, tl: tv, sm, sm2: si.sm2 };
+    const past = others.concat([bill]).sort((a, b) => a.st - b.st).slice(-24), base = Object.assign(clone(S), { past });
+    const moved = !!lb && (Math.abs(t - S.st) >= 6e4 || Math.abs(v - S.sv) >= 0.0005);
+    if (moved) { const autoWas = Math.abs(S.tg - autoTg(cleanS(clone(S)))) < 0.05; base.et = newEt(t); base.st = Math.round(t); base.sv = Math.round(v * 1000) / 1000; if (autoWas) base.tg = autoTg(cleanS(base)); }
+    const wasEdit = !!billEdit; closeD($('bdlg')); st.dirty = false; const pS = recal(base); setS(pS); fillForm();
+    toast((wasEdit ? 'Fatura düzeltildi' : 'Fatura eklendi') + (moved ? '; dönemin başlangıcı da düzeltildi' : '') + (pS.fSrc === 'fatura' && Math.abs(pS.f - S.f) > 5e-5 ? '; katsayı faturandan: ' + nf(pS.f, 3) : '') + (tv !== null && pS.feeSrc === 'fatura' ? '; fiyat hesabı faturana göre düzeldi.' : '.') + (warnOf(bill) ? ' Dikkat: faturada beklenenden fazla 2. kademe görünüyor; ayrıntısı Geçmiş’te.' : ''));
     return;
   }
-  const err = !okn(v, 0, 1e7) ? 'Son endeksi rakamla yaz, ör. 12400.' : v >= 1e5 ? endeksErr($('b-v').value) : v < S.sv ? 'Yeni endeks önceki faturadakinden (' + nf(S.sv, decOf(S.sv)) + ') küçük olamaz. Eski bir faturayı ekliyorsan aşağıdaki “Eski fatura ekle” bağlantısına dokun.' : !isFinite(t) ? 'Okuma tarihini kontrol et.' : t <= S.st + 7 * D ? 'Okuma tarihi önceki fatura okumasından en az bir hafta sonra olmalı.' : t > Date.now() + D ? 'İleri bir tarih seçilemez.' : tv !== null && !okn(tv, 0, 1e6) ? 'Fatura tutarını rakamla yaz.' : smErr(sm, v - S.sv);
+  const err = !okn(v, 0, 1e7) ? 'Son endeksi rakamla yaz, ör. 12400.' : v >= 1e5 ? endeksErr($('b-v').value) : v < S.sv ? 'Yeni endeks önceki faturadakinden (' + nf(S.sv, decOf(S.sv)) + ') küçük olamaz. Eski bir faturayı ekliyorsan aşağıdaki “Eski fatura ekle” bağlantısına dokun.' : !isFinite(t) ? 'Okuma tarihini kontrol et.' : t <= S.st + 7 * D ? 'Okuma tarihi önceki fatura okumasından en az bir hafta sonra olmalı.' : t > Date.now() + D ? 'İleri bir tarih seçilemez.' : tv !== null && !okn(tv, 0, 1e6) ? 'Fatura tutarını rakamla yaz.' : si.err || smErr(sm, v - S.sv);
   $('b-err').textContent = err;
   if (err) return;
-  const closing = { st: S.st, et: t, sv: S.sv, ev: v, tl: tv, sm };
+  const closing = { st: S.st, et: t, sv: S.sv, ev: v, tl: tv, sm, sm2: si.sm2 }, warn = warnOf(closing);
   const tg = autoTg(recalF(cleanS(Object.assign(clone(S), { st: t, sv: v, et: addMonth(t), past: (S.past || []).concat([closing]) }))));
   const nS = Object.assign(clone(S), { st: t, sv: v, et: addMonth(t), tg, past: (S.past || []).concat([closing]).sort((a, b) => a.st - b.st).slice(-24) });
   recal(nS); closeD($('bdlg')); st.dirty = false; setS(nS); fillForm();
-  toast(st.M.bad ? st.M.miss.map(mName).join(', ') + ' limiti eksik; Ayarlar › Gelişmiş bölümünden gir.' : 'Yeni dönem başladı; günlük hedef ' + m3(tg) + (tv !== null && st.S.feeSrc === 'fatura' ? '. Fiyat hesabı faturana göre düzeldi.' : ''));
+  toast(st.M.bad ? st.M.miss.map(mName).join(', ') + ' limiti eksik; Ayarlar › Gelişmiş bölümünden gir.' : 'Yeni dönem başladı; günlük hedef ' + m3(tg) + (tv !== null && st.S.feeSrc === 'fatura' ? '. Fiyat hesabı faturana göre düzeldi.' : '') + (warn ? '. Dikkat: faturada beklenenden fazla 2. kademe görünüyor; Özet’te yazıyor.' : ''));
 });
 
 /* settings */
@@ -1655,7 +1877,8 @@ const limFields = (S, reset) => {
     const id = 's-l-' + k, tv = tlim(S, k), own = okn(S.lim[k], 1, 1e5) && !(okn(tv, 1, 1e5) && Math.abs(S.lim[k] - tv) < 0.005), cur = limOf(S, k);
     const v = k in keep ? keep[k] : okn(cur, 1, 1e5) ? inp(cur) : '';
     const i = el('input', { id, inputmode: 'decimal', autocomplete: 'off' }); i.dataset.k = k; i.value = v;
-    const hint = !okn(tv, 1, 1e5) ? 'Bu ayın limitini gir.' : own ? 'BOTAŞ tablosunda ' + nf(tv, 2) + '; senin yazdığın kullanılıyor. Kutuyu boşaltırsan tabloya döner.' : 'BOTAŞ tablosu, ' + S.il + '.';
+    const pending = !own && !okn(S.lim[k], 1, 1e5) && limSrc(S, k) === 'ay';
+    const hint = !okn(tv, 1, 1e5) ? 'Bu ayın limitini gir.' : own ? 'BOTAŞ tablosunda ' + nf(tv, 2) + '; senin yazdığın kullanılıyor. Kutuyu boşaltırsan tabloya döner.' : pending ? 'BOTAŞ bu ayın limitini henüz açıklamadı; son yayımlanan tablodaki ' + mName(k) + ' değeri, ' + S.il + '. Açıklanınca kendiliğinden güncellenir.' : 'BOTAŞ tablosu, ' + S.il + '.';
     box.append(el('div', { class: 'fld' }, el('label', { for: id }, mName(k) + ' ' + k.slice(0, 4) + ' limiti (Sm³)'), i, el('span', { class: 'hint' }, hint)));
   }
 };
@@ -1794,7 +2017,7 @@ $('kf').addEventListener('submit', e => {
   $('k-err').textContent = err;
   if (err) return;
   const S = cleanS(Object.assign(clone(DEF), { il, th: thR.value, st: t, sv, et: addMonth(t), rt, ind: $('k-ind').checked }));
-  S.tg = autoTg(S);
+  S.tg = autoTg(S); lsSet('gt-yeni', YENI);
   wx = null; lsDel(WXK); st.S = S; wxApply();
   setS(S); wxFetch(true);
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); } catch (e2) { }
@@ -1915,7 +2138,7 @@ $('bkFile').addEventListener('change', async () => {
   ask('Yedek yüklensin mi?', 'Bu telefondaki okumaların ve ayarların yerine yedektekiler gelir (' + n + ' okuma' + (okn(o.at, 1.5e12, 2.5e12) ? ', ' + fDT.format(o.at) + ' tarihli' : '') + ').', 'Yükle', () => applyBackup(o));
 });
 $('wipe').addEventListener('click', () => ask('Tüm veriler silinsin mi?', 'Okumaların, ayarların ve görevlerin bu telefondan silinir. Önce yedek almak istersen Vazgeç’e bas.', 'Sil', () => {
-  for (const k of [LK, WXK, 'gt-help', 'gt-kur', 'gt-rem', 'gt-bk']) lsDel(k);
+  for (const k of [LK, WXK, 'gt-help', 'gt-kur', 'gt-rem', 'gt-bk', NK, 'gt-bchk', 'gt-yeni']) lsDel(k);
   wx = null; st.S = clone(DEF); st.R = []; st.done = {}; st.sel = null; st.helpChecked = false; st.dirty = false;
   wxApply(); $('kf').reset(); $('k-svp').replaceChildren(); ilBtn($('k-il'), '');
   render(); toast('Tüm veriler silindi');
@@ -1932,8 +2155,9 @@ const renderExtras = () => {
   $('bkT').textContent = lb ? 'Son yedek: ' + fDT.format(lb) + '.' : st.R.length >= 5 ? 'Henüz yedek almadın. Ayda bir yedek almak iyi olur.' : 'Henüz yedek almadın.';
   $('bkSh').hidden = !shareOK();
   const ml = [], d0 = new Date(Date.now() + TZ);
-  for (let i = 0; i < 6; i++) { const m0 = d0.getUTCMonth() + i, k = (d0.getUTCFullYear() + Math.floor(m0 / 12)) + '-' + pad(m0 % 12 + 1); ml.push(mName(k) + ' ' + nf(limOf(S, k), 2)); }
-  $('howLim').textContent = S.il + ' için aylık limitler (BOTAŞ il tablosu, Sm³): ' + ml.join(', ') + '.';
+  let anyP = false;
+  for (let i = 0; i < 6; i++) { const m0 = d0.getUTCMonth() + i, k = (d0.getUTCFullYear() + Math.floor(m0 / 12)) + '-' + pad(m0 % 12 + 1), p = limSrc(S, k) === 'ay'; anyP = anyP || p; ml.push(mName(k) + ' ' + nf(limOf(S, k), 2) + (p ? '*' : '')); }
+  $('howLim').textContent = S.il + ' için aylık limitler (BOTAŞ il tablosu, Sm³): ' + ml.join(', ') + '.' + (anyP ? ' * BOTAŞ henüz açıklamadı; son yayımlanan tablodaki değer kullanılıyor, açıklanınca kendiliğinden güncellenir.' : '');
   const w = Wat(Date.now());
   $('howSrc').textContent = 'Fiyat: BOTAŞ konut tarifesi (' + fDMY.format(dayMs(w.bas)) + ' itibarıyla 1. kademe ' + nf(w.k1, 3) + ', 2. kademe ' + nf(w.k2, 3) + ' TL/Sm³, KDV ve ÖTV hariç) ile iline özel farkın (dağıtım şirketinin sistem kullanım bedeli ve ÖTV) toplamı; üstüne KDV %' + TAR.kdv + '. Fark, ilindeki dağıtım şirketinin tarifesinden gelir; tutarı yazılı bir fatura girersen faturandan hesaplanır. 81 ilin fiyatını Ayarlar’da ilinin üstüne dokunarak karşılaştırabilirsin. Limitler ve fiyatlar her gün resmi kaynaklardan kontrol edilir; son kontrol: ' + fDMY.format(dayMs(TAR.kontrol)) + '.';
   const kc = $('kurC'), hide = !!lsGet('gt-kur') || (inst && rem);
@@ -1946,7 +2170,31 @@ const renderExtras = () => {
   }
 };
 
+/* ---- notices on the main screen: price and limit changes, a bill to check, what is new ---- */
+const YENI = '4';
+const lastBill = S => (S.past || []).slice().sort((a, b) => b.et - a.et)[0];
+const bKey = p => [p.st, p.et, p.tl, p.sm, p.sm2].join('|');
+const renderNotices = () => {
+  const S = st.S, n = newsGet();
+  $('news').hidden = !n.length; $('newsl').replaceChildren(...n.map(x => el('li', null, x.m)));
+  const p = lastBill(S); let c = null;
+  if (p && Date.now() - p.et < 75 * D) { try { c = billCheck(S, p); } catch (e) { } }
+  const bw = !!c && c.k === 'fazla' && lsGet('gt-bchk') !== bKey(p);
+  $('bwarn').hidden = !bw;
+  if (bw) $('bwarnt').textContent = fDMY.format(p.st) + ' – ' + fDM.format(p.et) + ' faturası: ' + billShort(c);
+  $('yeni').hidden = lsGet('gt-yeni') === YENI;
+};
+$('newsOk').addEventListener('click', () => { lsDel(NK); renderNotices(); toast('Değişiklikleri okudun'); });
+$('bwarnGo').addEventListener('click', () => { const p = lastBill(st.S); if (p) openBill('past', p); });
+$('bwarnOk').addEventListener('click', () => { const p = lastBill(st.S); if (p) lsSet('gt-bchk', bKey(p)); renderNotices(); });
+for (const id of ['yeniOk', 'yeniX']) $(id).addEventListener('click', () => { lsSet('gt-yeni', YENI); renderNotices(); });
+
+/* ---- home-screen shortcuts (Android): ?oku=1 opens the reading, ?fatura=1 the new bill ---- */
+const shortcut = (() => { try { const q = new URLSearchParams(location.search); return q.get('oku') === '1' ? 'oku' : q.get('fatura') === '1' ? 'fatura' : ''; } catch (e) { return ''; } })();
+if (shortcut) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { } st.helpChecked = true; }
+
 boot();
+if (shortcut && isSet(st.S)) setTimeout(() => { if (shortcut === 'oku') openAdd(); else openBill('new'); }, 80);
 setInterval(() => { if (!st.ready) return; render(); if (isSet(st.S)) wxFetch(); }, 5 * 6e4);
 }
 </script>

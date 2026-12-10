@@ -2,7 +2,7 @@
 """Gaz Takip veri dosyasını doğrular ve düzenli biçimde yazar.
 Kullanım: python3 tools/kontrol.py veri/tarife.json [--yaz]
 Hata varsa "HATA:" yazar ve 1 ile çıkar; o durumda dosyayı yayımlama."""
-import json, re, sys
+import datetime, json, re, sys
 
 ILLER = ["Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Aksaray", "Amasya", "Ankara", "Antalya", "Ardahan", "Artvin", "Aydın", "Balıkesir", "Bartın", "Batman", "Bayburt", "Bilecik", "Bingöl", "Bitlis", "Bolu", "Burdur", "Bursa", "Çanakkale", "Çankırı", "Çorum", "Denizli", "Diyarbakır", "Düzce", "Edirne", "Elazığ", "Erzincan", "Erzurum", "Eskişehir", "Gaziantep", "Giresun", "Gümüşhane", "Hakkari", "Hatay", "Iğdır", "Isparta", "İstanbul", "İzmir", "Kahramanmaraş", "Karabük", "Karaman", "Kars", "Kastamonu", "Kayseri", "Kırıkkale", "Kırklareli", "Kırşehir", "Kilis", "Kocaeli", "Konya", "Kütahya", "Malatya", "Manisa", "Mardin", "Mersin", "Muğla", "Muş", "Nevşehir", "Niğde", "Ordu", "Osmaniye", "Rize", "Sakarya", "Samsun", "Siirt", "Sinop", "Sivas", "Şanlıurfa", "Şırnak", "Tekirdağ", "Tokat", "Trabzon", "Tunceli", "Uşak", "Van", "Yalova", "Yozgat", "Zonguldak"]
 
@@ -74,8 +74,10 @@ def main():
     fk = T.get('fark') or {}
     if not sayi(fk.get('varsayilan'), 0, 30):
         hata('fark.varsayilan 0 ile 30 arasında olmalı')
-    if 'kontrol' in fk and (not gun(fk['kontrol']) or fk['kontrol'] > T['kontrol']):
-        hata('fark.kontrol YYYY-AA-GG olmalı ve kontrol tarihinden ileri olmamalı')
+    # il fiyatları BOTAŞ doğrulanamayan bir günde de yenilenebilir; o gün fark.kontrol, kontrol tarihini geçebilir
+    bugun = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=3)).strftime('%Y-%m-%d')
+    if 'kontrol' in fk and (not gun(fk['kontrol']) or fk['kontrol'] > bugun):
+        hata('fark.kontrol YYYY-AA-GG olmalı ve bugünden (İstanbul) ileri olmamalı')
     fi = fk.get('iller') or {}
     if sorted(fi) != sorted(ILLER):
         hata('fark.iller 81 ilin tamamını içermeli (eksik: %s, fazla: %s)' % (sorted(set(ILLER) - set(fi)), sorted(set(fi) - set(ILLER))))
@@ -85,6 +87,8 @@ def main():
     ty = fk.get('teyitsiz', [])
     if not isinstance(ty, list) or any(n not in ILLER for n in ty):
         hata('fark.teyitsiz geçerli il adlarından oluşan bir liste olmalı')
+    if 'sira' in fk and fk['sira'] not in ILLER:
+        hata('fark.sira bir il adı olmalı (bir önceki çalışmada sırayla açılan son il sayfası): %r' % fk['sira'])
     for n, v in (fk.get('kaynak') or {}).items():
         if n not in ILLER or not (isinstance(v, list) and len(v) == 3 and all(isinstance(x, str) for x in v)):
             hata('fark.kaynak[%s] [şirket, ay, adres] biçiminde olmalı' % n)
@@ -116,6 +120,9 @@ def main():
         for x in F:
             if x.get('ind') != oind.get(x['bas'], x.get('ind')):
                 print('DEĞİŞİKLİK: %s şehit yakını / gazi fiyatı %s -> %s' % (x['bas'], oind.get(x['bas']), x.get('ind')))
+        osira = (O.get('fark') or {}).get('sira')
+        if osira != fk.get('sira'):
+            print('DEĞİŞİKLİK: il sırası %s -> %s (yarın %s ilinden sonraki eski ilden başlanır)' % (osira or '(yok)', fk.get('sira') or '(yok)', fk.get('sira') or 'listenin başı'))
         oty = set((O.get('fark') or {}).get('teyitsiz', []))
         for n in sorted(set(ty) ^ oty):
             print('DEĞİŞİKLİK: %s %s' % (n, 'teyit bekliyor listesine eklendi' if n in ty else 'teyit edildi, listeden çıktı'))

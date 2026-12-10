@@ -12,6 +12,10 @@
   "background_color": "#f3f5f9",
   "theme_color": "#f3f5f9",
   "categories": ["utilities", "finance"],
+  "shortcuts": [
+    { "name": "Sayacı oku", "short_name": "Sayacı oku", "description": "Sayaçtaki değeri hemen gir", "url": "./?oku=1", "icons": [{ "src": "icons/kisayol-oku.png", "sizes": "96x96", "type": "image/png" }] },
+    { "name": "Fatura geldi", "short_name": "Fatura geldi", "description": "Yeni faturayı gir, yeni dönem başlasın", "url": "./?fatura=1", "icons": [{ "src": "icons/kisayol-fatura.png", "sizes": "96x96", "type": "image/png" }] }
+  ],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

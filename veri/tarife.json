@@ -7,6 +7,7 @@
  "kdv": 20,
  "fark": {
   "kontrol": "2026-12-07",
+  "sira": "Gümüşhane",
   "varsayilan": 4.0333,
   "not": "İl farkı = dağıtım şirketinin KDV dahil 1. kademe birim fiyatı ÷ (1 + KDV/100) − BOTAŞ 1. kademe fiyatı (TL/Sm³). Uygulamadaki il fiyatı = (BOTAŞ fiyatı + il farkı) × (1 + KDV/100). Kullanıcı tutarı yazılı bir fatura girince kendi farkı kullanılır. teyitsiz: fiyatı ikinci bir kaynakla doğrulanamayan iller; uygulama listede \"teyit bekliyor\" yazar.",
   "iller": {
