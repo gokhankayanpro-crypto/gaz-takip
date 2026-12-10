@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gaz Takip</title>
 <meta name="description" content="Doğalgaz sayacını takip et, kademe limitini aşma. 81 ilin BOTAŞ limitleri, hava durumuna göre plan. Verilerin yalnızca telefonunda kalır.">
-<meta name="theme-color" content="#120805">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1017" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gaz Takip">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -28,17 +28,19 @@
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-/* VOICE   everyday money tool: calm, exact, plain words, with a little fire
-   IDEA    the gas flame itself: one calm 🔥 while you are on target, two when you drift above it, three when the limit is at risk
-   PICTURE ember-dark ground lit from the top; tonight's meter number glows like a flame; the limit bar burns up to where you are
-   COLOUR  orange fire for actions and use, green / amber / red only for status; always dark (glow needs the dark)
-   TYPE    Barlow for text and figures, Barlow Condensed for the big number and meter digits
-   LAYOUT  one phone column up to 560px: tonight, limit, bill, this week's flames; everything else folds into "Ayrıntılar";
-           fixed tab bar with a burning read button in the middle */
-:root{color-scheme:dark;--bg:#120805;--card:#1d120c;--cardt:rgba(255,255,255,.055);--edge:rgba(255,170,100,.17);--ink:#fff4e8;--mut:#d5b7a0;--line:#3b271b;--soft:#2a1b12;--blue:#ff8a2a;--onblue:#1d0a03;--bsoft:rgba(255,138,42,.16);--ghost:rgba(255,150,60,.22);--green:#4fd983;--gsoft:rgba(79,217,131,.14);--amber:#ffc53d;--asoft:rgba(255,197,61,.13);--red:#ff5a4a;--rsoft:rgba(255,90,74,.15);--fire:linear-gradient(135deg,#ffbe3b 0%,#ff6a1f 55%,#e8301c 100%);--bar:#160b07}
+/* VOICE   everyday money tool: calm, exact, plain words
+   IDEA    one glance in the evening: how high the meter may go tonight, how much of the limit is left, the bill, the days
+   PICTURE soft white cards on a pale ground; the meter's black and red drums kept small as the last reading
+   COLOUR  one blue for actions, status green / amber / red only where it means something; night: deep ink ground
+   TYPE    Barlow for text and figures, Barlow Condensed only for meter digits
+   LAYOUT  one phone column up to 560px: tonight, limit, bill, chart; everything else folds into "Ayrıntılar";
+           fixed tab bar with a labelled read button in the middle */
+:root{color-scheme:light;--bg:#f3f5f9;--card:#fff;--ink:#101828;--mut:#5b6576;--line:#e3e8ef;--soft:#eef2f7;--blue:#2563eb;--onblue:#fff;--bsoft:#e8effd;--ghost:rgba(37,99,235,.17);--green:#11904d;--gsoft:#e2f4e9;--amber:#b87700;--asoft:#fff3d8;--red:#d6392f;--rsoft:#fde8e6;--shadow:0 1px 2px rgba(16,24,40,.05),0 6px 20px -10px rgba(16,24,40,.14);--fab:#2563eb}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1017;--card:#151c27;--ink:#e9eef6;--mut:#a3adbc;--line:#263142;--soft:#1c2534;--blue:#5e9dff;--onblue:#07101e;--bsoft:#18273f;--ghost:rgba(94,157,255,.27);--green:#43d27e;--gsoft:#13291d;--amber:#f2b744;--asoft:#2d2513;--red:#ff6f66;--rsoft:#341c1b;--shadow:0 0 0 1px rgba(255,255,255,.045),0 10px 26px -14px rgba(0,0,0,.8);--fab:#5e9dff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1017;--card:#151c27;--ink:#e9eef6;--mut:#a3adbc;--line:#263142;--soft:#1c2534;--blue:#5e9dff;--onblue:#07101e;--bsoft:#18273f;--ghost:rgba(94,157,255,.27);--green:#43d27e;--gsoft:#13291d;--amber:#f2b744;--asoft:#2d2513;--red:#ff6f66;--rsoft:#341c1b;--shadow:0 0 0 1px rgba(255,255,255,.045),0 10px 26px -14px rgba(0,0,0,.8);--fab:#5e9dff}}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
-body{margin:0;background:radial-gradient(130% 520px at 50% 0%,rgba(255,106,20,.30) 0%,rgba(255,72,16,.08) 48%,rgba(0,0,0,0) 72%) no-repeat,var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(108px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(108px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
 h1,h2,h3,p,ul,ol,dl{margin:0}
 button,input,select{font:inherit;color:inherit}
@@ -46,60 +48,52 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .mut{color:var(--mut)}.nw{white-space:nowrap}[hidden]{display:none!important}
 a{color:var(--blue)}
-@keyframes alev{0%,100%{transform:translateY(0) scale(1) rotate(-2deg)}50%{transform:translateY(-4px) scale(1.07) rotate(2deg)}}
+.num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* top bar */
 .top{padding-top:env(safe-area-inset-top,0px)}
-.topin{display:flex;align-items:center;gap:10px;min-height:68px}
-.logo{flex:none;font-size:30px;line-height:1;filter:drop-shadow(0 0 12px rgba(255,122,26,.8))}
-.ttl{font:700 24px/1.05 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.01em}
+.topin{display:flex;align-items:center;gap:12px;min-height:68px}
+.logo{width:40px;height:40px;flex:none;border-radius:12px;box-shadow:var(--shadow)}
+.ttl{font-size:21px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
 .per{margin-top:2px;font-size:14px;color:var(--mut)}
 .tr{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
 .sync{display:none;align-items:center;gap:6px;padding:0 10px;min-height:32px;border-radius:999px;background:var(--rsoft);color:var(--red);font-size:13px;font-weight:600;white-space:nowrap}
 .sync[data-s=err]{display:flex}
 .sync i{width:8px;height:8px;border-radius:50%;background:currentColor}
-.hb{width:44px;height:44px;border:1px solid var(--edge);border-radius:50%;background:var(--cardt);color:var(--ink);font-weight:700;font-size:19px;line-height:1;display:grid;place-items:center}
+.hb{width:44px;height:44px;border:0;border-radius:50%;background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-weight:700;font-size:19px;line-height:1;display:grid;place-items:center}
 
 /* cards */
-.card{margin-top:12px;padding:18px;border:1px solid var(--edge);border-radius:22px;background:var(--cardt)}
+.card{margin-top:12px;padding:18px;border-radius:22px;background:var(--card);box-shadow:var(--shadow)}
 .chd{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .ct,.h2{font-size:17px;font-weight:600;line-height:1.3;text-wrap:balance}
 .lab{font-size:14px;color:var(--mut)}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.ban{margin-top:6px;padding:12px 14px;border:1px solid rgba(255,197,61,.3);border-radius:16px;background:var(--asoft);font-size:15px}
+.ban{margin-top:6px;padding:12px 14px;border-radius:16px;background:var(--asoft);font-size:15px}
 .isbad .dep{display:none!important}
 
-/* tonight: the flame grows with the status */
-.hc{padding:14px 18px 16px;text-align:center;--glow:rgba(255,122,26,.34);--sts:var(--bsoft);--stb:rgba(255,138,42,.4);--stt:#ffd9b3;--ste:"⏳";background:radial-gradient(120% 75% at 50% 0%,var(--glow) 0%,rgba(0,0,0,0) 62%),var(--cardt)}
-.hc[data-s=ok]{--sts:var(--gsoft);--stb:rgba(79,217,131,.38);--stt:#c9f7da;--ste:"✅"}
-.hc[data-s=done]{--glow:rgba(79,217,131,.22);--sts:var(--gsoft);--stb:rgba(79,217,131,.38);--stt:#c9f7da;--ste:"🏁"}
-.hc[data-s=warn],.hc[data-s=bad]{--glow:rgba(255,176,40,.36);--sts:var(--asoft);--stb:rgba(255,197,61,.42);--stt:#ffe7a8;--ste:"⚠️"}
-.hc[data-s=bad]{--ste:"⚙️"}
-.hc[data-s=over],.hc[data-s=lost]{--glow:rgba(255,52,28,.48);--sts:var(--rsoft);--stb:rgba(255,90,74,.5);--stt:#ffd3cc;--ste:"🚨";border-color:rgba(255,90,70,.38)}
-.hc[data-s=load]{--glow:rgba(255,122,26,.18);--sts:rgba(255,255,255,.06);--stb:rgba(255,255,255,.14);--stt:var(--mut)}
-.flame{display:block;height:86px;font-size:74px;line-height:86px;filter:drop-shadow(0 0 22px rgba(255,122,26,.85))}
-.flame::before{content:"🔥";display:inline-block;transform-origin:50% 90%;animation:alev 1.8s ease-in-out infinite}
-.hc[data-s=warn] .flame::before,.hc[data-s=bad] .flame::before{content:"🔥🔥";font-size:66px;letter-spacing:-8px;animation-duration:1.4s}
-.hc[data-s=over] .flame,.hc[data-s=lost] .flame{filter:drop-shadow(0 0 26px rgba(255,52,24,.95))}
-.hc[data-s=over] .flame::before,.hc[data-s=lost] .flame::before{content:"🔥🔥🔥";font-size:60px;letter-spacing:-10px;animation-duration:1.1s}
-.hc[data-s=load] .flame{opacity:.6}
-.pill{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:6px 14px;border:1px solid var(--stb);border-radius:999px;background:var(--sts);color:var(--stt);font-weight:600;font-size:15px;line-height:1.3}
-.pill::before{content:var(--ste)}
-.pill b{display:none}
-.hl{margin-top:12px;font-size:15px;color:var(--mut)}
-.hero{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:2px}
-.hero strong{font:700 clamp(56px,18vw,76px)/1.02 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff2c6 0%,#ffb52e 55%,#ff5c1f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hc[data-s=over] .hero strong,.hc[data-s=lost] .hero strong{background-image:linear-gradient(180deg,#ffe2b4 0%,#ff7a2e 55%,#ff2e1f 100%)}
-.hero span{font-size:22px;font-weight:600;color:#ffcf9a}
-.verdict{margin-top:8px;font-size:16px;font-weight:500;line-height:1.4;text-wrap:pretty}
-.hcap{margin-top:4px;font-size:14px;line-height:1.45;color:var(--mut);text-wrap:pretty}
-.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;margin-top:16px;border:0;border-radius:18px;background:var(--fire);color:var(--onblue);font-weight:700;font-size:19px;box-shadow:0 14px 30px -12px rgba(255,92,31,.85),inset 0 1px 0 rgba(255,255,255,.4)}
-.cta::before{content:"🔥"}
+/* tonight */
+.hc{position:relative;overflow:hidden;padding:18px 18px 16px;--st:var(--blue);--sts:var(--bsoft)}
+.hc[data-s=ok],.hc[data-s=done]{--st:var(--green);--sts:var(--gsoft)}
+.hc[data-s=warn],.hc[data-s=bad]{--st:var(--amber);--sts:var(--asoft)}
+.hc[data-s=over],.hc[data-s=lost]{--st:var(--red);--sts:var(--rsoft)}
+.hc[data-s=load]{--st:var(--mut);--sts:var(--soft)}
+.hc::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--st)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:999px;background:var(--sts);font-weight:600;font-size:15px}
+.pill b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--st);color:var(--card)}
+.pill b svg{width:16px;height:16px}
+.hl{margin-top:14px;font-size:15px;font-weight:500;color:var(--mut)}
+.hero{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin-top:2px}
+.hero strong{font:700 clamp(46px,14.2vw,66px)/1.02 Barlow,sans-serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.hero span{font-size:22px;font-weight:600;color:var(--mut)}
+.verdict{margin-top:10px;font-size:17px;font-weight:500;line-height:1.4;text-wrap:pretty}
+.hcap{margin-top:4px;font-size:15px;line-height:1.45;color:var(--mut);text-wrap:pretty}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:16px;border:0;border-radius:16px;background:var(--blue);color:var(--onblue);font-weight:700;font-size:18px;box-shadow:0 10px 22px -12px var(--blue)}
+.cta svg{width:22px;height:22px}
 .cta:active{transform:translateY(1px)}
-.meter{margin-top:12px;padding:12px;border:1px solid rgba(255,170,100,.12);border-radius:16px;background:rgba(0,0,0,.28);text-align:left}
+.meter{margin-top:12px;padding:12px;border-radius:16px;background:var(--soft)}
 .drums{display:flex;align-items:center;gap:2px;cursor:pointer}
-.drum{position:relative;flex:none;width:clamp(19px,6.9vw,32px);height:clamp(28px,10vw,46px);background:#0b0706;border-radius:5px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.drum{position:relative;flex:none;width:clamp(19px,6.9vw,32px);height:clamp(28px,10vw,46px);background:#121720;border-radius:5px;overflow:hidden}
 .drum+.drum{margin-left:1px}
 .drum::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),transparent 32%,transparent 68%,rgba(0,0,0,.55));pointer-events:none}
 .drum.r{background:#c42830}
@@ -114,45 +108,29 @@ a{color:var(--blue)}
 #mlab{font-weight:600;color:var(--ink)}
 #mlab::after{content:" · ";font-weight:400;color:var(--mut)}
 #mtime.old{color:var(--amber);font-weight:600}
-.mfix{flex:none;min-height:38px;padding:0 14px;border:1px solid var(--edge);border-radius:12px;background:rgba(255,255,255,.07);color:var(--blue);font-size:15px;font-weight:600}
+.mfix{flex:none;min-height:38px;padding:0 14px;border:0;border-radius:12px;background:var(--card);color:var(--blue);font-size:15px;font-weight:600;box-shadow:var(--shadow)}
 
-/* limit: the bar burns up to where you are */
+/* limit and bill */
 .big2{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-top:4px}
 .big2 strong{font:700 clamp(34px,10vw,44px)/1.08 Barlow,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .big2 span{font-size:16px;font-weight:500;color:var(--mut)}
 .big2 .bad{color:var(--red);font-weight:600}
-#udays::before{content:"📅 "}
-#fh::before{content:"💸 "}
-.bar{position:relative;height:14px;margin:24px 0 10px;border-radius:7px;background:rgba(255,255,255,.09)}
-.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,#ffd04a,#ff6a1f);box-shadow:0 0 14px rgba(255,120,30,.7);transition:width .5s}
-.bar[data-s=warn] i{background:linear-gradient(90deg,#ffe08a,#ffae1f);box-shadow:0 0 14px rgba(255,176,40,.7)}
-.bar[data-s=over] i,.bar[data-s=lost] i{background:linear-gradient(90deg,#ff9a3c,#ff2e1f);box-shadow:0 0 16px rgba(255,52,24,.85)}
-.bar i::after{content:"🔥";position:absolute;right:0;top:50%;font-size:24px;line-height:1;transform:translate(50%,-72%);filter:drop-shadow(0 0 6px rgba(255,120,30,.8))}
+.bar{position:relative;height:14px;margin:14px 0 8px;border-radius:7px;background:var(--ghost)}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--blue);transition:width .5s}
+.bar[data-s=warn] i{background:var(--amber)}.bar[data-s=over] i,.bar[data-s=lost] i{background:var(--red)}
 .bar u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
 .tk{display:inline-block;width:3px;height:14px;margin-right:7px;border-radius:2px;background:var(--ink);vertical-align:-2px}
 .figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .figs.one{grid-template-columns:minmax(0,1fr)}
-.figs>div{padding:12px 14px;border:1px solid rgba(255,170,100,.10);border-radius:16px;background:rgba(0,0,0,.22)}
+.figs>div{padding:12px 14px;border-radius:16px;background:var(--soft)}
 .fv{margin-top:2px;font-size:clamp(21px,6.2vw,25px);font-weight:700;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
 .fs{font-size:14px;color:var(--mut)}
 .fs.bad{color:var(--red);font-weight:600}
 .fv.bad{color:var(--red)}
-.cliff{margin-top:12px;padding:12px 14px;border:1px solid rgba(255,197,61,.26);border-radius:16px;background:var(--asoft);font-size:15px;line-height:1.45}
-
-/* this week's flames */
-.flr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-items:end;margin:14px 0 0;padding:0;list-style:none;text-align:center}
-.flc{display:flex;flex-direction:column;align-items:center;gap:3px}
-.flm{line-height:1;filter:drop-shadow(0 0 8px rgba(255,120,30,.75))}
-.flc.over .flm{filter:drop-shadow(0 0 10px rgba(255,52,24,1))}
-.flo{display:block;width:22px;height:22px;border:1.5px dashed rgba(255,190,120,.6);border-radius:50%}
-.flv{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
-.flc.plan .flv{font-weight:500;color:var(--mut)}
-.flc.over .flv{color:var(--red)}
-.fln{font-size:12px;color:var(--mut)}
-.flc.now .fln{color:var(--blue);font-weight:700}
+.cliff{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--asoft);font-size:15px;line-height:1.45}
 
 /* chart */
-.read{min-height:44px;margin-top:2px;font-size:15px}
+.read{min-height:44px;margin-top:6px;font-size:15px}
 .fig{position:relative;height:210px;margin-top:4px;touch-action:pan-y;cursor:crosshair;border-radius:10px}
 .fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .fig text{font:13px Barlow,sans-serif;fill:var(--mut);font-variant-numeric:tabular-nums}
@@ -174,7 +152,8 @@ th{font-weight:600;color:var(--mut)}
 .fold>summary::-webkit-details-marker{display:none}
 .fold>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 4px auto;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s}
 .fold[open]>summary::after{margin-bottom:-4px;transform:rotate(-135deg)}
-.fi{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:13px;background:var(--bsoft);font-size:21px;line-height:1}
+.fi{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:var(--bsoft);color:var(--blue)}
+.fi svg{width:22px;height:22px}
 .sw{display:flex;flex-direction:column}
 .fk{font-size:13px;font-weight:600;color:var(--mut)}
 .ft{font-size:16px;font-weight:600;line-height:1.3;text-wrap:balance}
@@ -186,7 +165,7 @@ th{font-weight:600;color:var(--mut)}
 .sl input{width:100%;height:44px;margin:0;accent-color:var(--blue)}
 .ck{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;font-weight:500;cursor:pointer}
 .ck input{width:22px;height:22px;margin:0;accent-color:var(--blue)}
-.wres{margin-top:12px;padding:14px;border-radius:16px;background:rgba(0,0,0,.25)}
+.wres{margin-top:12px;padding:14px;border-radius:16px;background:var(--soft)}
 .wres .v{font-size:26px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
 .wres .ok{color:var(--green);font-weight:600}.wres .bad{color:var(--red);font-weight:600}
 .wxg{margin-top:10px}
@@ -199,8 +178,8 @@ th{font-weight:600;color:var(--mut)}
 .nt .btns{margin-top:12px}
 
 /* finish setup card */
-.kurc{background:var(--bsoft)}
-.kurc .kstep{margin-top:10px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.3)}
+.kurc{background:var(--bsoft);box-shadow:none}
+.kurc .kstep{margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--card)}
 .kurc .kstep p{margin-top:2px}
 .kurc .kstep .btns{margin-top:10px}
 .kurc .kstep.done b::after{content:" ✓";color:var(--green)}
@@ -208,7 +187,7 @@ th{font-weight:600;color:var(--mut)}
 
 /* page titles, lists */
 .vh{padding:6px 2px 2px}
-.vh h2{font:700 32px/1.1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.005em}
+.vh h2{font-size:28px;font-weight:700;line-height:1.15;letter-spacing:-.015em}
 .vh p{margin-top:4px}
 .vh .row{align-items:center}
 .lc{padding:6px 8px 6px 16px}
@@ -228,18 +207,18 @@ th{font-weight:600;color:var(--mut)}
 .ib{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--mut)}
 .ib:hover,.ib:active{background:var(--soft);color:var(--red)}
 .ib svg{width:22px;height:22px}
-.sm{min-height:40px;padding:0 14px;border:1px solid var(--edge);border-radius:12px;background:rgba(255,255,255,.06);font-size:15px;font-weight:600}
+.sm{min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:15px;font-weight:600}
 .gh{margin:26px 4px 0;font-size:15px;font-weight:600;color:var(--mut)}
 .lc .hint{padding:4px 8px 12px 0}
 
 /* tasks */
 .ysum{font-size:17px;font-weight:600}
-.prog{height:10px;margin-top:10px;border-radius:5px;background:rgba(255,255,255,.09);overflow:hidden}
-.prog i{display:block;width:0;height:100%;border-radius:5px;background:linear-gradient(90deg,#ffd04a,#ff6a1f);transition:width .4s}
-.tasks{display:flex;flex-direction:column;gap:1px;margin-top:10px;border:1px solid var(--edge);border-radius:22px;background:var(--line);overflow:hidden}
+.prog{height:10px;margin-top:10px;border-radius:5px;background:var(--ghost);overflow:hidden}
+.prog i{display:block;width:0;height:100%;border-radius:5px;background:var(--green);transition:width .4s}
+.tasks{display:flex;flex-direction:column;gap:1px;margin-top:10px;border-radius:22px;background:var(--line);box-shadow:var(--shadow);overflow:hidden}
 .task{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px;align-items:start;padding:12px 16px 12px 6px;background:var(--card)}
-.task input{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin:8px 10px;border:2px solid var(--mut);border-radius:9px;background:transparent;cursor:pointer}
-.task input:checked{border-color:var(--green);background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d0a03' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/18px no-repeat}
+.task input{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin:8px 10px;border:2px solid var(--mut);border-radius:9px;background:var(--card);cursor:pointer}
+.task input:checked{border-color:var(--green);background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/18px no-repeat}
 .task label{padding-top:8px;cursor:pointer}
 .task b{display:block;font-weight:600}
 .task span{display:block;margin-top:2px;font-size:15px;color:var(--mut)}
@@ -250,28 +229,28 @@ th{font-weight:600;color:var(--mut)}
 .fld{display:grid;gap:6px;margin-top:16px}
 .fld:first-child{margin-top:0}
 .fld label{font-weight:600}
-.fld input,.fld select{width:100%;min-height:50px;padding:10px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:14px;background:rgba(0,0,0,.3);color:var(--ink)}
+.fld input,.fld select{width:100%;min-height:50px;padding:10px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
 .fld input:focus,.fld select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--ghost)}
 .fld input[type=date],.fld input[type=time],.fld input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
 .hint{font-size:14px;color:var(--mut)}
 .gl{font-size:17px;font-weight:600!important}
 .fsep{height:1px;margin:18px 0;background:var(--line)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.btn{min-height:50px;padding:0 18px;border:1px solid var(--edge);border-radius:14px;background:rgba(255,255,255,.06);font-size:16px;font-weight:600}
-.btn.pri{border-color:transparent;background:var(--fire);color:var(--onblue);box-shadow:0 10px 24px -14px rgba(255,92,31,.9)}
-.btn.dan{border-color:var(--red);background:var(--red);color:#1d0a03}
+.btn{min-height:50px;padding:0 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-size:16px;font-weight:600}
+.btn.pri{border-color:var(--blue);background:var(--blue);color:var(--onblue)}
+.btn.dan{border-color:var(--red);background:var(--red);color:#fff}
 .btn.wide{width:100%}
 a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
 .err{color:var(--red);font-weight:500}
 .err:empty{display:none}
 .kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px}
 .kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.store{padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.25);font-size:15px}
+.store{padding:12px 14px;border-radius:16px;background:var(--soft);font-size:15px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .seg label{position:relative;cursor:pointer}
 .seg input{position:absolute;width:1px;height:1px;opacity:0}
-.seg span{display:flex;flex-direction:column;gap:2px;height:100%;min-height:66px;padding:10px 12px;border:1.5px solid var(--line);border-radius:16px;background:rgba(0,0,0,.22)}
+.seg span{display:flex;flex-direction:column;gap:2px;height:100%;min-height:66px;padding:10px 12px;border:1.5px solid var(--line);border-radius:16px;background:var(--card)}
 .seg b{font-weight:600}
 .seg small{font-size:13px;line-height:1.3;color:var(--mut)}
 .seg input:checked+span{border-color:var(--blue);background:var(--bsoft);box-shadow:inset 0 0 0 1px var(--blue)}
@@ -291,7 +270,7 @@ details.adv{margin-top:18px;padding-top:4px;border-top:1px solid var(--line)}
 .ilt{color:var(--ink);font-weight:600}
 #bdlg .kdet{margin-top:12px}
 .kdet .how2{font-size:15px}
-.ilb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:10px 14px;font-size:16px;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:rgba(0,0,0,.3);color:var(--ink);cursor:pointer}
+.ilb{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:10px 14px;font-size:16px;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer}
 .ilb::after{content:"";flex:none;width:8px;height:8px;margin-right:6px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(-45deg)}
 .ilb.ph .ilbn{color:var(--mut)}
 
@@ -299,49 +278,50 @@ details.adv{margin-top:18px;padding-top:4px;border-top:1px solid var(--line)}
 body.setup{padding-bottom:28px}
 body.setup .top,body.setup .tabs{display:none}
 .kur{padding-top:calc(24px + env(safe-area-inset-top,0px))}
-.kfl{display:block;font-size:64px;line-height:1;filter:drop-shadow(0 0 22px rgba(255,122,26,.85))}
-.khead h2{margin-top:12px;font:700 44px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.005em}
+.khead svg{display:block;width:56px;height:56px;border-radius:16px;box-shadow:var(--shadow)}
+.khead h2{margin-top:14px;font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.02em}
 .khead p{margin-top:8px;font-size:17px;color:var(--mut)}
 .kst{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
-.kn{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--fire);color:var(--onblue);font-weight:700}
+.kn{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--bsoft);color:var(--blue);font-weight:700}
 .klab{display:block;font-size:17px;font-weight:600;line-height:34px}
 .kst .fld:first-of-type{margin-top:6px}
 .kst .hint{margin-top:6px}
-.kgo{margin-top:16px;min-height:58px;font-size:19px}
+.kgo{margin-top:16px;min-height:56px;font-size:18px}
 .kfoot{margin-top:18px;padding:0 4px}
 
 /* tab bar */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bar);border-top:1px solid rgba(255,170,100,.14);padding-bottom:env(safe-area-inset-bottom,0px)}
-@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.tabs{background:rgba(22,11,7,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){.tabs{background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px)}}
 .tabs .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;max-width:560px;margin:0 auto;padding:0 4px}
 .tab,.add{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-height:64px;padding:6px 0 9px;border:0;background:none;font-size:12.5px;font-weight:600;color:var(--mut)}
-.ti{display:grid;place-items:center;width:54px;height:30px;border-radius:15px;font-size:20px;line-height:1;filter:grayscale(.7) opacity(.7);transition:background .2s}
+.ti{display:grid;place-items:center;width:54px;height:30px;border-radius:15px;transition:background .2s}
+.tab svg{width:23px;height:23px}
 .tab[aria-current=page]{color:var(--blue)}
-.tab[aria-current=page] .ti{background:var(--bsoft);filter:none}
-.add{color:var(--ink);font-weight:700}
-.ac{display:grid;place-items:center;width:58px;height:58px;margin-top:-26px;border-radius:50%;background:var(--fire);font-size:28px;line-height:1;box-shadow:0 0 0 5px var(--bar),0 12px 26px -8px rgba(255,92,31,.9)}
+.tab[aria-current=page] .ti{background:var(--bsoft)}
+.add{color:var(--blue);font-weight:700}
+.ac{display:grid;place-items:center;width:58px;height:58px;margin-top:-26px;border-radius:50%;background:var(--fab);color:var(--onblue);box-shadow:0 0 0 5px var(--card),0 12px 22px -8px var(--fab)}
+.ac svg{width:28px;height:28px}
 .add:active .ac{transform:scale(.96)}
 
 /* dialogs */
-dialog{width:calc(100% - 24px);max-width:520px;margin:12px auto auto;padding:20px;border:1px solid var(--edge);border-radius:24px;background:var(--card);color:var(--ink);box-shadow:0 24px 60px -12px rgba(0,0,0,.7)}
+dialog{width:calc(100% - 24px);max-width:520px;margin:12px auto auto;padding:20px;border:0;border-radius:24px;background:var(--card);color:var(--ink);box-shadow:0 24px 60px -12px rgba(0,0,0,.45)}
 dialog[open]{animation:pop .18s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.985)}}
 dialog.mid{margin:auto}
-dialog::backdrop{background:rgba(5,2,1,.7)}
-dialog h2{font:700 26px/1.1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.005em}
-#dh::before{content:"🔥 "}
+dialog::backdrop{background:rgba(8,12,20,.55)}
+dialog h2{font-size:22px;font-weight:700;line-height:1.2}
 .me{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;color:var(--mut)}
 .me:empty{display:none}
-.big{display:flex;align-items:center;gap:8px;margin-top:14px;padding:4px 16px;border:2px solid var(--line);border-radius:18px;background:rgba(0,0,0,.35)}
-.big:focus-within{border-color:#ff8a3d;box-shadow:0 0 0 4px rgba(255,138,61,.2),0 0 28px rgba(255,110,30,.3)}
-.big input{flex:1;width:100%;padding:8px 0;border:0;outline:none;background:transparent;font:700 44px/1.2 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.03em}
-.big span{font-size:20px;font-weight:600;color:#ffcf9a}
+.big{display:flex;align-items:center;gap:8px;margin-top:14px;padding:4px 16px;border:2px solid var(--line);border-radius:18px;background:var(--bg)}
+.big:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--ghost)}
+.big input{flex:1;width:100%;padding:8px 0;border:0;outline:none;background:transparent;font:600 40px/1.2 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.03em}
+.big span{font-size:20px;font-weight:600;color:var(--mut)}
 .mini{display:inline-flex;align-items:flex-end;gap:2px;margin-left:4px;vertical-align:middle}
-.mini i{padding:4px 3px;border-radius:3px;background:#0b0706;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:#fff;font:600 15px/1 "Barlow Condensed",Barlow,sans-serif;font-style:normal}
-.mini i.r{background:#c42830;box-shadow:none}
+.mini i{padding:4px 3px;border-radius:3px;background:#121720;color:#fff;font:600 15px/1 "Barlow Condensed",Barlow,sans-serif;font-style:normal}
+.mini i.r{background:#c42830}
 .when{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
 .lnk{min-height:44px;padding:0 4px;border:0;background:none;color:var(--blue);font-weight:600}
-#a-t{width:100%;min-height:50px;padding:10px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:14px;background:rgba(0,0,0,.3);color:var(--ink)}
+#a-t{width:100%;min-height:50px;padding:10px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg)}
 .prev{min-height:50px;margin-top:10px;font-size:15px}
 .prev.err{color:var(--red)}
 .acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px;margin-top:16px}
@@ -351,10 +331,10 @@ dialog h2{font:700 26px/1.1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:
 #ildlg[open]{display:flex;flex-direction:column}
 .ilhd{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
 .iltop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-right:-8px}
-#il-q{width:100%;min-height:48px;margin-top:8px;padding:10px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:14px;background:rgba(0,0,0,.3);color:var(--ink)}
+#il-q{width:100%;min-height:48px;margin-top:8px;padding:10px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
 #il-q:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--ghost)}
 .ilso{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.ilso button{min-height:38px;padding:0 14px;border:1.5px solid var(--line);border-radius:19px;background:rgba(0,0,0,.22);color:var(--ink);font-size:14px;font-weight:600}
+.ilso button{min-height:38px;padding:0 14px;border:1.5px solid var(--line);border-radius:19px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600}
 .ilso button[aria-pressed=true]{border-color:var(--blue);background:var(--bsoft)}
 .ilnt{margin-top:8px;font-size:13px;line-height:1.35;color:var(--mut)}
 .ilsc{position:relative;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 8px 16px}
@@ -367,7 +347,7 @@ dialog h2{font:700 26px/1.1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:
 .ilr.cur{border-radius:12px;border-bottom-color:transparent;background:var(--bsoft)}
 .ilr.cur .ild{color:var(--blue)}
 #il-0{padding:16px 10px}
-.toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);min-height:46px;padding:8px 8px 8px 16px;border-radius:14px;background:var(--ink);color:var(--onblue);font-weight:500;opacity:0;transform:translate(-50%,12px);transition:.25s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);min-height:46px;padding:8px 8px 8px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:500;opacity:0;transform:translate(-50%,12px);transition:.25s;pointer-events:none}
 body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .tact{min-height:36px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:inherit;font-weight:700;text-decoration:underline;pointer-events:auto}
@@ -377,7 +357,7 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 
 <header class="top">
  <div class="wrap topin">
-  <span class="logo" aria-hidden="true">🔥</span>
+  <svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2563eb"/><path d="M18 5.5c1.7 4.6 7.4 7.2 7.4 13.9a7.4 7.4 0 0 1-14.8 0c0-3.3 1.6-5.4 3.4-7.3.5 2.3 1.7 3.8 3.3 4.4-.6-3.9-.6-7.5.7-11z" fill="#fff"/><path d="M18 17c1 2.1 3.5 3.3 3.5 6.2a3.5 3.5 0 0 1-7 0c0-1.7.9-2.8 1.7-3.6.3 1 .8 1.7 1.5 2-.1-1.7 0-3.2.3-4.6z" fill="#9cc5ff"/></svg>
   <div><h1 class="ttl">Gaz Takip</h1><p class="per" id="per"></p></div>
   <div class="tr"><div class="sync" id="sync" data-s="load" role="status"><i></i><span id="syncT">Bu telefonda</span></div><button class="hb" id="helpB" type="button" aria-label="Nasıl kullanılır?">?</button></div>
  </div>
@@ -393,7 +373,6 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
  </section>
 
  <section class="card hc" id="bandMain" data-s="load" aria-labelledby="bigL">
-  <span class="flame" aria-hidden="true"></span>
   <div class="pill" id="pill" data-s="load"><b id="pillI" aria-hidden="true"></b><span id="pillT">Yükleniyor</span></div>
   <p class="hl" id="bigL"></p>
   <div class="hero"><strong id="big">…</strong><span id="bigU">m³</span></div>
@@ -424,23 +403,8 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   <p class="cliff" id="cliff"></p>
  </section>
 
- <section class="card dep" id="fl" aria-labelledby="flh" hidden>
-  <div class="chd"><h2 class="ct" id="flh">Bu hafta</h2><p class="lab nw" id="fls"></p></div>
-  <ul class="flr" id="flr" aria-label="Son günlerin kullanımı"></ul>
-  <p class="note">Alev ne kadar büyükse o gün o kadar çok yaktın; kırmızı parlayan gün planın üstünde.</p>
- </section>
-
- <h2 class="more-h">Ayrıntılar</h2>
- <details class="card fold nt" id="nt" aria-labelledby="nth" hidden>
-  <summary><span class="fi" aria-hidden="true">💡</span><span class="sw"><span class="fk">Sıradaki görev</span><span class="ft" id="nth" role="heading" aria-level="3"></span></span></summary>
-  <div class="fb">
-   <p class="mut" id="ntd"></p>
-   <div class="btns"><button class="btn pri" id="ntDone" type="button">Yaptım</button><button class="btn" id="ntGo" type="button">Tüm görevler</button></div>
-  </div>
- </details>
- <details class="card fold dep" id="chf" aria-labelledby="ch">
-  <summary><span class="fi" aria-hidden="true">📈</span><span class="sw"><span class="fk">Grafik</span><span class="ft" id="ch" role="heading" aria-level="3">Günlük kullanım ve plan</span></span></summary>
-  <div class="fb">
+ <section class="card dep" aria-labelledby="ch">
+  <div class="chd"><h2 class="ct" id="ch">Günlük kullanım ve plan</h2></div>
   <p class="read" id="read" aria-live="polite"></p>
   <div class="fig" id="fig" tabindex="0" role="img" aria-label="Günlük kullanım ve plan grafiği. Bir güne dokun ya da ok tuşlarıyla gez."><svg id="svg" aria-hidden="true"></svg></div>
   <div class="leg"><span><i style="background:var(--blue)"></i>Kullanım (m³)</span><span><i style="background:var(--red)"></i>Planı aşan kısım</span><span><i style="background:var(--ghost)"></i>Plan (hava dahil)</span></div>
@@ -448,10 +412,18 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
    <p class="note" style="margin-top:0">Bir güne dokun, o günün rakamları üstte yazar. Okumalar arasındaki kullanım günlere hava sıcaklığına göre paylaştırılır; her akşam aynı saatte okursan çubuklar gerçek günlük kullanımı gösterir.</p>
    <div class="tw" style="margin-top:8px"><table><thead><tr><th>Gün</th><th>Kullanım</th><th>Plan</th><th>Fark</th></tr></thead><tbody id="tb"></tbody></table></div>
   </details>
+ </section>
+
+ <h2 class="more-h">Ayrıntılar</h2>
+ <details class="card fold nt" id="nt" aria-labelledby="nth" hidden>
+  <summary><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></span><span class="sw"><span class="fk">Sıradaki görev</span><span class="ft" id="nth" role="heading" aria-level="3"></span></span></summary>
+  <div class="fb">
+   <p class="mut" id="ntd"></p>
+   <div class="btns"><button class="btn pri" id="ntDone" type="button">Yaptım</button><button class="btn" id="ntGo" type="button">Tüm görevler</button></div>
   </div>
  </details>
  <details class="card fold dep" id="wk" aria-labelledby="wkh" hidden>
-  <summary><span class="fi" aria-hidden="true">📊</span><span class="sw"><span class="fk">Haftalık özet</span><span class="ft" id="wkh" role="heading" aria-level="3">Son 7 gün</span></span></summary>
+  <summary><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20v-8M10 20V6M15 20v-5M20 20V9"/></svg></span><span class="sw"><span class="fk">Haftalık özet</span><span class="ft" id="wkh" role="heading" aria-level="3">Son 7 gün</span></span></summary>
   <div class="fb">
    <div class="figs">
     <div><p class="lab" id="w1l">Son 7 gün</p><p class="fv" id="w1">–</p><p class="fs" id="w1s"></p></div>
@@ -462,7 +434,7 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   </div>
  </details>
  <details class="card fold dep" id="wx" aria-labelledby="wh" hidden>
-  <summary><span class="fi" aria-hidden="true">🌡️</span><span class="sw"><span class="fk">Hava durumu</span><span class="ft" id="wh" role="heading" aria-level="3">Önümüzdeki günlerin planı</span></span></summary>
+  <summary><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.8V5.5a2 2 0 1 1 4 0v8.3a4 4 0 1 1-4 0z"/><path d="M12 17v-4.5"/></svg></span><span class="sw"><span class="fk">Hava durumu</span><span class="ft" id="wh" role="heading" aria-level="3">Önümüzdeki günlerin planı</span></span></summary>
   <div class="fb">
    <p id="wxp"></p>
    <div class="wxg" id="wxg"></div>
@@ -470,7 +442,7 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   </div>
  </details>
  <details class="card fold dep" id="wi" aria-labelledby="wih">
-  <summary><span class="fi" aria-hidden="true">🤔</span><span class="sw"><span class="fk">Tasarruf hesabı</span><span class="ft" id="wih" role="heading" aria-level="3">Ya şunu yaparsam?</span></span></summary>
+  <summary><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg></span><span class="sw"><span class="fk">Tasarruf hesabı</span><span class="ft" id="wih" role="heading" aria-level="3">Ya şunu yaparsam?</span></span></summary>
   <div class="fb">
    <p class="mut">Bundan sonrası için dene; dönem sonu ve fatura hemen değişir.</p>
    <div class="sl"><label for="wi-t"><span id="wi-tl">Ev sıcaklığını düşür</span><b id="wi-tv">1°C</b></label><input type="range" id="wi-t" min="0" max="3" step="0.5" value="1"></div>
@@ -481,7 +453,7 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   </div>
  </details>
  <details class="card fold dep" id="ly" aria-labelledby="lyh" hidden>
-  <summary><span class="fi" aria-hidden="true">📆</span><span class="sw"><span class="fk">Geçen yıl</span><span class="ft" id="lyh" role="heading" aria-level="3">Geçen yılla karşılaştırma</span></span></summary>
+  <summary><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4h4"/><path d="M12 8v4.2l3 1.8"/></svg></span><span class="sw"><span class="fk">Geçen yıl</span><span class="ft" id="lyh" role="heading" aria-level="3">Geçen yılla karşılaştırma</span></span></summary>
   <div class="fb">
    <p id="lyp"></p>
    <p class="note" id="lyn"></p>
@@ -613,7 +585,7 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 <main id="v-kur" class="view" hidden>
 <div class="wrap kur">
  <div class="khead">
-  <span class="kfl" aria-hidden="true">🔥</span>
+  <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2563eb"/><path d="M18 5.5c1.7 4.6 7.4 7.2 7.4 13.9a7.4 7.4 0 0 1-14.8 0c0-3.3 1.6-5.4 3.4-7.3.5 2.3 1.7 3.8 3.3 4.4-.6-3.9-.6-7.5.7-11z" fill="#fff"/><path d="M18 17c1 2.1 3.5 3.3 3.5 6.2a3.5 3.5 0 0 1-7 0c0-1.7.9-2.8 1.7-3.6.3 1 .8 1.7 1.5 2-.1-1.7 0-3.2.3-4.6z" fill="#9cc5ff"/></svg>
   <h2>Gaz Takip</h2>
   <p>Doğalgaz sayacını her akşam oku. Uygulama, kademe limitini aşmaman için bir sonraki okumada sayacın en fazla kaç olabileceğini söyler.</p>
  </div>
@@ -642,11 +614,11 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 </main>
 
 <nav class="tabs" aria-label="Bölümler"><div class="in">
- <button class="tab" type="button" data-v="takip" aria-current="page"><span class="ti" aria-hidden="true">🏠</span>Özet</button>
- <button class="tab" type="button" data-v="gecmis"><span class="ti" aria-hidden="true">📜</span>Geçmiş</button>
- <button class="add" type="button" id="addB" aria-label="Sayaç okuması ekle"><span class="ac" aria-hidden="true">🔥</span>Oku</button>
- <button class="tab" type="button" data-v="gorev"><span class="ti" aria-hidden="true">✅</span>Görevler</button>
- <button class="tab" type="button" data-v="ayar"><span class="ti" aria-hidden="true">⚙️</span>Ayarlar</button>
+ <button class="tab" type="button" data-v="takip" aria-current="page"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 17a8 8 0 1 1 15 0"/><path d="M12 15.5l3.6-4.6"/><circle cx="12" cy="15.8" r="1.4" fill="currentColor"/></svg></span>Özet</button>
+ <button class="tab" type="button" data-v="gecmis"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg></span>Geçmiş</button>
+ <button class="add" type="button" id="addB" aria-label="Sayaç okuması ekle"><span class="ac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Oku</button>
+ <button class="tab" type="button" data-v="gorev"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></span>Görevler</button>
+ <button class="tab" type="button" data-v="ayar"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17.4 7H20M4 17h2.6M11.4 17H20"/><circle cx="15.2" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></span>Ayarlar</button>
 </div></nav>
 
 <dialog id="dlg" aria-labelledby="dh">
@@ -691,7 +663,7 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   <li><b>Rakamları oku.</b> Siyah 5 rakam, virgül, sonra kırmızı çerçevedeki ilk 2 rakam. Üçüncü küçük çarkı yazma. <span class="mini" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i>,<i class="r">6</i><i class="r">7</i></span></li>
   <li><b>Her gün aynı saatte gir.</b> Alttaki “Oku” düğmesiyle yaz. Okuma saatin: <b id="h-rt">21:00</b>. Ayarlar’dan telefonunun takvimine hatırlatıcı ekleyebilirsin.</li>
   <li><b>Özet’teki büyük sayıya bak.</b> Sonraki okumada sayacın bu sayıyı geçmesin.</li>
-  <li><b>Alev sayısı:</b> tek alev 🔥 iyi gidiyorsun, iki alev 🔥🔥 hedefin biraz üstünde, üç alev 🔥🔥🔥 limit riski var.</li>
+  <li><b>Renkler:</b> yeşil iyi gidiyorsun, sarı hedefin biraz üstünde, kırmızı limit riski var.</li>
   <li><b>Kural şu:</b> <span id="h-rule">Bir ayın payı o ayın günlük sınırını aşarsa o ayın tamamı pahalı 2. kademeden hesaplanır.</span></li>
   <li><b>Plan hava durumuna göre.</b> Soğuk günlere daha çok, ılık günlere daha az pay ayrılır; her okumada yeniden hesaplanır.</li>
   <li><b>Fatura gelince:</b> Ayarlar’da “Yeni fatura geldi”ye bas; yeni dönem başlar.</li>
@@ -1268,34 +1240,13 @@ const renderSync = () => {
   $('store').textContent = ok ? 'Okumaların, ayarların ve görevlerin yalnızca bu telefonda saklanır; hiçbir yere gönderilmez. Uygulama internete yalnızca hava tahmini ve fiyat bilgisi için bağlanır.' : 'Bu tarayıcıda kayıt yapılamıyor (gizli sekme olabilir); sayfayı kapatınca okumalar silinir. Uygulamayı normal sekmede aç ya da ana ekrana ekle.';
 };
 
-const renderFlames = M => {
-  const sec = $('fl'), ul = $('flr');
-  if (M.bad || !M.days || !M.days.length) { sec.hidden = true; return; }
-  const now = Date.now(), today = sod(now);
-  let ti = M.days.findIndex(d => d.ds === today);
-  if (ti < 0) ti = now < M.t0 ? 0 : M.days.length - 1;
-  const list = M.days.slice(Math.max(0, ti - 6), ti + 1);
-  const mx = Math.max(1, ...list.map(d => Math.max(d.has ? d.act : 0, d.plan)));
-  ul.replaceChildren();
-  for (const d of list) {
-    const isT = d.ds === today, use = d.has && d.act > 0.05, over = use && d.full && d.act > d.plan + 0.05;
-    const li = el('li', { class: 'flc' + (isT ? ' now' : '') + (over ? ' over' : '') + (use ? '' : ' plan'), 'aria-label': (isT ? 'Bugün' : fLong.format(d.ds + 12 * H)) + ': ' + (use ? m3(d.act) + (d.full ? '' : ' (sürüyor)') + ', plan ' + m3(d.full ? d.plan : d.pc) : 'plan ' + m3(d.plan)) });
-    if (use) { const f = el('span', { class: 'flm', 'aria-hidden': 'true' }, '🔥'); f.style.fontSize = Math.round(14 + 22 * Math.min(1, d.act / mx)) + 'px'; li.append(f); }
-    else li.append(el('span', { class: 'flo', 'aria-hidden': 'true' }));
-    li.append(el('span', { class: 'flv', 'aria-hidden': 'true' }, nf(use ? d.act : d.plan, 1)), el('span', { class: 'fln', 'aria-hidden': 'true' }, isT ? 'Bugün' : fWk.format(d.ds + 12 * H)));
-    ul.append(li);
-  }
-  sec.hidden = false;
-  $('fls').textContent = isFinite(M.avg) ? 'günde ' + m3(M.avg) + (isFinite(M.planAvg) ? ' · hedef ' + nf(M.planAvg, 1) : '') : 'hedef günde ' + nf(isFinite(M.planAvg) ? M.planAvg : st.S.tg, 1) + ' m³';
-};
-
 const render = () => {
   if (!isSet(st.S)) { enterSetup(); renderSync(); return; }
   if (st.view === 'kur') leaveSetup();
   Object.assign(st.S, pricesAt(st.S, Date.now()));
   const M = build(st.S, st.R, Date.now()); st.M = M;
   $('v-takip').classList.toggle('isbad', !!M.bad);
-  renderTop(M); renderBill(M); renderFlames(M); renderWeek(M); renderWhatIf(M); renderChart(M); renderWx(M); renderLastYear(M); renderHist(M); renderTasks(); renderKV(M); renderHelp(M); renderSync(); renderExtras();
+  renderTop(M); renderBill(M); renderWeek(M); renderWhatIf(M); renderChart(M); renderWx(M); renderLastYear(M); renderHist(M); renderTasks(); renderKV(M); renderHelp(M); renderSync(); renderExtras();
   const bt = st.err || staleText();
   $('ban').hidden = !bt; $('ban').textContent = bt;
   if (st.view === 'ayar' && !st.dirty) fillForm();
