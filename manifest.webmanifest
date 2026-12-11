@@ -9,8 +9,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f3f5f9",
-  "theme_color": "#f3f5f9",
+  "background_color": "#edf1fa",
+  "theme_color": "#edf1fa",
   "categories": ["utilities", "finance"],
   "shortcuts": [
     { "name": "Sayacı oku", "short_name": "Sayacı oku", "description": "Sayaçtaki değeri hemen gir", "url": "./?oku=1", "icons": [{ "src": "icons/kisayol-oku.png", "sizes": "96x96", "type": "image/png" }] },

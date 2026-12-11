@@ -8,6 +8,7 @@ Uygulamayı gerçek bir tarayıcıda (Playwright, Chromium) sabit saat, sabit ha
     NODE_PATH=$(npm root -g) node tools/test/offline.js .                                   # çevrimdışı açılış ve kısayol
     NODE_PATH=$(npm root -g) node tools/test/install.js .                                   # ana ekrana ekleme metni ve düğmesi (bayrak, beforeinstallprompt, simgeden açılış, iPhone)
     NODE_PATH=$(npm root -g) node tools/test/kullanislilik.js .                             # fatura adımı, yedek hatırlatması, evde olmayacağım günler, hedef seçimi, büyük yazı (360 px taşma)
+    NODE_PATH=$(npm root -g) node tools/test/gorunum.js . [ekran-klasoru]                  # 3B ve Sade görünüm, renk seçimi, okuma serisi, kutlama, Ödeme Takibi bağlantısı, her görünümde 360 px
     NODE_PATH=$(npm root -g) node tools/test/store_screens.js . screenshots                 # mağaza ekran görüntüleri (824x1830)
 
 Beklenen rakamlar 10 Aralık 2026 tarihli veri/tarife.json'a göre yazıldı (Denizli farkı 3,2083; BOTAŞ 10,625 / 18 TL). Veri değiştiyse testleri o günkü dosyanın bir kopyasıyla çalıştır ya da beklenen rakamları güncelle.

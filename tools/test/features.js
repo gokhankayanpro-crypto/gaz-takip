@@ -44,7 +44,7 @@ const vis = (page, id) => page.evaluate(i => { const e = document.getElementById
     ok('yenilikler kartı görünüyor', await vis(page, 'yeni'));
     await page.screenshot({ path: shots + '/f1-yeni.png' });
     await page.click('#yeniOk'); await page.waitForTimeout(200);
-    ok('yenilikler kapanıyor', !(await vis(page, 'yeni')) && (await page.evaluate(() => localStorage.getItem('gt-yeni'))) === '5');
+    ok('yenilikler kapanıyor', !(await vis(page, 'yeni')) && (await page.evaluate(() => localStorage.getItem('gt-yeni'))) === '6');
     ok('hata yok (1)', !page.errs.length, page.errs.join(' | ')); await ctx.close(); }
 
   // 2. news after a data change
