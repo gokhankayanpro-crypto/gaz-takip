@@ -30,7 +30,7 @@ const ctxFor = async (b, port, seed, opts) => {
   page.errs = errs;
   return { ctx, page };
 };
-const seedOf = (sc, extra) => Object.assign({ 'gaz-takip-v1': JSON.stringify({ S: sc.S, R: sc.R, done: {} }), 'gt-wx': JSON.stringify(Object.assign({}, WX, { fc: NOW, ar: NOW })), 'gt-tarife': JSON.stringify({ at: NOW, d: tar }), 'gt-help': '1', 'gt-kur': '1', 'gt-yeni': '4' }, extra || {});
+const seedOf = (sc, extra) => Object.assign({ 'gaz-takip-v1': JSON.stringify({ S: sc.S, R: sc.R, done: {} }), 'gt-wx': JSON.stringify(Object.assign({}, WX, { fc: NOW, ar: NOW })), 'gt-tarife': JSON.stringify({ at: NOW, d: tar }), 'gt-help': '1', 'gt-kur': '1', 'gt-yeni': '5' }, extra || {});
 const txt = (page, id) => page.evaluate(i => { const e = document.getElementById(i); return e ? e.innerText.replace(/\s+/g, ' ').trim() : null; }, id);
 const vis = (page, id) => page.evaluate(i => { const e = document.getElementById(i); return !!e && !e.hidden && e.offsetParent !== null; }, id);
 
@@ -44,7 +44,7 @@ const vis = (page, id) => page.evaluate(i => { const e = document.getElementById
     ok('yenilikler kartı görünüyor', await vis(page, 'yeni'));
     await page.screenshot({ path: shots + '/f1-yeni.png' });
     await page.click('#yeniOk'); await page.waitForTimeout(200);
-    ok('yenilikler kapanıyor', !(await vis(page, 'yeni')) && (await page.evaluate(() => localStorage.getItem('gt-yeni'))) === '4');
+    ok('yenilikler kapanıyor', !(await vis(page, 'yeni')) && (await page.evaluate(() => localStorage.getItem('gt-yeni'))) === '5');
     ok('hata yok (1)', !page.errs.length, page.errs.join(' | ')); await ctx.close(); }
 
   // 2. news after a data change

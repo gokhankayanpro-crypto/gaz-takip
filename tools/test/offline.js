@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path');
   const tar = JSON.parse(fs.readFileSync(path.join(root, 'veri/tarife.json'), 'utf8'));
   const b = await chromium.launch(), ctx = await b.newContext({ viewport: { width: 412, height: 915 }, locale: 'tr-TR', timezoneId: 'Europe/Istanbul' });
   await ctx.route(/open-meteo\.com/, r => r.abort());
-  const sc = SCEN.normal, seed = { 'gaz-takip-v1': JSON.stringify({ S: sc.S, R: sc.R, done: {} }), 'gt-wx': JSON.stringify(Object.assign({}, WX, { fc: Date.now(), ar: Date.now() })), 'gt-help': '1', 'gt-kur': '1', 'gt-yeni': '4' };
+  const sc = SCEN.normal, seed = { 'gaz-takip-v1': JSON.stringify({ S: sc.S, R: sc.R, done: {} }), 'gt-wx': JSON.stringify(Object.assign({}, WX, { fc: Date.now(), ar: Date.now() })), 'gt-help': '1', 'gt-kur': '1', 'gt-yeni': '5' };
   await ctx.addInitScript(s => { if (!localStorage.getItem('gaz-takip-v1')) for (const k in s) localStorage.setItem(k, s[k]); }, seed);
   const p = await ctx.newPage(), errs = [];
   p.on('pageerror', e => errs.push(e.message));

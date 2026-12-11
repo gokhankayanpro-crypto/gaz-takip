@@ -7,7 +7,7 @@ const root = path.resolve(process.argv[2]);
 const tar = JSON.parse(fs.readFileSync(path.join(root, 'veri/tarife.json'), 'utf8'));
 const results = []; const ok = (name, cond, info) => results.push([cond ? 'OK  ' : 'FAIL', name, info || '']);
 const mkData = fn => { const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gtapp-')); fs.cpSync(root, dir, { recursive: true, filter: s => !s.includes('/.git') }); const t = JSON.parse(JSON.stringify(tar)); fn(t); fs.writeFileSync(path.join(dir, 'veri/tarife.json'), JSON.stringify(t)); return dir; };
-const seedOf = (S, R, extra) => Object.assign({ 'gaz-takip-v1': JSON.stringify({ S, R, done: {} }), 'gt-wx': JSON.stringify(Object.assign({}, WX, { fc: NOW, ar: NOW })), 'gt-tarife': JSON.stringify({ at: NOW, d: tar }), 'gt-help': '1', 'gt-kur': '1', 'gt-yeni': '4' }, extra || {});
+const seedOf = (S, R, extra) => Object.assign({ 'gaz-takip-v1': JSON.stringify({ S, R, done: {} }), 'gt-wx': JSON.stringify(Object.assign({}, WX, { fc: NOW, ar: NOW })), 'gt-tarife': JSON.stringify({ at: NOW, d: tar }), 'gt-help': '1', 'gt-kur': '1', 'gt-yeni': '5' }, extra || {});
 const open = async (b, dir, seed) => {
   const srv = await serve(dir), ctx = await b.newContext({ viewport: { width: 412, height: 915 }, locale: 'tr-TR', timezoneId: 'Europe/Istanbul', serviceWorkers: 'block' });
   await ctx.clock.setFixedTime(NOW); await ctx.route(/open-meteo\.com/, r => r.abort());

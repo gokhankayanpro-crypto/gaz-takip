@@ -31,8 +31,13 @@ Uygulama il fiyatını şöyle bulur: (BOTAŞ fiyatı + fark) × (1 + KDV/100). 
   - Bu ayın fiyatını bulduğun 10 ili yenileyince ya da 20 sayfa açınca dur. Sırayla açtığın son ilin adını `fark.sira` alanına yaz (teyit bekleyen iller için ayrıca açtığın sayfalar sırayı değiştirmez).
   - Böylece sayfası geç güncellenen iller sıradaki illeri bekletmez; her eski il birkaç günde bir denenir. Ay başında 81 ilin hepsi eski sayılır; sayfalar güncellendikçe yaklaşık 9 günde hepsi yenilenir.
   - Kaynak: `https://dogalgaztakip.com.tr/<il>-dogalgaz-kademe-limiti/`. İl adı küçük harfle ve Türkçe harfler olmadan yazılır: istanbul, izmir, sanliurfa.
-  - Sayfadaki birim fiyat tablosundan KDV dahil 1. ve 2. kademe fiyatını ve ayını oku. Sayfadaki örnek hesabın rakamlarını alma. Sayfada bu ayın fiyatı yoksa o ile dokunma ve sıradaki ile geç; o il yarın yeniden denenir. Böylece sayfası geç güncellenen iller sıradaki illeri bekletmez.
+  - Sayfadaki birim fiyat tablosundan KDV dahil 1. ve 2. kademe fiyatını ve ayını oku. Sayfadaki örnek hesabın rakamlarını alma. Sayfada bu ayın fiyatı yoksa önce aşağıdaki resmi tarife kuralına bak; orada da yoksa o ile dokunma ve sıradaki ile geç; o il yarın yeniden denenir. Böylece sayfası geç güncellenen iller sıradaki illeri bekletmez.
   - Sayfa şirketin resmi tarife bağlantısını da gösterir. Açılabiliyorsa rakamı oradan da doğrula.
+  - **İl sayfası eskiyse resmi tarife sayfası.** İl sayfası bu ayın fiyatını göstermiyorsa ama dağıtım şirketinin resmi tarife sayfası (`fark.kaynak` içindeki üçüncü alan ya da il sayfasındaki bağlantı) bu ayın KDV dahil 1. ve 2. kademe fiyatını açıkça gösteriyorsa değeri oradan al.
+    - Adresi önce WebSearch sonuçlarında bul, sonra WebFetch ile aç; WebFetch arama sonucunda çıkan adres için izin istemez.
+    - Aşağıdaki iki kontrolü aynen uygula. Sayfa ayı açıkça yazmıyorsa, rakamlar konut 1. ve 2. kademe diye ayrılmıyorsa ya da kontrollerden biri tutmuyorsa ile dokunma.
+    - `fark.kaynak` içine o ayı ve resmi adresi yaz: `["Şirket", "Ay Yıl", "resmi tarife adresi"]`. Açtığın resmi sayfa da günün 20 sayfasına girer.
+    - Örnek: Edirne, Kırklareli ve Tekirdağ (Gazdaş Trakya). Bu illerin sayfası Kasım fiyatında kaldı; 8 Aralık kontrolüne göre şirketin resmi sayfası 4 Aralık tarihinden beri 16,72 / 25,57 TL gösteriyor (25,57 − 16,72 = 8,85; fark 16,72 ÷ 1,2 − 10,625 = 3,3083). Bu üç il bu kuralla düzelir; rakamları yine o günkü resmi sayfadan oku.
 - **Her gün EPDK'ya da bak.** Dağıtım şirketleri için yeni bir "sistem kullanım bedeli" ya da "perakende satış tarifesi" kararı (Resmi Gazete, epdk.gov.tr) ya da doğalgaz ÖTV'sinde değişiklik varsa, ilgili illeri sıra beklemeden yenile.
 - Bu siteden sayfaları **tek tek** iste. Aynı anda çok istek atınca site geçici olarak engelliyor. Engellenirsen biraz bekleyip yeniden dene.
 - **Teyit bekliyor listesi (`fark.teyitsiz`).** Uygulama bu illerin fiyatının yanına "teyit bekliyor" yazar.

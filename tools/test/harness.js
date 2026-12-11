@@ -57,7 +57,7 @@ const run = async (root, out, shots, only) => {
     const now = sc.now || NOW;
     await ctx.clock.setFixedTime(now);
     await ctx.route(/open-meteo\.com/, r => r.abort());
-    const seed = sc.empty ? {} : { 'gaz-takip-v1': JSON.stringify({ S: sc.S, R: sc.R, done: {} }), 'gt-wx': JSON.stringify(Object.assign({}, WX, { fc: now, ar: now })), 'gt-tarife': JSON.stringify({ at: now, d: tar }), 'gt-help': '1', 'gt-kur': '1', 'gt-yeni': '4' };
+    const seed = sc.empty ? {} : { 'gaz-takip-v1': JSON.stringify({ S: sc.S, R: sc.R, done: {} }), 'gt-wx': JSON.stringify(Object.assign({}, WX, { fc: now, ar: now })), 'gt-tarife': JSON.stringify({ at: now, d: tar }), 'gt-help': '1', 'gt-kur': '1', 'gt-yeni': '5' };
     await ctx.addInitScript(s => { if (!sessionStorage.getItem('seeded')) { for (const k in s) localStorage.setItem(k, s[k]); sessionStorage.setItem('seeded', '1'); } }, seed);
     const page = await ctx.newPage(), errs = [];
     page.on('pageerror', e => errs.push('pageerror: ' + e.message));

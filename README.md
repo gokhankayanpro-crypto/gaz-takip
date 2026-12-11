@@ -18,6 +18,11 @@ Doğalgaz sayacını her akşam okuyup kademe limitini aşmamak için küçük b
 - Android'de ana ekrandaki simgeye basılı tutunca "Sayacı oku" ve "Fatura geldi" kısayolları çıkar.
 - Her giriş kutusunun altında neyin faturanın ya da sayacın neresinde yazdığı ve neden sorulduğu anlatılır; kartlardaki "Bu rakam ne demek?" ve "Limit nasıl işliyor?" bölümleri rakamları açıklar.
 - Termostat tipine göre görevler sunar: akıllı, normal ya da termostatsız ev.
+- **Son faturanı tam gir:** Özet'teki “Kurulumu tamamla” kartının üçüncü adımı. Tutarı yazılı bir fatura girilene kadar TL tahminleri il merkezindeki dağıtım şirketinin fiyatına dayanır; ilçede başka bir şirket varsa tahminler şaşabilir. Adıma dokununca eski fatura formu, son endeks ve okuma zamanı dönemin başlangıcıyla dolu açılır; ilk endeks, ilk okuma tarihi, tutar ve kademe satırları yazılır. Kart üç adım da bitince ya da kapatılınca gizlenir.
+- **Evde olmayacağım günler** (Ayarlar): Tatil gibi tarih aralıkları eklenir (en fazla 6 aralık, her biri 1–45 gün). O günlerde kombi kısık sayılır ve günün payı normalin yaklaşık üçte birine iner; kalan pay diğer günlere dağılır, okumalar arasındaki kullanım da buna göre paylaştırılır. Aralık yoksa hesaplar hiç değişmez.
+- **Hedefin** (Ayarlar): “Limiti aşmayayım” (dönemin en düşük günlük limitinin %97 kadarı, varsayılan), “Biraz tasarruf” (%90) ya da “Çok tasarruf” (%80). Seçim yeni dönemde, il ya da limit değişince ve varsayılanlara dönünce de kullanılır. Gelişmiş bölümünde günlük hedef elle yazılırsa seçim “Kendi hedefim” olur.
+- **Yedek hatırlatması:** Okumalar yalnızca telefonda durduğu için hiç yedek alınmamışsa ve en az 10 okuma varsa ya da son yedekten bu yana 30 gün geçip yeni okuma eklendiyse Özet'te hatırlatır. Yedek WhatsApp, Drive ya da e-postayla gönderilebilir ya da indirilebilir; “Sonra” 7 gün erteler. iPhone'da Safari'de kullanılıyorsa, Safari'nin uzun süre açılmayan sitelerin kayıtlarını silebileceğini de yazar.
+- **Yazı boyutu** (Ayarlar): “Büyük” seçilince yazılar yaklaşık %15 büyür. Bu ayar yalnızca o telefonda saklanır, yedeğe girmez.
 
 ## Veriler nasıl güncel kalıyor?
 
@@ -32,9 +37,11 @@ Doğalgaz sayacını her akşam okuyup kademe limitini aşmamak için küçük b
 2. Android'de menüden **Ana ekrana ekle** ya da **Uygulamayı yükle**'yi seç. iPhone'da **Paylaş → Ana Ekrana Ekle**'yi seç.
 3. İlk açılışta ilini, termostat durumunu ve son faturadaki okuma tarihi ile son endeksi gir.
 
+Ayarlar › Uygulama bölümü, uygulama ana ekrandaki simgesinden açıldıysa “yüklü” der. Tarayıcıda açıldıysa ve tarayıcı kurmayı teklif ediyorsa “Ana ekrana ekle” düğmesi çıkar; teklif etmiyorsa (iPhone Safari, Firefox, Samsung Internet) elle ekleme adımlarını yazar.
+
 ## Gizlilik
 
-Okumalar yalnızca telefonun tarayıcı deposunda saklanır, hiçbir sunucuya gönderilmez. Uygulama internete yalnızca hava tahmini ve fiyat bilgisi için bağlanır. Telefon değiştirirken Ayarlar › Yedek bölümünden yedek al.
+Okumalar yalnızca telefonun tarayıcı deposunda saklanır, hiçbir sunucuya gönderilmez. Uygulama internete yalnızca hava tahmini ve fiyat bilgisi için bağlanır. Telefon değiştirirken Ayarlar › Yedek bölümünden yedek al; uzun süre yedek alınmazsa uygulama Özet'te hatırlatır.
 
 ## Kaynaklar
 

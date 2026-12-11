@@ -385,6 +385,35 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 .billfig{display:block;width:100%;height:auto;margin-top:10px}
 .billfig text{font-family:Barlow,system-ui,sans-serif}
 .hint b{color:var(--ink);font-weight:600}
+/* notice text, away days, target choice */
+.bkp{margin-top:6px;font-size:15px;line-height:1.45;text-wrap:pretty}
+.awr{padding:10px 0}
+.seg.rows{grid-template-columns:minmax(0,1fr)}
+.seg.rows span{min-height:0;padding:12px 14px}
+/* large text (Ayarlar › Yazı boyutu): type about 15% larger; meter drums, the big figures and the bill drawing keep their size */
+:root[data-yazi=b] body{font-size:18.4px}
+:root[data-yazi=b] .tab,:root[data-yazi=b] .add{font-size:14px}
+:root[data-yazi=b] .sync,:root[data-yazi=b] .fk,:root[data-yazi=b] .seg small,:root[data-yazi=b] .ilnt{font-size:15px}
+:root[data-yazi=b] .bst{font-size:15.5px}
+:root[data-yazi=b] .per,:root[data-yazi=b] .lab,:root[data-yazi=b] .mcap,:root[data-yazi=b] .fs,:root[data-yazi=b] .leg,:root[data-yazi=b] .note,:root[data-yazi=b] table,:root[data-yazi=b] .wr .t,:root[data-yazi=b] .li .t,:root[data-yazi=b] .li .r,:root[data-yazi=b] .eff,:root[data-yazi=b] .hint,:root[data-yazi=b] .chk small,:root[data-yazi=b] .me,:root[data-yazi=b] .ilso button,:root[data-yazi=b] .ilf,:root[data-yazi=b] .ild,:root[data-yazi=b] .price{font-size:16px}
+:root[data-yazi=b] .ban,:root[data-yazi=b] .pill,:root[data-yazi=b] .hl,:root[data-yazi=b] .hcap,:root[data-yazi=b] .mfix,:root[data-yazi=b] .cliff,:root[data-yazi=b] .read,:root[data-yazi=b] .more-h,:root[data-yazi=b] .lh,:root[data-yazi=b] .sm,:root[data-yazi=b] .gh,:root[data-yazi=b] .task span,:root[data-yazi=b] .how,:root[data-yazi=b] .vprev,:root[data-yazi=b] .kdet .how2,:root[data-yazi=b] .prev,:root[data-yazi=b] .why>summary,:root[data-yazi=b] .why>p,:root[data-yazi=b] .lnote,:root[data-yazi=b] .nl,:root[data-yazi=b] .chkbox,:root[data-yazi=b] .pair label,:root[data-yazi=b] .bkp,:root[data-yazi=b] .store{font-size:17.2px}
+:root[data-yazi=b] .unit,:root[data-yazi=b] .big2 span,:root[data-yazi=b] .ft,:root[data-yazi=b] .fld input,:root[data-yazi=b] .fld select,:root[data-yazi=b] .btn,:root[data-yazi=b] .chk,:root[data-yazi=b] .ilb,:root[data-yazi=b] #a-t,:root[data-yazi=b] #il-q{font-size:18.4px}
+:root[data-yazi=b] .ct,:root[data-yazi=b] .h2,:root[data-yazi=b] .verdict,:root[data-yazi=b] .gl,:root[data-yazi=b] .ysum,:root[data-yazi=b] .khead p,:root[data-yazi=b] .klab,:root[data-yazi=b] .iln{font-size:19.5px}
+:root[data-yazi=b] .cta{font-size:20.5px}
+:root[data-yazi=b] .hb{font-size:21px}
+:root[data-yazi=b] .big span{font-size:22px}
+:root[data-yazi=b] .ttl{font-size:23px}
+:root[data-yazi=b] .hero span{font-size:24px}
+:root[data-yazi=b] dialog h2{font-size:25px}
+:root[data-yazi=b] .wres .v{font-size:28px}
+:root[data-yazi=b] .vh h2{font-size:31px}
+:root[data-yazi=b] .khead h2{font-size:37px}
+:root[data-yazi=b] .fv{font-size:clamp(22px,6.6vw,26px)}
+:root[data-yazi=b] .fig text{font-size:14px}
+:root[data-yazi=b] .kv dd{white-space:normal}
+:root[data-yazi=b] .seg span{padding:10px 8px}
+:root[data-yazi=b] .kst .seg{grid-template-columns:minmax(0,1fr)}
+:root[data-yazi=b] .kst .seg span{min-height:0}
 </style>
 </head>
 <body>
@@ -407,13 +436,14 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
  </section>
  <section class="card news warn" id="bwarn" aria-labelledby="bwarnh" hidden>
   <h2 class="h2" id="bwarnh">Son faturanı kontrol et</h2>
-  <p id="bwarnt" style="margin-top:6px;font-size:15px;line-height:1.45"></p>
+  <p class="bkp" id="bwarnt"></p>
   <div class="btns"><button class="btn pri" id="bwarnGo" type="button">Faturayı aç</button><button class="btn" id="bwarnOk" type="button">Kontrol ettim</button></div>
  </section>
  <section class="card kurc" id="kurC" aria-labelledby="kch" hidden>
   <div class="row" style="align-items:center"><h2 class="h2" id="kch">Kurulumu tamamla</h2><button class="ib x" id="kcX" type="button" aria-label="Kapat">×</button></div>
   <div class="kstep" id="kc-in"><b>Ana ekrana ekle</b><p class="mut" id="kc-inT"></p><button class="btn pri" id="kc-inB" type="button" style="margin-top:10px" hidden>Ana ekrana ekle</button></div>
   <div class="kstep" id="kc-rem"><b>Her akşam hatırlatsın</b><p class="mut" id="kc-remT"></p><div class="btns"><button class="btn" id="kc-ics" type="button">Takvime ekle</button><a class="btn" id="kc-gc" target="_blank" rel="noopener">Google Takvim</a></div></div>
+  <div class="kstep" id="kc-bill"><b>Son faturanı tam gir</b><p class="mut" id="kc-billT"></p><div class="btns"><button class="btn" id="kc-billB" type="button">Faturayı gir</button></div></div>
  </section>
 
  <section class="card hc" id="bandMain" data-s="load" aria-labelledby="bigL">
@@ -422,6 +452,7 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   <div class="hero"><strong id="big">…</strong><span id="bigU">m³</span></div>
   <p class="verdict" id="verdict">Okumaların yükleniyor.</p>
   <p class="hcap" id="bigC"></p>
+  <p class="hcap" id="awN" hidden></p>
   <details class="why" id="bigWhy" hidden><summary>Bu rakam ne demek?</summary><p id="bigWhyT"></p></details>
   <button class="cta" id="cta" type="button" hidden>Sayacı oku</button>
   <div class="meter">
@@ -430,13 +461,23 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   </div>
  </section>
 
+ <section class="card news" id="bkC" aria-labelledby="bkCh" hidden>
+  <h2 class="h2" id="bkCh">Okumalarını yedekle</h2>
+  <p class="bkp" id="bkCt"></p>
+  <p class="bkp" id="bkCi" hidden>Safari, bir hafta açılmayan sitelerin kayıtlarını silebilir; ana ekrana ekle (Paylaş › Ana Ekrana Ekle). Ana ekrandaki uygulama Safari’deki kayıtları görmez: önce yedek al, sonra uygulamada Ayarlar › Yedek › “Yedekten yükle”yi kullan.</p>
+  <div class="btns"><button class="btn pri" id="bkCsh" type="button" hidden>Yedeği gönder</button><button class="btn" id="bkCdl" type="button">Yedeği indir</button><button class="btn" id="bkClater" type="button">Sonra</button></div>
+  <p class="hint" id="bkCn" style="margin-top:8px"></p>
+ </section>
+
  <section class="card yeni news" id="yeni" aria-labelledby="yenih" hidden>
   <div class="row" style="align-items:center;flex-wrap:nowrap"><h2 class="h2" id="yenih">Gaz Takip’te yenilikler</h2><button class="ib x" id="yeniX" type="button" aria-label="Yenilikleri kapat">×</button></div>
   <ul class="nl">
-   <li><b>Faturam doğru mu?</b> Fatura girerken tutarı ya da kademe satırlarını yazarsan uygulama faturanın doğru kademeden kesilip kesilmediğini söyler. Şüpheli bir durum varsa burada uyarır.</li>
-   <li><b>Açıklanmamış limitler:</b> Dönemin BOTAŞ’ın henüz açıklamadığı bir aya (ör. Ocak) uzanıyorsa “Dönem limiti” kartında yazar. Yeni limitler ya da yeni fiyat gelince burada haber verilir.</li>
-   <li><b>Kısayol:</b> Android’de Gaz Takip simgesine basılı tutunca “Sayacı oku” ve “Fatura geldi” çıkar.</li>
-   <li><b>Açıklamalar:</b> Her kutunun altında neyi faturanın neresinden yazacağın ve neden sorulduğu yazıyor. Kartlardaki “Bu rakam ne demek?” gibi bağlantılar rakamları anlatır.</li>
+   <li><b>Son faturanı tam gir:</b> Tutarı yazılı son faturanı girince TL tahminleri il merkezindeki dağıtım şirketinin fiyatına göre değil, kendi faturana göre hesaplanır. “Kurulumu tamamla” kartından ya da Geçmiş’teki “Eski fatura ekle” düğmesinden girebilirsin.</li>
+   <li><b>Evde olmayacağın günler:</b> Tatil gibi günleri Ayarlar’dan ekle; plan o günlere az pay ayırır, kalanı diğer günlere dağıtır.</li>
+   <li><b>Hedefin:</b> Ayarlar’da “Limiti aşmayayım”, “Biraz tasarruf” ya da “Çok tasarruf” seçebilirsin; günlük hedef buna göre hesaplanır.</li>
+   <li><b>Yedek hatırlatması:</b> Okumaların yalnızca bu telefonda durur. Uzun süre yedek almazsan burada hatırlatılır; yedeği WhatsApp, Drive ya da e-postayla kendine gönderebilirsin.</li>
+   <li><b>Büyük yazı:</b> Ayarlar’daki “Yazı boyutu” bölümünden yazıları büyütebilirsin.</li>
+   <li><b>Ana ekrana ekle:</b> Uygulama bu telefonda yüklü değilse Ayarlar artık bunu doğru söylüyor ve nasıl ekleneceğini gösteriyor.</li>
   </ul>
   <div class="btns"><button class="btn pri" id="yeniOk" type="button">Anladım</button></div>
  </section>
@@ -468,7 +509,7 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   <div class="fig" id="fig" tabindex="0" role="img" aria-label="Günlük kullanım ve plan grafiği. Bir güne dokun ya da ok tuşlarıyla gez."><svg id="svg" aria-hidden="true"></svg></div>
   <div class="leg"><span><i style="background:var(--blue)"></i>Kullanım (m³)</span><span><i style="background:var(--red)"></i>Planı aşan kısım</span><span><i style="background:var(--ghost)"></i>Plan (hava dahil)</span></div>
   <details><summary>Nasıl okunur, günlük tablo</summary>
-   <p class="note" style="margin-top:0">Bir güne dokun, o günün rakamları üstte yazar. Okumalar arasındaki kullanım günlere hava sıcaklığına göre paylaştırılır; her akşam aynı saatte okursan çubuklar gerçek günlük kullanımı gösterir.</p>
+   <p class="note" style="margin-top:0">Bir güne dokun, o günün rakamları üstte yazar. Okumalar arasındaki kullanım günlere hava sıcaklığına göre paylaştırılır; evde olmadığın günlere az pay düşer. Her akşam aynı saatte okursan çubuklar gerçek günlük kullanımı gösterir.</p>
    <div class="tw" style="margin-top:8px"><table><thead><tr><th>Gün</th><th>Kullanım</th><th>Plan</th><th>Fark</th></tr></thead><tbody id="tb"></tbody></table></div>
   </details>
  </section>
@@ -583,6 +624,26 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   <div class="fsep"></div>
   <div id="thGrp"><h3 class="gl" id="thh">Evin ısıtması</h3><p class="hint" style="margin-top:2px">Oda termostatın var mı? Görevler ve öneriler buna göre değişir.</p><div class="seg" role="radiogroup" aria-labelledby="thh"><label><input type="radio" name="th" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen, Cosa gibi</small></span></label><label><input type="radio" name="th" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla çalışıyor</small></span></label></div></div>
  </div>
+ <div class="card" id="awC">
+  <h3 class="gl" id="awh">Evde olmayacağım günler</h3>
+  <p class="hint" style="margin-top:2px">Tatil ya da yolculuk gibi evde olmayacağın, kombiyi kısacağın günleri ekle. O günlerde normalin yaklaşık üçte biri kadar gaz yakılacağı varsayılır: plan o günlere az pay ayırır, kalan payı diğer günlere dağıtır. Okumalar arasındaki kullanım da günlere buna göre paylaştırılır.</p>
+  <ul class="list" id="awL" aria-labelledby="awh" hidden></ul>
+  <div class="fld"><label for="aw-a">İlk gün</label><input id="aw-a" type="date"><span class="hint">Kombiyi kısacağın ilk gün.</span></div>
+  <div class="fld"><label for="aw-b">Son gün</label><input id="aw-b" type="date"><span class="hint">Eve dönmeden önceki son gün; iki gün de dahil. En fazla 6 aralık eklenebilir, her biri 1 ile 45 gün arasında olmalı. Bu bilgi yalnızca bu telefonda ve yedeğinde durur.</span></div>
+  <p class="err" id="aw-err" role="alert" style="margin-top:10px"></p>
+  <div class="btns"><button class="btn" id="aw-add" type="button">Ekle</button></div>
+ </div>
+
+ <h3 class="gh" id="tgph">Hedefin</h3>
+ <div class="card">
+  <p class="hint">Günlük hedefin, ilinin BOTAŞ limitinden hesaplanır. Ne kadar tasarruf etmek istediğini seç; sonraki okuma hedefi ve plan buna göre değişir. Seçimin yeni dönemlerde de kullanılır.</p>
+  <div class="seg rows" role="radiogroup" aria-labelledby="tgph">
+   <label><input type="radio" name="tgp" value="0.97"><span><b>Limiti aşmayayım</b><small id="tgp-97"></small></span></label>
+   <label><input type="radio" name="tgp" value="0.9"><span><b>Biraz tasarruf</b><small id="tgp-90"></small></span></label>
+   <label><input type="radio" name="tgp" value="0.8"><span><b>Çok tasarruf</b><small id="tgp-80"></small></span></label>
+   <label id="tgp-cw" hidden><input type="radio" name="tgp" value="0"><span><b>Kendi hedefim</b><small id="tgp-c"></small></span></label>
+  </div>
+ </div>
 
  <form id="sf" novalidate>
   <h3 class="gh">Sayaç ve dönem</h3>
@@ -598,7 +659,7 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
     <p class="hint" id="advNote" style="margin-top:2px"></p>
     <div id="s-lims"></div>
     <div class="fld"><label for="s-f">Dönüşüm katsayısı (Sm³ / m³)</label><input id="s-f" inputmode="decimal" autocomplete="off"><span class="hint" id="s-fh"></span></div>
-    <div class="fld"><label for="s-tg">Günlük hedefin (m³)</label><input id="s-tg" inputmode="decimal" autocomplete="off"><span class="hint">Uygulama bunu günlük limitin %97’si olarak kendisi ayarlar. Değiştireceksen limitin biraz altında tut: okuma günü ve gazın ısıl değeri oynayabilir.</span></div>
+    <div class="fld"><label for="s-tg">Günlük hedefin (m³)</label><input id="s-tg" inputmode="decimal" autocomplete="off"><span class="hint">Uygulama bunu yukarıdaki “Hedefin” seçimine göre kendisi ayarlar (“Limiti aşmayayım” için günlük limitin %97 kadarı). Buraya kendin yazarsan seçim “Kendi hedefim” olur; yeni dönem başlayınca yeniden “Limiti aşmayayım” seçilir. Limitin biraz altında tut: okuma günü ve gazın ısıl değeri oynayabilir.</span></div>
     <div class="fld"><label for="s-k1" id="s-k1l">1. kademe birim fiyatın (TL / Sm³, KDV hariç)</label><input id="s-k1" inputmode="decimal" autocomplete="off"><span class="hint" id="s-k1h"></span></div>
    </details>
    <p class="err" id="serr" role="alert" style="margin-top:12px"></p>
@@ -625,6 +686,10 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
    <p class="hint" id="bkT" style="margin-top:8px"></p>
    <div class="btns"><button class="btn" id="wipe" type="button" style="color:var(--red)">Tüm verileri sil</button></div></div>
  </details>
+ <div class="card"><h3 class="ct" id="yzh">Yazı boyutu</h3>
+  <div class="seg two" role="radiogroup" aria-labelledby="yzh"><label><input type="radio" name="yazi" value="n"><span><b>Normal</b><small>Varsayılan boyut</small></span></label><label><input type="radio" name="yazi" value="b"><span><b>Büyük</b><small>Yazılar yaklaşık %15 büyük</small></span></label></div>
+  <p class="hint" style="margin-top:8px">Yazılar zor okunuyorsa “Büyük”ü seç. Bu ayar yalnızca bu telefonda saklanır; yedeğe girmez.</p>
+ </div>
  <div class="card"><h3 class="ct">Uygulama</h3><p class="hint" id="inT" style="margin-top:4px"></p><button class="btn pri" id="inB" type="button" style="margin-top:12px" hidden>Ana ekrana ekle</button></div>
  <div class="card">
   <p class="store" id="store"></p>
@@ -634,6 +699,8 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
     <li>Günlük sınır, aylık limit bölü ayın gün sayısıdır ve iki haneye yuvarlanır. İki aya yayılan faturada her ayın günleri o ayın sınırıyla ayrı ayrı karşılaştırılır; aşan ayın payının tamamı 2. kademeden hesaplanır.</li>
     <li>Sayaçtaki m³, faturadaki Sm³’e katsayıyla çevrilir. Fatura girerken Sm³ kutusunu doldurursan katsayı faturandan öğrenilir; doldurmazsan 1,02 kullanılır.</li>
     <li>Plan, hedef toplamını günlere hava sıcaklığına göre dağıtır: soğuk güne daha çok, ılık güne daha az pay düşer. Önümüzdeki 16 gün için hava tahmini, sonrası için ilinin aylık normalleri kullanılır.</li>
+    <li>Evde olmayacağın günleri eklersen o günlerin payı normalin yaklaşık üçte birine iner (kombi kısık varsayılır); kalan pay diğer günlere dağıtılır. Okumalar arasındaki kullanım da günlere buna göre paylaştırılır.</li>
+    <li>Günlük hedef, dönemin en düşük günlük limitinin seçtiğin kadarıdır: “Limiti aşmayayım” %97, “Biraz tasarruf” %90, “Çok tasarruf” %80. Gelişmiş bölümünde kendi hedefini de yazabilirsin.</li>
     <li>Sonraki okuma hedefi, kalan hedefini kalan günlere aynı kuralla böler ve her okumada yeniden hesaplanır.</li>
     <li id="howSrc"></li>
     <li>Hava verisi: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Uygulama internete yalnızca hava tahmini ve fiyat bilgisi için bağlanır; okumaların hiçbir yere gönderilmez.</li>
@@ -747,6 +814,11 @@ body.setup .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   <li><b>Kural şu:</b> <span id="h-rule">Bir ayın payı o ayın günlük sınırını aşarsa o ayın tamamı pahalı 2. kademeden hesaplanır.</span></li>
   <li><b>Plan hava durumuna göre.</b> Soğuk günlere daha çok, ılık günlere daha az pay ayrılır; her okumada yeniden hesaplanır.</li>
   <li><b>Fatura gelince:</b> Ayarlar’da “Yeni fatura geldi”ye bas; yeni dönem başlar. Tutarı ve kademe satırlarını da yazarsan uygulama faturanın doğru kademeden kesilip kesilmediğini söyler.</li>
+  <li><b>Son faturanı tam gir.</b> Tutarı yazılı bir fatura girene kadar TL tahminleri il merkezindeki dağıtım şirketinin fiyatına dayanır; ilçende başka bir şirket varsa şaşabilir. Özet’teki “Kurulumu tamamla” kartından ya da Geçmiş’teki “Eski fatura ekle” düğmesinden gir.</li>
+  <li><b>Evde olmayacak mısın?</b> Ayarlar’daki “Evde olmayacağım günler” bölümüne tarihleri ekle; plan o günlere az pay ayırır, kalanı diğer günlere dağıtır.</li>
+  <li><b>Hedefini seç.</b> Ayarlar’daki “Hedefin” bölümünde “Limiti aşmayayım”, “Biraz tasarruf” ya da “Çok tasarruf” seçebilirsin.</li>
+  <li><b>Yedek al.</b> Okumaların yalnızca bu telefonda durur. Ayarlar › Yedek bölümünden yedeği kendine gönder; uzun süre yedek almazsan Özet’te hatırlatılır.</li>
+  <li><b>Yazılar küçük mü?</b> Ayarlar’daki “Yazı boyutu” bölümünden “Büyük”ü seç.</li>
   <li><b>Yanlış mı yazdın?</b> Son okumanın yanındaki “Düzelt”e ya da Geçmiş’te okumanın üstüne dokun; ilk okuma dahil hepsi düzeltilir.</li>
   <li><b>Kısayol:</b> Android’de ana ekrandaki Gaz Takip simgesine basılı tut; “Sayacı oku” ile okuma ekranı doğrudan açılır.</li>
  </ol>
@@ -870,7 +942,12 @@ const PROV = {
 'Yozgat':[39.82,34.81,[272.07,289.4,267.31,242.17,128.57,53.88,32.53,27.62,25.67,33.78,352.87,481.86]],
 'Zonguldak':[41.46,31.8,[254.75,287.63,288.68,205.73,145.65,54.23,22.56,27.58,23.68,41.91,150.5,243.51]]
 };
-const DEF = { il: '', st: null, sv: null, et: null, lim: {}, f: 1.02, tg: 8, k1: 13.907, k2: 21.205, kdv: 20, fee: null, feeSrc: null, feeAt: null, fSrc: null, fAt: null, ind: false, ser: '', rt: 1260, th: 'normal', past: [], pv: 3 };
+const DEF = { il: '', st: null, sv: null, et: null, lim: {}, f: 1.02, tg: 8, k1: 13.907, k2: 21.205, kdv: 20, fee: null, feeSrc: null, feeAt: null, fSrc: null, fAt: null, ind: false, ser: '', rt: 1260, th: 'normal', past: [], pv: 3, away: [], tgp: 0.97 };
+/* daily target as a share of the period's lowest daily limit: "Limiti aşmayayım", "Biraz tasarruf", "Çok tasarruf"; 0 = typed by the user */
+const TGP = [0.97, 0.9, 0.8];
+const TGPN = { 0.97: 'Limiti aşmayayım', 0.9: 'Biraz tasarruf', 0.8: 'Çok tasarruf', 0: 'Kendi hedefim' };
+/* days away from home (Ayarlar › Evde olmayacağım günler): the boiler is turned down, so such a day weighs about a third */
+const AWAY_F = 0.35;
 let FCX = {}, wxUpd = 0;
 const NORM_DZ = { 1: 6, 2: 7.2, 3: 10.3, 4: 14.8, 5: 19.7, 6: 24.4, 7: 27.5, 8: 27.1, 9: 22.7, 10: 17.1, 11: 11.7, 12: 7.7 };
 let NORM = NORM_DZ, normSrc = 'mgm';
@@ -890,10 +967,15 @@ const pad = n => String(n).padStart(2, '0');
 const sod = t => Math.floor((t + TZ) / D) * D - TZ;
 const dk = t => { const d = new Date(t + TZ); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); };
 const temp = t => { const f = FCX[dk(t)]; if (f) return (f[0] + f[1]) / 2; return NORM[new Date(t + TZ).getUTCMonth() + 1]; };
-const wd = t => Math.max(0, 21 - temp(t)) + 4.5;
+/* away ranges are whole days [a, b) from midnight to midnight, so integ's day steps never straddle one */
+const awayAt = t => { const A = st.S.away; if (A && A.length) for (const r of A) if (t >= r.a && t < r.b) return true; return false; };
+const awayDays = (a, b) => { let s = 0; for (const r of st.S.away || []) s += Math.max(0, Math.min(b, r.b) - Math.max(a, r.a)); return s / D; };
+const wd0 = t => Math.max(0, 21 - temp(t)) + 4.5;
+const wd = t => { const w = wd0(t); return awayAt(t) ? w * AWAY_F : w; };
 const integ = (a, b, fn) => { let s = 0, t = a; while (t < b) { const e = Math.min(b, sod(t) + D); s += fn(t) * (e - t) / D; t = e; } return s; };
 const W = (a, b) => integ(a, b, wd);
-const WH = (a, b) => integ(a, b, t => Math.max(0, 21 - temp(t)));
+const W0 = (a, b) => integ(a, b, wd0);
+const WH = (a, b) => integ(a, b, t => { const h = Math.max(0, 21 - temp(t)); return awayAt(t) ? h * AWAY_F : h; });
 const dim = k => new Date(Date.UTC(+k.slice(0, 4), +k.slice(5, 7), 0)).getUTCDate();
 const mName = k => MN[+k.slice(5, 7) - 1];
 const okn = (x, lo, hi) => typeof x === 'number' && isFinite(x) && x >= lo && x <= hi;
@@ -931,6 +1013,8 @@ const el = (tag, a, ...kids) => { const n = document.createElement(tag); if (a) 
 const rel = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 2 ? 'az önce' : m < 60 ? m + ' dk önce' : m < 36 * 60 ? Math.round(m / 60) + ' saat önce' : Math.round(m / 1440) + ' gün önce'; };
 const whenLabel = t => { const h = new Date(t + TZ).getUTCHours(), k = dk(t); const p = k === dk(Date.now()) ? (h >= 17 ? 'bu akşam' : 'bugün') : k === dk(Date.now() + D) ? (h >= 17 ? 'yarın akşam' : 'yarın') : fDM.format(t); return p + ' saat ' + fT.format(t); };
 const addMonth = t => { const d = new Date(t + TZ), y = d.getUTCFullYear(), m = d.getUTCMonth() + 1, day = Math.min(d.getUTCDate(), new Date(Date.UTC(y, m + 1, 0)).getUTCDate()); return Date.UTC(y, m, day, d.getUTCHours(), d.getUTCMinutes()) - TZ; };
+/* an away range as dates, both days included: "8 Ocak – 12 Ocak" (with the year at the end when asked) */
+const awSpan = (r, y) => { const a = r.a + 12 * H, b = r.b - 12 * H, f = y ? fDMY : fDM; return dk(a) === dk(b) ? f.format(a) : fDM.format(a) + ' – ' + f.format(b); };
 
 const okP = p => !!p && okn(p.st, 1.5e12, 2.5e12) && okn(p.et, 1.5e12, 2.5e12) && p.et > p.st && okn(p.sv, 0, 1e7) && okn(p.ev, 0, 1e7) && p.ev >= p.sv;
 const cleanS = o => {
@@ -951,6 +1035,13 @@ const cleanS = o => {
   }
   S.pv = 3;
   if (okn(S.st, 1.5e12, 2.5e12) && !(S.et >= S.st + D && S.et <= S.st + 62 * D)) S.et = addMonth(S.st);
+  /* away ranges: whole days, 1 to 45 days each, at most 6; one that ended more than 400 days ago is dropped */
+  if (Array.isArray(o.away)) {
+    const old = Date.now() - 400 * D;
+    S.away = o.away.filter(x => x && okn(x.a, 1.5e12, 2.5e12) && okn(x.b, 1.5e12, 2.5e12)).map(x => ({ a: sod(x.a), b: sod(x.b - 1) + D }))
+      .filter(x => { const n = Math.round((x.b - x.a) / D); return n >= 1 && n <= 45 && x.b >= old; }).sort((x, y) => x.a - y.a).slice(-6);
+  }
+  if (o.tgp === 0 || TGP.includes(o.tgp)) S.tgp = o.tgp;
   return S;
 };
 const cleanDone = o => { const d = {}; if (o && typeof o === 'object') for (const k of KEYS) if (o[k] === true || okn(o[k], 1.5e12, 2.5e12)) d[k] = o[k]; return d; };
@@ -1017,7 +1108,10 @@ const build = (S, R, now, Fo) => {
       M.allowT = Wr > 0 ? Math.max(0, M.remT) * Wn / Wr : 0;
       M.allowL = Wr > 0 ? Math.max(0, M.remL) * Wn / Wr : 0;
       M.planNext = M.Wt > 0 ? M.TT * Wn / M.Wt : 0;
-      M.hot = Wr > 0 && tn > L.t ? (Wn / ((tn - L.t) / D)) / (Wr / ((t1 - L.t) / D)) : 1;
+      /* "cold / mild" in the caption is about the weather alone; days away from home are named on their own */
+      const aw = (st.S.away || []).length > 0, Wn0 = aw ? W0(L.t, tn) : Wn, Wr0 = aw ? W0(L.t, t1) : Wr;
+      M.hot = Wr > 0 && tn > L.t ? (Wn0 / ((tn - L.t) / D)) / (Wr0 / ((t1 - L.t) / D)) : 1;
+      M.awayN = aw && awayDays(L.t, tn) >= 0.25;
     }
   }
   return M;
@@ -1047,7 +1141,7 @@ const effectOf = (P, ts) => {
   const vT = valueAt(P, ts), ia = (valueAt(P, aEnd) - vT) / W(ts, aEnd), ib = (vT - valueAt(P, bStart)) / W(bStart, ts);
   if (!(ia >= 0) || !(ib > 0)) return '';
   const ch = ia / ib - 1;
-  return 'Ölçülen etki: hava farkı çıkarılınca ' + (Math.abs(ch) < 0.01 ? 'değişiklik yok.' : pct(ch) + (ch < 0 ? ' daha az gaz.' : ' daha fazla gaz.')) + (aDays < 5 ? ' Sonuç ' + nf(aDays, 0) + ' güne dayanıyor; birkaç gün sonra daha kesinleşir.' : '');
+  return 'Ölçülen etki: hava farkı ' + (awayDays(bStart, aEnd) > 0.01 ? 've evde olmadığın günler ' : '') + 'çıkarılınca ' +(Math.abs(ch) < 0.01 ? 'değişiklik yok.' : pct(ch) + (ch < 0 ? ' daha az gaz.' : ' daha fazla gaz.')) + (aDays < 5 ? ' Sonuç ' + nf(aDays, 0) + ' güne dayanıyor; birkaç gün sonra daha kesinleşir.' : '');
 };
 
 /* ---- views ---- */
@@ -1087,9 +1181,10 @@ const renderTop = M => {
     const useT = M.remT > 0.05, al = useT ? M.allowT : S.ind ? M.planNext : M.allowL;
     lab = useT ? 'Sonraki okumada sayaç en fazla' : S.ind ? 'Plana göre sonraki okumada en fazla' : 'Limit için sonraki okumada en fazla';
     big = nf(L.v + al, 1);
-    cap = 'Hedef zaman: ' + whenLabel(M.tn) + '. Son okumadan sonra ' + m3(al) + ' payın var' + (M.hot > 1.1 ? '; hava soğuk, pay normalden fazla.' : M.hot < 0.9 ? '; hava ılık, pay normalden az.' : '.');
-    const plan = ' Pay günlere hava durumuna göre dağıtılır: soğuk günlere daha çok, ılık günlere daha az. Her okumadan sonra yeniden hesaplanır.';
-    why = useT ? 'Bir sonraki okumada (' + whenLabel(M.tn) + ') sayaç ' + big + ' m³’ü geçmiyorsa hedefindesin. Bu sayı, son okumana (' + nf(L.v, 1) + ' m³) dönem sonuna kadar kalan hedef payının o okumaya düşen kısmı (' + m3(al) + ') eklenerek bulunur. Dönem hedefin ' + m3(M.TT, 0) + ', limitin ' + m3(M.LT, 0) + '; hedef, limitin biraz altında tutulur.' + plan
+    cap = 'Hedef zaman: ' + whenLabel(M.tn) + '. Son okumadan sonra ' + m3(al) + ' payın var' + (M.awayN ? '; evde olmadığın günler için pay az.' : M.hot > 1.1 ? '; hava soğuk, pay normalden fazla.' : M.hot < 0.9 ? '; hava ılık, pay normalden az.' : '.');
+    const plan = ' Pay günlere hava durumuna göre dağıtılır: soğuk günlere daha çok, ılık günlere daha az' + (awayDays(M.ref, M.t1) > 0.01 ? '; evde olmayacağın günlere de az pay ayrılır' : '') + '. Her okumadan sonra yeniden hesaplanır.';
+    const tgw = !(S.tgp > 0) ? 'günlük hedefin Ayarlar › Gelişmiş bölümündeki “Günlük hedefin” değeri.' : S.tgp === 0.97 ? 'hedef, limitin biraz altında tutulur.' : 'seçtiğin “' + TGPN[S.tgp] + '” ayarıyla hedef, limitin %' + Math.round(S.tgp * 100) + ' kadarı.';
+    why = useT ? 'Bir sonraki okumada (' + whenLabel(M.tn) + ') sayaç ' + big + ' m³’ü geçmiyorsa hedefindesin. Bu sayı, son okumana (' + nf(L.v, 1) + ' m³) dönem sonuna kadar kalan hedef payının o okumaya düşen kısmı (' + m3(al) + ') eklenerek bulunur. Dönem hedefin ' + m3(M.TT, 0) + ', limitin ' + m3(M.LT, 0) + '; ' + tgw + plan
       : S.ind ? 'Plana göre ayırdığın payı aştın. Sana kademe uygulanmıyor; bu sayı, ilinin BOTAŞ limitine göre bir sonraki okumada (' + whenLabel(M.tn) + ') sayacın en fazla kaç olması gerektiğini gösterir.' + plan
       : 'Kendine koyduğun hedefi aştın ama limitin altındasın. Bu sayı, dönem limitini (' + m3(M.LT, 0) + ') aşmaman için bir sonraki okumada (' + whenLabel(M.tn) + ') sayacın en fazla kaç olabileceğini gösterir. Limitin altında kalırsan fatura 1. kademeden kesilir.' + plan;
     const save = isFinite(M.avg) ? 0.05 * M.avg : NaN;
@@ -1103,6 +1198,10 @@ const renderTop = M => {
   $('bigC').textContent = cap; $('bigC').hidden = !cap;
   $('verdict').textContent = v; $('verdict').hidden = !v;
   $('bigWhyT').textContent = why; $('bigWhy').hidden = !why;
+  /* days away in this period, from today on: the plan gives them less */
+  const aw = s === 'load' || s === 'bad' || s === 'done' ? [] : (S.away || []).filter(r => r.b > Date.now() && r.a < M.t1 && r.b > M.t0);
+  $('awN').hidden = !aw.length;
+  if (aw.length) { const now = Date.now(), nowA = aw.filter(r => r.a <= now), later = aw.filter(r => r.a > now); $('awN').textContent = [nowA.length ? nowA.map(r => awSpan(r)).join(' ve ') + ' evde yoksun' : '', later.length ? later.map(r => awSpan(r)).join(' ve ') + ' evde olmayacaksın' : ''].filter(Boolean).join('; ') + ': o günlere az pay ayrıldı.'; }
 };
 
 const renderBill = M => {
@@ -1157,7 +1256,7 @@ const renderWeek = M => {
   $('w2').textContent = sg(d) + ' m³'; $('w2s').textContent = 'plan ' + m3(pl);
   const ps = start - (end - start), pv0 = valueAt(P, ps), pv1 = valueAt(P, start), pu = pv1 - pv0;
   $('w3l').textContent = 'Önceki ' + span;
-  if (isFinite(pu) && pu > 0) { const ch = (u / W(start, end)) / (pu / W(ps, start)) - 1; $('w3').textContent = m3(pu); $('w3s').textContent = 'bu hafta hava farkıyla ' + (Math.abs(ch) < 0.01 ? 'aynı' : pct(ch) + (ch < 0 ? ' az' : ' fazla')); }
+  if (isFinite(pu) && pu > 0) { const ch = (u / W(start, end)) / (pu / W(ps, start)) - 1; $('w3').textContent = m3(pu); $('w3s').textContent = (awayDays(ps, end) > 0.01 ? 'hava ve evde olmadığın günler hesaba katılınca bu hafta ' : 'bu hafta hava farkıyla ') + (Math.abs(ch) < 0.01 ? 'aynı' : pct(ch) + (ch < 0 ? ' az' : ' fazla')); }
   else { $('w3').textContent = '–'; $('w3s').textContent = 'öncesine ait okuma yok'; }
   $('w4').textContent = m3(u / days); $('w4s').textContent = 'plan günde ' + nf(pl / days, 1) + ' m³';
 };
@@ -1186,9 +1285,11 @@ const renderLastYear = M => {
   sec.hidden = !p;
   if (!p) return;
   const u = p.ev - p.sv, days = (p.et - p.st) / D, ch = (M.used / W(M.t0, M.L.t)) / (u / W(p.st, p.et)) - 1, raw = M.avg / (u / days) - 1;
-  const why = raw > 0.01 && ch < 0 ? ' Ama bu günler daha soğuk geçti.' : raw < -0.01 && ch > 0 ? ' Ama bu günler daha ılık geçti.' : '';
+  /* days away in either span: the raw per-day gap is then not about the weather, so it is not explained by it */
+  const away = awayDays(M.t0, M.L.t) > 0.01 || awayDays(p.st, p.et) > 0.01;
+  const why = away ? '' : raw > 0.01 && ch < 0 ? ' Ama bu günler daha soğuk geçti.' : raw < -0.01 && ch > 0 ? ' Ama bu günler daha ılık geçti.' : '';
   $('lyh').textContent = 'Geçen yıla göre ' + (Math.abs(ch) < 0.01 ? 'aynı' : pct(ch) + (ch < 0 ? ' daha az' : ' daha fazla')) + ' yakıyorsun';
-  $('lyp').textContent = 'Geçen yıl ' + fDMY.format(p.st) + ' – ' + fDMY.format(p.et) + ' arasında ' + m3(u, 0) + ', günde ' + m3(u / days) + ' yakmışsın' + (p.tl != null ? '; fatura ' + tl(p.tl) + ' gelmiş' : '') + '. Bu dönem şu ana kadar günde ' + m3(M.avg) + '.' + why + ' Hava farkı çıkarılınca bu yıl ' + (Math.abs(ch) < 0.01 ? 'aynı yakıyorsun.' : pct(ch) + (ch < 0 ? ' daha az yakıyorsun.' : ' daha fazla yakıyorsun.'));
+  $('lyp').textContent = 'Geçen yıl ' + fDMY.format(p.st) + ' – ' + fDMY.format(p.et) + ' arasında ' + m3(u, 0) + ', günde ' + m3(u / days) + ' yakmışsın' + (p.tl != null ? '; fatura ' + tl(p.tl) + ' gelmiş' : '') + '. Bu dönem şu ana kadar günde ' + m3(M.avg) + '.' + why + (away ? ' Hava farkı ve evde olmadığın günler çıkarılınca bu yıl ' : ' Hava farkı çıkarılınca bu yıl ') +(Math.abs(ch) < 0.01 ? 'aynı yakıyorsun.' : pct(ch) + (ch < 0 ? ' daha az yakıyorsun.' : ' daha fazla yakıyorsun.'));
   $('lyn').textContent = wxCover(p.st, p.et) > 0.8 ? 'Hava farkı, o günlerin gerçek hava verisiyle (Open-Meteo) çıkarıldı.' : 'O günlerin hava verisi yok; mevsim farkı ' + S.il + ' aylık normallerine göre düzeltildi.';
 };
 
@@ -1231,7 +1332,7 @@ const readout = () => {
   if (d.a > d.ds) name += ', ' + fT.format(d.a) + ' sonrası';
   if (d.b < d.ds + D) name += ', ' + fT.format(d.b) + ' öncesi';
   const f = FCX[dk(d.ds)], wx = f ? 'hava ' + tf(f[0]) + ' / ' + tf(f[1]) + '°C' : 'mevsim normali ' + tf(temp(d.ds)) + '°C';
-  const txt = !d.has ? 'plan ' + m3(d.plan) + ', ' + wx : d.full ? m3(d.act) + ' kullanıldı, plan ' + m3(d.plan) : m3(d.act) + ' kullanıldı, son okumaya kadarki plan ' + m3(d.pc);
+  const txt = (!d.has ? 'plan ' + m3(d.plan) + ', ' + wx : d.full ? m3(d.act) + ' kullanıldı, plan ' + m3(d.plan) : m3(d.act) + ' kullanıldı, son okumaya kadarki plan ' + m3(d.pc)) + (awayAt(d.ds + 12 * H) ? ' (evde olmadığın gün)' : '');
   box.replaceChildren(el('b', null, name), ': ' + txt);
 };
 const renderChart = M => {
@@ -1248,12 +1349,14 @@ const renderWx = M => {
   sec.hidden = !rows.length || !!M.end;
   if (sec.hidden) return;
   const mx = Math.max(...rows.map(r => r.p)), tmid = r => temp(r.t + 12 * H), nm = r => r.k === today ? 'bugün' : fLong.format(r.t + 12 * H);
-  const cold = rows.reduce((a, r) => tmid(r) < tmid(a) ? r : a), warm = rows.reduce((a, r) => tmid(r) > tmid(a) ? r : a), cf = FCX[cold.k];
+  /* the coldest and mildest day are picked among the days at home: a day away gets little whatever the weather */
+  const awd = r => awayAt(r.t + 12 * H), home = rows.filter(r => !awd(r)), pick = home.length ? home : rows;
+  const cold = pick.reduce((a, r) => tmid(r) < tmid(a) ? r : a), warm = pick.reduce((a, r) => tmid(r) > tmid(a) ? r : a), cf = FCX[cold.k];
   $('wh').textContent = tmid(cold) < 3 ? 'Soğuk günler var: plan o günlere fazla ayırıyor' : 'Önümüzdeki günlerin planı';
   $('wxp').textContent = 'En soğuk gün ' + nm(cold) + ' (' + tf(cf[0]) + ' / ' + tf(cf[1]) + '°C): plan ' + m3(cold.p) + '. ' + (warm.k !== cold.k ? 'En ılık gün ' + nm(warm) + ': plan ' + m3(warm.p) + '. ' : '') + 'Soğukta evi üşütme, farkı ılık günlerde kapat.';
   $('wxn').textContent = wxNote();
   const g = $('wxg'); g.replaceChildren();
-  for (const r of rows) { const f = FCX[r.k], i = el('i'); i.style.width = (r.p / mx * 100).toFixed(1) + '%'; g.append(el('div', { class: 'wr' }, el('div', null, el('p', { class: 'd' }, (r.k === today ? 'Bugün' : fWk.format(r.t + 12 * H)) + ' ' + fSh.format(r.t + 12 * H)), el('p', { class: 't' }, tf(f[0]) + ' / ' + tf(f[1]) + '°C')), el('div', { class: 'pb', 'aria-hidden': 'true' }, i), el('p', { class: 'pv' }, 'plan ' + m3(r.p)))); }
+  for (const r of rows) { const f = FCX[r.k], i = el('i'); i.style.width = (r.p / mx * 100).toFixed(1) + '%'; g.append(el('div', { class: 'wr' }, el('div', null, el('p', { class: 'd' }, (r.k === today ? 'Bugün' : fWk.format(r.t + 12 * H)) + ' ' + fSh.format(r.t + 12 * H)), el('p', { class: 't' }, tf(f[0]) + ' / ' + tf(f[1]) + '°C'), awd(r) ? el('p', { class: 't' }, 'evde yoksun') : null), el('div', { class: 'pb', 'aria-hidden': 'true' }, i), el('p', { class: 'pv' }, 'plan ' + m3(r.p)))); }
 };
 
 const renderHist = M => {
@@ -1344,7 +1447,7 @@ const render = () => {
   Object.assign(st.S, pricesAt(st.S, Date.now()));
   const M = build(st.S, st.R, Date.now()); st.M = M;
   $('v-takip').classList.toggle('isbad', !!M.bad);
-  renderTop(M); renderBill(M); renderWeek(M); renderWhatIf(M); renderChart(M); renderWx(M); renderLastYear(M); renderHist(M); renderTasks(); renderKV(M); renderHelp(M); renderSync(); renderExtras(); renderNotices();
+  renderTop(M); renderBill(M); renderWeek(M); renderWhatIf(M); renderChart(M); renderWx(M); renderLastYear(M); renderHist(M); renderTasks(); renderKV(M); renderAway(); renderTgp(); renderHelp(M); renderSync(); renderExtras(); renderNotices();
   const bt = st.err || staleText();
   $('ban').hidden = !bt; $('ban').textContent = bt;
   if (st.view === 'ayar' && !st.dirty) fillForm();
@@ -1358,7 +1461,7 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch
 const lsDel = k => { try { localStorage.removeItem(k); } catch (e) { } };
 const saveLocal = () => { try { localStorage.setItem(LK, JSON.stringify({ S: st.S, R: st.R, done: st.done })); st.lsOK = true; st.err = ''; } catch (e) { st.lsOK = false; st.err = 'Kaydedilemedi: telefonda yer kalmamış ya da tarayıcının kayıt izni kapalı olabilir.'; } };
 const cleanR = a => (Array.isArray(a) ? a : []).filter(okR).map(r => ({ id: String(r.id || 'l' + r.t), v: r.v, t: r.t, c: okn(r.c, 1.5e12, 2.5e12) ? r.c : 0 })).sort((a, b) => a.t - b.t);
-const loadLocal = () => { try { const o = JSON.parse(localStorage.getItem(LK) || 'null'); if (o) { st.S = cleanS(o.S); st.R = cleanR(o.R); st.done = cleanDone(o.done); } st.lsOK = true; } catch (e) { st.lsOK = false; } };
+const loadLocal = () => { try { const o = JSON.parse(localStorage.getItem(LK) || 'null'); if (o) { st.S = tgpOf(o.S, cleanS(o.S)); st.R = cleanR(o.R); st.done = cleanDone(o.done); } st.lsOK = true; } catch (e) { st.lsOK = false; } };
 const isSet = S => !!PROV[S.il] && okn(S.st, 1.5e12, 2.5e12) && okn(S.sv, 0, 1e7) && okn(S.et, 1.5e12, 2.5e12);
 
 /* meter counters have 5 black digits: a longer number almost always means a forgotten comma */
@@ -1377,7 +1480,12 @@ const valPrev = (box, raw, v, onFix, soft) => {
   }
   box.append('Kaydedilecek: ', el('b', null, nf(v, decOf(v)) + ' m³'), soft || '');
 };
-const autoTg = S => { const M = build(S, [], S.st); return M.bad ? S.tg : Math.max(0.1, Math.floor(M.pd * 0.97 * 10) / 10); };
+/* the daily target the app sets itself: the chosen share of the period's lowest daily limit (meter m³), rounded down */
+const autoTgAt = (S, r) => { const M = build(S, [], S.st); return M.bad ? S.tg : Math.max(0.1, Math.floor(M.pd * r * 10) / 10); };
+const autoTg = S => autoTgAt(S, S.tgp > 0 ? S.tgp : DEF.tgp);
+/* a target saved before the "Hedefin" choice existed: one that is neither the app's own 97% value with today's m³ → Sm³
+   factor nor with the default factor (the old "Varsayılanlara dön" worked it out before learning the factor) is the user's own */
+const tgpOf = (o, S) => { if (o && typeof o === 'object' && !('tgp' in o) && isSet(S) && Math.abs(S.tg - autoTgAt(S, DEF.tgp)) >= 0.05 && Math.abs(S.tg - autoTgAt(Object.assign(clone(S), { f: DEF.f }), DEF.tgp)) >= 0.05) S.tgp = 0; return S; };
 const onReady = () => { if (!st.helpChecked && st.ready && isSet(st.S)) { st.helpChecked = true; if (!st.R.length && !lsGet('gt-help')) openHelp(); } };
 
 const putR = async (id, rec) => {
@@ -1388,7 +1496,8 @@ const delR = async r => {
   st.R = st.R.filter(x => x.id !== r.id); saveLocal(); render();
   toast('Okuma silindi', 'Geri al', () => { putR(r.id, { v: r.v, t: r.t, c: r.c || Date.now() }); });
 };
-const setS = S => { st.S = cleanS(S); st.sel = null; saveLocal(); render(); };
+/* a chosen target ("Limiti aşmayayım" and the others) always follows the period's limit and the m³ → Sm³ factor */
+const setS = S => { st.S = cleanS(S); if (st.S.tgp > 0 && isSet(st.S)) st.S.tg = autoTg(st.S); st.sel = null; saveLocal(); render(); };
 const saveDone = () => saveLocal();
 
 /* ---- prices and limits: a small data file on the app's own site, checked daily against BOTAŞ ----
@@ -1555,13 +1664,13 @@ const tarFetch = async force => {
     /* never step back to an older file (a briefly stale copy from the web host) */
     if (!okTar(o) || !tarNew(o) || (tarLS && o.kontrol < TAR.kontrol)) return;
     const old = TAR, had = tarLS, changed = JSON.stringify(old) !== JSON.stringify(o);
-    const set = isSet(st.S), autoWas = set && Math.abs(st.S.tg - autoTg(st.S)) < 0.05;
+    const set = isSet(st.S), autoWas = set && st.S.tgp > 0;
     TAR = o; tarAt = Date.now(); tarLS = true; lsSet(TK, JSON.stringify({ at: tarAt, d: o }));
     if (changed) {
       let news = [];
       if (had && set) { try { news = tarNewsFor(st.S, old, o, autoWas); } catch (e) { } }
       if (news.length) newsAdd(news);
-      /* a daily target the app set itself follows new limits; one the user typed stays */
+      /* a chosen target ("Limiti aşmayayım" and the others) follows new limits; one the user typed stays */
       if (set) { recal(st.S); if (autoWas) st.S.tg = autoTg(st.S); saveLocal(); }
       render();
       if (news.length && st.ready && isSet(st.S)) toast(news.length > 1 ? 'Fiyat ve limitlerde ' + news.length + ' değişiklik var; Özet’in üstünde yazıyor.' : 'Fiyat ya da limit değişti; Özet’in üstünde yazıyor.');
@@ -1788,13 +1897,17 @@ $('af').addEventListener('submit', async e => {
 /* bills: start the next period, or add an old bill for comparisons */
 let billMode = 'new';
 let billEdit = null;
+let billStart = false;
 const openBill = (mode, p) => {
   if (!st.ready) { toast('Bağlantı bekleniyor'); return; }
-  billMode = mode === 'past' ? 'past' : 'new';
+  billMode = mode === 'past' || mode === 'start' ? 'past' : 'new';
   const past = billMode === 'past', now = Date.now(), end = Math.min(now, st.S.et);
   billEdit = past && p ? p : null;
-  $('bh').textContent = billEdit ? 'Faturayı düzelt' : past ? 'Eski fatura ekle' : 'Yeni fatura';
-  $('b-info').textContent = past ? 'Eski bir faturadaki ilk ve son endeksi, okuma tarihlerini gir. Geçen yılla karşılaştırma ve haftalık özet için kullanılır.' : 'Faturadaki “son endeks” ve okuma tarihini gir. Yeni dönem bu okumayla başlar, sonraki okuma bir ay sonrasına ayarlanır.';
+  /* "Son faturanı tam gir": the bill that started this period. A new one comes with its last reading filled in from the
+     period's start; an earlier bill opened here (p) moves the start to its last reading when saved */
+  billStart = mode === 'start';
+  $('bh').textContent = billStart ? 'Son faturan' : billEdit ? 'Faturayı düzelt' : past ? 'Eski fatura ekle' : 'Yeni fatura';
+  $('b-info').textContent = billStart && billEdit ? 'Bu, şimdiki dönemden önceki son faturan. Kaydedince dönemin başlangıcı bu faturanın son okumasına (' + fDT.format(billEdit.et) + ', ' + nf(billEdit.ev, decOf(billEdit.ev)) + ' m³) alınır; limit ve hedef buna göre yeniden hesaplanır.' + (billEdit.tl == null ? ' Tutarı ve kademe satırlarını da yaz.' : '') : billStart ? 'Şimdiki dönemi başlatan son faturanı gir. Son endeks ve okuma zamanı dönemin başlangıcıyla dolu geldi; faturadakinden farklıysa düzelt, dönemin başlangıcı da buna göre düzeltilir. İlk endeksi, ilk okuma tarihini, tutarı ve kademe satırlarını faturadan yaz.' : past ? 'Eski bir faturadaki ilk ve son endeksi, okuma tarihlerini gir. Geçen yılla karşılaştırma ve haftalık özet için kullanılır.' : 'Faturadaki “son endeks” ve okuma tarihini gir. Yeni dönem bu okumayla başlar, sonraki okuma bir ay sonrasına ayarlanır.';
   $('b-svf').hidden = !past; $('b-stf').hidden = !past;
   $('b-tlab').textContent = past ? 'Son okuma tarihi ve saati' : 'Okuma tarihi ve saati';
   $('b-s').textContent = billEdit ? 'Kaydet' : past ? 'Faturayı ekle' : 'Yeni dönemi başlat';
@@ -1810,9 +1923,10 @@ const openBill = (mode, p) => {
     if (p.sm != null && (ind || p.sm2 != null)) { $('b-sm1').value = inp(Math.round((p.sm - (ind ? 0 : p.sm2)) * 1000) / 1000); if (!ind && p.sm2 > 0) $('b-sm2').value = inp(p.sm2); }
     else if (p.sm != null) $('b-smh').textContent = 'Bu faturada daha önce yalnızca toplam yazılmıştı: ' + nf(p.sm, 2) + ' Sm³. Faturadaki “Kademe 1 tüketimi” ve varsa “Kademe 2 tüketimi” satırlarını ayrı ayrı yazarsan kontrol kesinleşir; boş bırakırsan toplam olduğu gibi kalır.';
   }
+  else if (billStart) { $('b-v').value = inp(st.S.sv); $('b-t').value = toIn(st.S.st); }
   else $('b-t').value = past ? '' : toIn(end - (end % 6e4));
-  const linked = !!billEdit && Math.abs(billEdit.et - st.S.st) < H && Math.abs(billEdit.ev - st.S.sv) < 0.0005;
-  if (linked) $('b-info').textContent = 'Bu fatura şimdiki dönemin başlangıcı. Son endeksi ya da okuma tarihini düzeltirsen dönemin başlangıcı da buna göre düzeltilir.';
+  const linked = startBill(st.S, billEdit);
+  if (linked) $('b-info').textContent = 'Bu fatura şimdiki dönemin başlangıcı. Son endeksi ya da okuma tarihini düzeltirsen dönemin başlangıcı da buna göre düzeltilir.' + (billEdit.tl == null ? ' Tutarı ve kademe satırlarını da yazarsan fiyatın faturandan hesaplanır.' : '');
   $('b-err').textContent = ''; $('b-help').open = false;
   billLive();
   if (!$('bdlg').open) openD($('bdlg'));
@@ -1833,7 +1947,7 @@ const billLive = () => {
 };
 $('bf').addEventListener('input', billLive);
 $('b-sw').addEventListener('click', () => openBill(billMode === 'past' ? 'new' : 'past'));
-$('bdlg').addEventListener('close', () => { billEdit = null; });
+$('bdlg').addEventListener('close', () => { billEdit = null; billStart = false; });
 $('newB').addEventListener('click', () => openBill('new'));
 $('pastAdd').addEventListener('click', () => openBill('past'));
 $('b-c').addEventListener('click', () => closeD($('bdlg')));
@@ -1843,27 +1957,34 @@ $('bf').addEventListener('submit', e => {
   const warnOf = p => { let c = null; try { c = billCheck(st.S, p); } catch (e2) { } return c && c.k === 'fazla'; };
   if (billMode === 'past') {
     const sv = numIdx($('b-sv').value), s0 = fromIn($('b-st').value), others = (S.past || []).filter(x => !(billEdit && x.st === billEdit.st && x.et === billEdit.et));
-    /* the bill that closed the previous period is where this period starts: correcting it moves the start too */
-    const lb = billEdit && Math.abs(billEdit.et - S.st) < H && Math.abs(billEdit.ev - S.sv) < 0.0005 ? billEdit : null, nx = lb ? firstAfter(S.st) : null;
-    const err = !okn(sv, 0, 1e7) ? 'İlk endeksi rakamla yaz.' : !okn(v, 0, 1e7) ? 'Son endeksi rakamla yaz.' : sv >= 1e5 ? endeksErr($('b-sv').value) : v >= 1e5 ? endeksErr($('b-v').value) : v < sv ? 'Son endeks ilk endeksten küçük olamaz.' : !isFinite(s0) || !isFinite(t) ? 'Okuma tarihlerini kontrol et.' : t < s0 + 7 * D || t > s0 + 70 * D ? 'İki okuma arasında 1 hafta ile 70 gün olmalı.' : t > S.st + D ? 'Bu, şimdiki dönemden önceki bir fatura olmalı.' : nx && (t >= nx.t || v > nx.v + 0.0005) ? 'Bu fatura şimdiki dönemin başlangıcı: son endeksi ilk okumandan (' + nf(nx.v, decOf(nx.v)) + ', ' + fDT.format(nx.t) + ') büyük, okuma zamanı da ondan sonra olamaz.' : tv !== null && !okn(tv, 0, 1e6) ? 'Fatura tutarını rakamla yaz.' : others.some(p => Math.abs(p.st - s0) < 5 * D) ? 'Bu döneme ait bir fatura zaten var.' : si.err || smErr(sm, v - sv);
+    /* the bill that closed the previous period is where this period starts: correcting it moves the start too.
+       The same holds for "Son faturanı tam gir", whose last reading comes filled in from the period's start */
+    const lb = startBill(S, billEdit) ? billEdit : null, asStart = !!lb || billStart, nx = asStart ? firstAfter(S.st) : null;
+    const moved = asStart && (Math.abs(t - S.st) >= 6e4 || Math.abs(v - S.sv) >= 0.0005);
+    /* a start read from the meter a day or more after the bill (a setup without the bill) stays as an ordinary reading */
+    const keep = moved && S.st - t >= D && S.sv > v + 0.0005;
+    const err = !okn(sv, 0, 1e7) ? 'İlk endeksi rakamla yaz.' : !okn(v, 0, 1e7) ? 'Son endeksi rakamla yaz.' : sv >= 1e5 ? endeksErr($('b-sv').value) : v >= 1e5 ? endeksErr($('b-v').value) : v < sv ? 'Son endeks ilk endeksten küçük olamaz.' : !isFinite(s0) || !isFinite(t) ? 'Okuma tarihlerini kontrol et.' : t < s0 + 7 * D || t > s0 + 70 * D ? 'İki okuma arasında 1 hafta ile 70 gün olmalı.' : t > S.st + D ? (billStart ? 'Son okuma, dönemin başlangıcından (' + fDT.format(S.st) + ') en fazla bir gün sonra olabilir. Elindeki yeni bir faturaysa aşağıdaki “Yeni dönemi başlat” bağlantısını kullan.' : 'Bu, şimdiki dönemden önceki bir fatura olmalı.') : nx && (t >= nx.t || v > nx.v + 0.0005) ? 'Bu fatura şimdiki dönemin başlangıcı: son endeksi ilk okumandan (' + nf(nx.v, decOf(nx.v)) + ', ' + fDT.format(nx.t) + ') büyük, okuma zamanı da ondan sonra olamaz.' : moved && S.et > Date.now() && newEt(t) <= Date.now() ? 'Bu okumayla başlayan dönem bugünden önce biterdi. Şimdiki dönemi başlatan, yani en son faturanı gir; daha eski faturaları Geçmiş’teki “Eski fatura ekle” ile ekleyebilirsin.' : tv !== null && !okn(tv, 0, 1e6) ? 'Fatura tutarını rakamla yaz.' : others.some(p => Math.abs(p.st - s0) < 5 * D) ? 'Bu döneme ait bir fatura zaten var. Düzeltmek için Geçmiş’te o faturaya dokun.' : si.err || smErr(sm, v - sv);
     $('b-err').textContent = err;
     if (err) return;
     const bill = { st: s0, et: t, sv, ev: v, tl: tv, sm, sm2: si.sm2 };
     const past = others.concat([bill]).sort((a, b) => a.st - b.st).slice(-24), base = Object.assign(clone(S), { past });
-    const moved = !!lb && (Math.abs(t - S.st) >= 6e4 || Math.abs(v - S.sv) >= 0.0005);
-    if (moved) { const autoWas = Math.abs(S.tg - autoTg(cleanS(clone(S)))) < 0.05; base.et = newEt(t); base.st = Math.round(t); base.sv = Math.round(v * 1000) / 1000; if (autoWas) base.tg = autoTg(cleanS(base)); }
-    const wasEdit = !!billEdit; closeD($('bdlg')); st.dirty = false; const pS = recal(base); setS(pS); fillForm();
-    toast((wasEdit ? 'Fatura düzeltildi' : 'Fatura eklendi') + (moved ? '; dönemin başlangıcı da düzeltildi' : '') + (pS.fSrc === 'fatura' && Math.abs(pS.f - S.f) > 5e-5 ? '; katsayı faturandan: ' + nf(pS.f, 3) : '') + (tv !== null && pS.feeSrc === 'fatura' ? '; fiyat hesabı faturana göre düzeldi.' : '.') + (warnOf(bill) ? ' Dikkat: faturada beklenenden fazla 2. kademe görünüyor; ayrıntısı Geçmiş’te.' : ''));
+    /* a chosen target follows the new start in setS; one typed by hand stays */
+    if (moved) { base.et = newEt(t); base.st = Math.round(t); base.sv = Math.round(v * 1000) / 1000; }
+    if (keep) st.R = st.R.concat([{ id: 'l' + Math.round(S.st).toString(36), v: S.sv, t: S.st, c: Date.now() }]).sort((a, b) => a.t - b.t);
+    const wasEdit = !!billEdit, wasStart = billStart; closeD($('bdlg')); st.dirty = false; const pS = recal(base); setS(pS); fillForm();
+    toast((wasEdit ? 'Fatura düzeltildi' : 'Fatura eklendi') + (moved ? '; dönemin başlangıcı da düzeltildi' + (keep ? ', eski başlangıç okuması Geçmiş’te okuma olarak duruyor' : '') : '') + (pS.fSrc === 'fatura' && Math.abs(pS.f - S.f) > 5e-5 ? '; katsayı faturandan: ' + nf(pS.f, 3) : '') + (tv !== null && pS.feeSrc === 'fatura' ? '; fiyat hesabı faturana göre düzeldi.' : '.') + (wasStart && tv === null ? ' Tutarı da yazarsan fiyat faturandan hesaplanır.' : '') + (warnOf(bill) ? ' Dikkat: faturada beklenenden fazla 2. kademe görünüyor; ayrıntısı Geçmiş’te.' : ''));
     return;
   }
   const err = !okn(v, 0, 1e7) ? 'Son endeksi rakamla yaz, ör. 12400.' : v >= 1e5 ? endeksErr($('b-v').value) : v < S.sv ? 'Yeni endeks önceki faturadakinden (' + nf(S.sv, decOf(S.sv)) + ') küçük olamaz. Eski bir faturayı ekliyorsan aşağıdaki “Eski fatura ekle” bağlantısına dokun.' : !isFinite(t) ? 'Okuma tarihini kontrol et.' : t <= S.st + 7 * D ? 'Okuma tarihi önceki fatura okumasından en az bir hafta sonra olmalı.' : t > Date.now() + D ? 'İleri bir tarih seçilemez.' : tv !== null && !okn(tv, 0, 1e6) ? 'Fatura tutarını rakamla yaz.' : si.err || smErr(sm, v - S.sv);
   $('b-err').textContent = err;
   if (err) return;
   const closing = { st: S.st, et: t, sv: S.sv, ev: v, tl: tv, sm, sm2: si.sm2 }, warn = warnOf(closing);
-  const tg = autoTg(recalF(cleanS(Object.assign(clone(S), { st: t, sv: v, et: addMonth(t), past: (S.past || []).concat([closing]) }))));
-  const nS = Object.assign(clone(S), { st: t, sv: v, et: addMonth(t), tg, past: (S.past || []).concat([closing]).sort((a, b) => a.st - b.st).slice(-24) });
+  /* a new period: the chosen target is kept; one typed by hand goes back to "Limiti aşmayayım" */
+  const tgp = S.tgp > 0 ? S.tgp : DEF.tgp;
+  const tg = autoTg(recalF(cleanS(Object.assign(clone(S), { st: t, sv: v, et: addMonth(t), tgp, past: (S.past || []).concat([closing]) }))));
+  const nS = Object.assign(clone(S), { st: t, sv: v, et: addMonth(t), tg, tgp, past: (S.past || []).concat([closing]).sort((a, b) => a.st - b.st).slice(-24) });
   recal(nS); closeD($('bdlg')); st.dirty = false; setS(nS); fillForm();
-  toast(st.M.bad ? st.M.miss.map(mName).join(', ') + ' limiti eksik; Ayarlar › Gelişmiş bölümünden gir.' : 'Yeni dönem başladı; günlük hedef ' + m3(tg) + (tv !== null && st.S.feeSrc === 'fatura' ? '. Fiyat hesabı faturana göre düzeldi.' : '') + (warn ? '. Dikkat: faturada beklenenden fazla 2. kademe görünüyor; Özet’te yazıyor.' : ''));
+  toast(st.M.bad ? st.M.miss.map(mName).join(', ') + ' limiti eksik; Ayarlar › Gelişmiş bölümünden gir.' : 'Yeni dönem başladı; günlük hedef ' + m3(st.S.tg) + (S.tgp > 0 ? '' : ' (yeni dönemde “Limiti aşmayayım” seçildi; istersen Ayarlar’dan değiştir)') + (tv !== null && st.S.feeSrc === 'fatura' ? '. Fiyat hesabı faturana göre düzeldi.' : '') + (warn ? '. Dikkat: faturada beklenenden fazla 2. kademe görünüyor; Özet’te yazıyor.' : ''));
 });
 
 /* settings */
@@ -1888,7 +2009,7 @@ const fillForm = () => {
   const S = st.S, now = Date.now(), p = pricesAt(S, now), w = Wat(now);
   ilBtn($('s-il'), S.il);
   $('s-ser').value = S.ser || ''; $('s-rt').value = rtStr(S.rt);
-  $('s-st').value = toIn(S.st); $('s-et').value = toIn(S.et); $('s-sv').value = inp(S.sv); $('s-f').value = inp(S.f); $('s-tg').value = inp(S.tg); $('s-k1').value = inp(Math.round(p.k1 * 1000) / 1000);
+  $('s-st').value = toIn(S.st); $('s-et').value = toIn(S.et); $('s-sv').value = inp(S.sv); $('s-f').value = inp(S.f); $('s-tg').value = inp(S.tg); $('s-tg').dataset.v = $('s-tg').value; $('s-k1').value = inp(Math.round(p.k1 * 1000) / 1000);
   $('s-k1l').textContent = S.ind ? 'Birim fiyatın (TL / Sm³, KDV hariç)' : '1. kademe birim fiyatın (TL / Sm³, KDV hariç)';
   $('s-k1h').textContent = S.ind ? 'Kademesiz. BOTAŞ’ın indirimli fiyatına (' + nf(indOf(w), 4) + ' TL) iline özel farkın (' + nf(feeOf(S), 2) + ' TL, ' + feeSrcText(S) + ') eklenmesiyle bulunur. Faturandaki birim fiyat (KDV hariç) farklıysa buraya yaz.' : '2. kademe: ' + nf(p.k2, 3) + ' TL. İkisi de BOTAŞ fiyatına (' + nf(w.k1, 3) + ' / ' + nf(w.k2, 3) + ' TL) iline özel farkın (' + nf(feeOf(S), 2) + ' TL, ' + feeSrcText(S) + ') eklenerek bulunur. Faturandaki 1. kademe birim fiyat (KDV hariç) farklıysa buraya yaz.';
   const fb = S.fSrc === 'fatura' ? (S.past || []).find(x => x.et === S.fAt) : null;
@@ -1921,18 +2042,21 @@ $('sf').addEventListener('submit', e => {
   $('serr').textContent = err;
   if (err) { if (adv) $('adv').open = true; return; }
   const rtCh = rt !== st.S.rt, nS = Object.assign(clone(st.S), { st: a, sv, et: b, lim, f, tg, ser, rt });
+  /* a daily target typed here becomes "Kendi hedefim"; otherwise a chosen target follows the new limits in setS */
+  const tgOwn = $('s-tg').value.trim() !== ($('s-tg').dataset.v || '').trim();
+  if (tgOwn) nS.tgp = 0;
   if (Math.abs(f - st.S.f) > 5e-5) Object.assign(nS, { fSrc: 'elle', fAt: null });
   if (Math.abs(k1 - k1Now) >= 0.0005) Object.assign(nS, { fee: Math.round((k1 - w1) * 1e4) / 1e4, feeSrc: 'elle', feeAt: Date.now() });
   st.dirty = false; setS(nS); fillForm();
-  toast(rtCh && lsGet('gt-rem') ? 'Kaydedildi. Okuma saatin değişti; takvim hatırlatıcısını yeniden ekle.' : 'Ayarlar kaydedildi');
+  toast(rtCh && lsGet('gt-rem') ? 'Kaydedildi. Okuma saatin değişti; takvim hatırlatıcısını yeniden ekle.' : tgOwn ? 'Kaydedildi; hedefin artık “Kendi hedefim”: günde ' + m3(st.S.tg) + '.' : 'Ayarlar kaydedildi');
 });
-$('sreset').addEventListener('click', () => ask('Varsayılanlara dönülsün mü?', 'Limitler BOTAŞ tablosuna, günlük hedef varsayılana döner; fiyat ve katsayı yeniden faturandan ya da varsayılandan hesaplanır. Okumaların, dönem bilgilerin ve faturaların silinmez.', 'Dön', () => {
-  const S = cleanS(Object.assign(clone(st.S), { lim: {}, f: DEF.f, fSrc: null, fAt: null, fee: null, feeSrc: null, feeAt: null })); S.tg = autoTg(S); recal(S);
+$('sreset').addEventListener('click', () => ask('Varsayılanlara dönülsün mü?', 'Limitler BOTAŞ tablosuna döner; günlük hedef “Hedefin” seçimine göre yeniden hesaplanır (kendi yazdığın hedef varsa “Limiti aşmayayım” seçilir). Fiyat ve katsayı yeniden faturandan ya da varsayılandan hesaplanır. Okumaların, dönem bilgilerin, faturaların ve evde olmayacağın günler silinmez.', 'Dön', () => {
+  const S = cleanS(Object.assign(clone(st.S), { lim: {}, f: DEF.f, fSrc: null, fAt: null, fee: null, feeSrc: null, feeAt: null, tgp: st.S.tgp > 0 ? st.S.tgp : DEF.tgp })); S.tg = autoTg(S); recal(S);
   setS(S); fillForm(); toast('Varsayılan ayarlar yüklendi');
 }));
 $('s-il').addEventListener('click', () => pickIl(st.S.il, il => {
   if (!PROV[il] || il === st.S.il) return;
-  const S = cleanS(Object.assign(clone(st.S), { il, lim: {} })); S.tg = autoTg(S);
+  const S = cleanS(Object.assign(clone(st.S), { il, lim: {}, tgp: st.S.tgp > 0 ? st.S.tgp : DEF.tgp })); S.tg = autoTg(S);
   wx = null; lsDel(WXK); st.S = S; wxApply(); setS(S); fillForm(); wxFetch(true);
   toast(il + ' seçildi; limitler, fiyat ve hava buna göre.');
 }));
@@ -1943,6 +2067,69 @@ for (const r of document.querySelectorAll('input[name=trf]')) r.addEventListener
   setS(S); fillForm();
   toast(ind ? 'Şehit yakını / gazi tarifesi seçildi: kademe uygulanmıyor, hesaplar indirimli fiyatla.' : 'Normal konut tarifesi seçildi: kademeli hesap.');
 });
+
+/* target choice: a share of the period's lowest daily limit; "Kendi hedefim" shows only while a typed target is in use */
+const renderTgp = () => {
+  const S = st.S, cur = S.tgp > 0 ? S.tgp : 0, set = isSet(S);
+  for (const r of document.querySelectorAll('input[name=tgp]')) r.checked = +r.value === cur;
+  const fig = set && !build(S, [], S.st).bad;
+  for (const p of TGP) $('tgp-' + Math.round(p * 100)).textContent = 'Limitin %' + Math.round(p * 100) + ' kadarı' + (fig ? ': günde ' + m3(autoTgAt(S, p)) : '');
+  $('tgp-cw').hidden = cur !== 0;
+  $('tgp-c').textContent = 'Gelişmiş bölümündeki “Günlük hedefin” değeri: günde ' + m3(S.tg) + '. Yukarıdan birini seçersen hedef ona göre hesaplanır.';
+};
+document.querySelectorAll('input[name=tgp]').forEach(r => r.addEventListener('change', () => {
+  if (!r.checked) return;
+  const p = +r.value;
+  if (!st.ready || !isSet(st.S)) { renderTgp(); return; }
+  if (!(p > 0) || p === st.S.tgp) return;
+  setS(Object.assign(clone(st.S), { tgp: p }));
+  $('s-tg').value = inp(st.S.tg); $('s-tg').dataset.v = $('s-tg').value;
+  toast(TGPN[p] + ': günlük hedef ' + m3(st.S.tg) + '.');
+}));
+
+/* days away from home: whole days, both ends included; stored as [first day 00:00, day after the last 00:00) */
+const dayStart = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) - TZ : NaN; };
+const renderAway = () => {
+  const ul = $('awL'), A = st.S.away || [], now = Date.now();
+  ul.replaceChildren(); ul.hidden = !A.length;
+  for (const r of A) {
+    const n = Math.round((r.b - r.a) / D), del = el('button', { class: 'ib', type: 'button', 'aria-label': 'Sil: ' + awSpan(r, 1) }); del.innerHTML = IC.trash;
+    del.addEventListener('click', () => {
+      setS(Object.assign(clone(st.S), { away: (st.S.away || []).filter(x => !(x.a === r.a && x.b === r.b)) }));
+      toast('Silindi: ' + awSpan(r, 1), 'Geri al', () => setS(Object.assign(clone(st.S), { away: (st.S.away || []).concat([r]) })));
+    });
+    ul.append(el('li', { class: 'li' }, el('div', { class: 'awr' }, el('p', { class: 'd' }, awSpan(r, 1)), el('p', { class: 't' }, el('span', null, n + ' gün'), r.b <= now ? el('span', null, 'geçti') : r.a <= now ? el('span', null, 'şu an') : null)), del));
+  }
+};
+$('aw-a').addEventListener('change', () => { const a = $('aw-a').value; $('aw-b').min = a; if (a && (!$('aw-b').value || $('aw-b').value < a)) $('aw-b').value = a; $('aw-err').textContent = ''; });
+$('aw-b').addEventListener('change', () => { $('aw-err').textContent = ''; });
+$('aw-add').addEventListener('click', () => {
+  if (!st.ready || !isSet(st.S)) return;
+  const a = dayStart($('aw-a').value), b = dayStart($('aw-b').value) + D, A = st.S.away || [], now = Date.now(), n = Math.round((b - a) / D);
+  const err = !isFinite(a) ? 'İlk günü seç.' : !isFinite(b) ? 'Son günü seç.' : b <= a ? 'Son gün ilk günden önce olamaz.' : n > 45 ? 'Bir aralık en fazla 45 gün olabilir.' : b < now - 400 * D ? 'Bu tarihler çok eski.' : a > now + 400 * D ? 'Bu tarihler çok ileride.' : A.some(x => a < x.b && b > x.a) ? 'Bu günler eklediğin başka bir aralıkla çakışıyor.' : A.length >= 6 ? 'En fazla 6 aralık eklenebilir; önce birini sil.' : '';
+  $('aw-err').textContent = err;
+  if (err) return;
+  setS(Object.assign(clone(st.S), { away: A.concat([{ a, b }]) }));
+  $('aw-a').value = ''; $('aw-b').value = ''; $('aw-b').min = '';
+  toast(awSpan({ a, b }, 1) + ' eklendi; plan o günlere az pay ayırıyor.');
+});
+
+/* text size: this phone's own setting, not part of the backup */
+const YZ = 'gt-yazi';
+let yazi = lsGet(YZ) === 'b' ? 'b' : 'n';
+const yaziApply = () => {
+  const h = document.documentElement;
+  if (yazi === 'b') h.dataset.yazi = 'b'; else delete h.dataset.yazi;
+  for (const r of document.querySelectorAll('input[name=yazi]')) r.checked = r.value === yazi;
+};
+document.querySelectorAll('input[name=yazi]').forEach(r => r.addEventListener('change', () => {
+  if (!r.checked || r.value === yazi) return;
+  yazi = r.value === 'b' ? 'b' : 'n';
+  if (yazi === 'b') lsSet(YZ, 'b'); else lsDel(YZ);
+  yaziApply(); requestAnimationFrame(draw);
+  toast(yazi === 'b' ? 'Yazılar büyütüldü' : 'Yazılar normal boyutta');
+}));
+yaziApply();
 
 /* ---- province picker: every province with today's price per m³, so people can compare ---- */
 const TRF = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
@@ -2035,7 +2222,13 @@ $('k-st').addEventListener('change', kPrev);
 
 /* ---- correct the period's first reading (from the meter's "Düzelt" or the history list) ---- */
 const firstAfter = t => st.R.filter(r => r.t > t).sort((a, b) => a.t - b.t)[0];
-const linkedBill = S => (S.past || []).find(p => Math.abs(p.et - S.st) < H && Math.abs(p.ev - S.sv) < 0.0005);
+/* the bill whose last reading is this period's start: the same meter value, read within a day of it
+   (the setup asks only for the date, so the start may sit at noon while the bill says 14:35) */
+const startBill = (S, p) => !!p && Math.abs(p.et - S.st) < D && Math.abs(p.ev - S.sv) < 0.0005;
+const linkedBill = S => (S.past || []).find(p => startBill(S, p));
+/* for "Son faturanı tam gir" when no bill is linked: the latest bill that ended before this period started, if a period
+   starting at its last reading would still be running (the setup was done from the meter, without the bill) */
+const nearBill = S => { const nx = firstAfter(S.st), now = Date.now(); return (S.past || []).filter(p => p.et <= S.st + D && p.ev <= S.sv + 0.0005 && (!nx || (p.et < nx.t && p.ev <= nx.v + 0.0005)) && newEt(p.et) > now).sort((a, b) => b.et - a.et)[0] || null; };
 const newEt = t => { const S = st.S; return Math.abs(S.et - addMonth(S.st)) < 6e4 || !(S.et >= t + D && S.et <= t + 62 * D) ? addMonth(t) : S.et; };
 const evalStart = () => {
   const raw = $('s2-v').value.trim(), v = numIdx(raw), t = fromIn($('s2-t').value), S = st.S, nx = firstAfter(S.st), lb = linkedBill(S);
@@ -2068,10 +2261,10 @@ $('sform').addEventListener('submit', e => {
   e.preventDefault();
   const r = evalStart();
   if (r.err) { startPrev(); if (r.empty) { $('s2-p').className = 'vprev err'; $('s2-p').textContent = r.err; } $('s2-v').focus(); return; }
-  const S = clone(st.S), oSt = S.st, oSv = S.sv, lb = linkedBill(st.S), moved = Math.abs(r.t - oSt) >= 6e4, autoWas = Math.abs(S.tg - autoTg(cleanS(clone(st.S)))) < 0.05;
+  const S = clone(st.S), lb = linkedBill(st.S);
   S.et = newEt(r.t); S.st = Math.round(r.t); S.sv = Math.round(r.v * 1000) / 1000;
-  if (lb) for (const p of S.past) if (p.st === lb.st && Math.abs(p.et - oSt) < H && Math.abs(p.ev - oSv) < 0.0005) { p.et = S.st; p.ev = S.sv; }
-  if (moved && autoWas) S.tg = autoTg(cleanS(S));
+  if (lb) for (const p of S.past) if (p.st === lb.st && p.et === lb.et && p.ev === lb.ev) { p.et = S.st; p.ev = S.sv; }
+  /* a chosen target follows the moved period in setS; one typed by hand stays */
   closeD($('sdlg')); st.dirty = false; setS(S);
   toast('Başlangıç okuması kaydedildi: ' + nf(S.sv, decOf(S.sv)) + ' m³');
 });
@@ -2105,6 +2298,8 @@ for (const id of ['remGc', 'kc-gc']) $(id).addEventListener('click', onGc);
 let bip = null;
 const isStandalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+/* Safari itself (other iPhone browsers name themselves: CriOS is Chrome, FxiOS Firefox, EdgiOS Edge) */
+const isIOSSafari = isIOS && /Safari\//.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|YaBrowser|DuckDuckGo/.test(navigator.userAgent);
 /* the browser offers to install only when the app is not installed: a flag from an earlier install is stale */
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); bip = e; lsDel('gt-inst'); if (st.ready) render(); });
 addEventListener('appinstalled', () => { bip = null; lsSet('gt-inst', '1'); render(); toast('Gaz Takip ana ekrana eklendi'); });
@@ -2114,23 +2309,45 @@ for (const id of ['inB', 'kc-inB']) $(id).addEventListener('click', doInstall);
 const instText = () => {
   if (isStandalone()) return 'Uygulama bu telefonda yüklü; simgesinden açabilirsin, internetsiz de çalışır.';
   if (bip) return 'Ana ekrana ekle; simgesinden açılsın ve internetsiz de çalışsın.';
-  const how = isIOS ? 'Safari’de alttaki Paylaş düğmesine (kare ve yukarı ok) bas, sonra “Ana Ekrana Ekle”yi seç. Ana ekrandaki uygulama Safari’deki kayıtları görmez: önce Yedek bölümünden yedeği indir, sonra uygulamada “Yedekten yükle”yi kullan.' : 'tarayıcının menüsünden (⋮) “Ana ekrana ekle” ya da “Uygulamayı yükle”yi seç.';
-  return lsGet('gt-inst') ? 'Daha önce yüklediysen ana ekrandaki Gaz Takip simgesinden aç; simge yoksa ' + how : how.charAt(0).toLocaleUpperCase('tr') + how.slice(1);
+  const how = isIOS ? 'Safari’de alttaki Paylaş düğmesine (kare ve yukarı ok) bas, sonra “Ana Ekrana Ekle”yi seç. Ana ekrandaki uygulama Safari’deki kayıtları görmez: önce Yedek bölümünden yedeği indir, sonra uygulamada “Yedekten yükle”yi kullan.' : 'Tarayıcının menüsünden (⋮) “Ana ekrana ekle” ya da “Uygulamayı yükle”yi seç.';
+  /* a flag from an earlier install may be stale (the app removed, or the install never finished): say both */
+  return (lsGet('gt-inst') ? 'Daha önce yüklediysen ana ekrandaki Gaz Takip simgesinden aç; simge yoksa: ' : '') + how;
 };
 
 /* ---- backup: one small file the user keeps ---- */
 const bkObj = () => ({ app: 'gaz-takip', v: 1, at: Date.now(), S: st.S, R: st.R, done: st.done });
 const bkName = ext => 'gaz-takip-yedek-' + dk(Date.now()) + ext;
-const bkMark = () => { lsSet('gt-bk', String(Date.now())); render(); };
+const BKL = 'gt-bkl';
+const bkMark = () => { lsSet('gt-bk', String(Date.now())); lsDel(BKL); render(); };
 const shareOK = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.txt', { type: 'text/plain' })] })); } catch (e) { return false; } };
-$('bkDl').addEventListener('click', () => { saveFile(bkName('.json'), JSON.stringify(bkObj()), 'application/json'); bkMark(); toast('Yedek dosyası indirildi (İndirilenler)'); });
-$('bkSh').addEventListener('click', async () => { try { await navigator.share({ files: [new File([JSON.stringify(bkObj())], bkName('.txt'), { type: 'text/plain' })], title: 'Gaz Takip yedeği' }); bkMark(); } catch (e) { if (!e || e.name !== 'AbortError') toast('Gönderilemedi; “Yedeği indir”i dene'); } });
+const bkDown = () => { saveFile(bkName('.json'), JSON.stringify(bkObj()), 'application/json'); bkMark(); toast('Yedek dosyası indirildi (İndirilenler)'); };
+const bkSend = async () => { try { await navigator.share({ files: [new File([JSON.stringify(bkObj())], bkName('.txt'), { type: 'text/plain' })], title: 'Gaz Takip yedeği' }); bkMark(); } catch (e) { if (!e || e.name !== 'AbortError') toast('Gönderilemedi; “Yedeği indir”i dene'); } };
+for (const id of ['bkDl', 'bkCdl']) $(id).addEventListener('click', bkDown);
+for (const id of ['bkSh', 'bkCsh']) $(id).addEventListener('click', bkSend);
 $('bkUp').addEventListener('click', () => $('bkFile').click());
+/* backup reminder on the main screen: no backup yet and at least 10 readings, or the last one is 30 days old and readings came after it */
+const bkDue = () => {
+  const lb = +lsGet('gt-bk') || 0, now = Date.now(), n = st.R.length, after = lb ? st.R.filter(r => (r.c || r.t) > lb).length : n;
+  if (!isSet(st.S) || now < (+lsGet(BKL) || 0)) return null;
+  return !lb ? (n >= 10 ? { lb, n } : null) : now - lb >= 30 * D && after > 0 ? { lb, n: after } : null;
+};
+const renderBk = () => {
+  const d = bkDue(), sh = shareOK();
+  $('bkC').hidden = !d;
+  if (!d) return;
+  $('bkCt').textContent = (d.lb ? 'Son yedeğin ' + fDMY.format(d.lb) + ' tarihli; o günden beri ' + d.n + ' okuma ekledin.' : 'Henüz yedek almadın ve ' + d.n + ' okuman var.') + ' Okumaların yalnızca bu telefonda duruyor; telefon değişir ya da tarayıcının verileri silinirse kaybolur. Yedeği kendine gönder ya da indir; yeni telefonda Ayarlar › Yedek › “Yedekten yükle” ile kaldığın yerden devam edersin.';
+  $('bkCi').hidden = !(isIOSSafari && !isStandalone());
+  $('bkCsh').hidden = !sh; $('bkCdl').classList.toggle('pri', !sh);
+  $('bkCn').textContent = (sh ? '“Yedeği gönder” dosyayı WhatsApp, Drive ya da e-postayla kendine göndermeni sağlar. ' : '') + '“Yedeği indir” dosyayı telefonun İndirilenler klasörüne kaydeder. “Sonra” bu hatırlatmayı 7 gün erteler.';
+};
+$('bkClater').addEventListener('click', () => { lsSet(BKL, String(Date.now() + 7 * D)); renderBk(); toast('Yedek hatırlatması 7 gün sonra yeniden çıkar.'); });
 const applyBackup = o => {
-  const S = cleanS(o.S), R = cleanR(o.R), done = cleanDone(o.done);
+  const S = tgpOf(o.S, cleanS(o.S)), R = cleanR(o.R), done = cleanDone(o.done);
   if (isSet(S)) recal(S);
   if (!wx || S.il !== wx.il) { wx = null; lsDel(WXK); }
   st.S = S; st.R = R; st.done = done; st.sel = null; st.dirty = false; st.helpChecked = true; lsSet('gt-help', '1');
+  /* the restored readings are in that backup file: it counts as the last backup */
+  lsSet('gt-bk', String(okn(o.at, 1.5e12, 2.5e12) && o.at <= Date.now() ? o.at : Date.now())); lsDel(BKL);
   wxApply(); saveLocal(); render();
   if (isSet(st.S)) { wxFetch(true); toast('Yedek yüklendi: ' + R.length + ' okuma'); }
   else toast('Yedekte dönem bilgisi eksik; kurulumu tamamla');
@@ -2145,9 +2362,10 @@ $('bkFile').addEventListener('change', async () => {
   ask('Yedek yüklensin mi?', 'Bu telefondaki okumaların ve ayarların yerine yedektekiler gelir (' + n + ' okuma' + (okn(o.at, 1.5e12, 2.5e12) ? ', ' + fDT.format(o.at) + ' tarihli' : '') + ').', 'Yükle', () => applyBackup(o));
 });
 $('wipe').addEventListener('click', () => ask('Tüm veriler silinsin mi?', 'Okumaların, ayarların ve görevlerin bu telefondan silinir. Önce yedek almak istersen Vazgeç’e bas.', 'Sil', () => {
-  for (const k of [LK, WXK, 'gt-help', 'gt-kur', 'gt-rem', 'gt-bk', NK, 'gt-bchk', 'gt-yeni']) lsDel(k);
+  /* the text size stays: it is how this phone is read, not the user's data */
+  for (const k of [LK, WXK, 'gt-help', 'gt-kur', 'gt-rem', 'gt-bk', BKL, NK, 'gt-bchk', 'gt-yeni']) lsDel(k);
   wx = null; st.S = clone(DEF); st.R = []; st.done = {}; st.sel = null; st.helpChecked = false; st.dirty = false;
-  wxApply(); $('kf').reset(); $('k-svp').replaceChildren(); ilBtn($('k-il'), '');
+  wxApply(); $('kf').reset(); $('k-svp').replaceChildren(); ilBtn($('k-il'), ''); for (const id of ['aw-a', 'aw-b']) $(id).value = ''; $('aw-err').textContent = '';
   render(); toast('Tüm veriler silindi');
 }));
 
@@ -2167,18 +2385,35 @@ const renderExtras = () => {
   $('howLim').textContent = S.il + ' için aylık limitler (BOTAŞ il tablosu, Sm³): ' + ml.join(', ') + '.' + (anyP ? ' * BOTAŞ henüz açıklamadı; son yayımlanan tablodaki değer kullanılıyor, açıklanınca kendiliğinden güncellenir.' : '');
   const w = Wat(Date.now());
   $('howSrc').textContent = 'Fiyat: BOTAŞ konut tarifesi (' + fDMY.format(dayMs(w.bas)) + ' itibarıyla 1. kademe ' + nf(w.k1, 3) + ', 2. kademe ' + nf(w.k2, 3) + ' TL/Sm³, KDV ve ÖTV hariç) ile iline özel farkın (dağıtım şirketinin sistem kullanım bedeli ve ÖTV) toplamı; üstüne KDV %' + TAR.kdv + '. Fark, ilindeki dağıtım şirketinin tarifesinden gelir; tutarı yazılı bir fatura girersen faturandan hesaplanır. 81 ilin fiyatını Ayarlar’da ilinin üstüne dokunarak karşılaştırabilirsin. Limitler ve fiyatlar her gün resmi kaynaklardan kontrol edilir; son kontrol: ' + fDMY.format(dayMs(TAR.kontrol)) + '.';
-  const kc = $('kurC'), hide = !!lsGet('gt-kur') || (inst && rem);
+  /* the third step: a bill with its amount whose last reading is this period's start, so the price comes from the user's own bill */
+  const lbill = linkedBill(S), bill = !!lbill && okn(lbill.tl, 1, 1e6), nb = lbill ? null : nearBill(S);
+  const kc = $('kurC'), hide = !!lsGet('gt-kur') || (inst && rem && bill);
   kc.hidden = hide;
   if (!hide) {
-    $('kch').textContent = inst || rem ? 'Bir adım kaldı' : 'Kurulumu tamamla';
+    const left = (inst ? 0 : 1) + (rem ? 0 : 1) + (bill ? 0 : 1);
+    $('kch').textContent = left >= 3 ? 'Kurulumu tamamla' : left === 2 ? 'İki adım kaldı' : 'Bir adım kaldı';
     $('kc-in').hidden = inst; $('kc-inT').textContent = it; $('kc-inB').hidden = !bip;
     $('kc-rem').classList.toggle('done', rem);
     $('kc-remT').textContent = rem ? 'Takvime ekledin. Hatırlatma gelmezse yeniden ekleyebilirsin.' : 'Telefonunun takvimi her gün okuma saatinde (' + rtStr(S.rt) + ') hatırlatsın.';
+    $('kc-bill').classList.toggle('done', bill);
+    $('kc-billT').textContent = billStepText(S, bill, nb);
+    $('kc-billB').textContent = bill ? 'Faturayı aç' : lbill || nb ? 'Faturayı tamamla' : 'Faturayı gir';
   }
 };
+/* why the bill matters: until a bill with its amount is in, prices are the province centre's distributor's list */
+const billStepText = (S, bill, nb) => {
+  const kq = ((TAR.fark || {}).kaynak || {})[S.il], co = Array.isArray(kq) && typeof kq[0] === 'string' && kq[0].length < 60 ? ' (' + kq[0] + ')' : '';
+  const chk = S.ind ? '.' : ' ve faturanın doğru kademeden kesilip kesilmediği kontrol edilir.';
+  if (bill) return S.feeSrc === 'fatura' ? 'Faturan girildi; TL tahminleri artık faturandaki fiyata göre.' : S.feeSrc === 'elle' ? 'Faturan girildi. Fiyat için Ayarlar’da kendi yazdığın değer kullanılıyor.' : 'Faturan girildi ama fiyat ondan hesaplanamadı; nedeni Geçmiş’te, faturanın altında yazıyor.';
+  if (nb) return 'Son faturan (' + fDM.format(nb.st) + ' – ' + fDM.format(nb.et) + ') girili ama son okuması dönemin başlangıcıyla (' + fDT.format(S.st) + ', ' + nf(S.sv, decOf(S.sv)) + ' m³) aynı değil. Faturayı açıp kaydedersen dönemin başlangıcı faturadaki son okumaya alınır, limit ve hedef buna göre hesaplanır' + (nb.tl == null ? '; tutarını da yazarsan fiyatın faturandan hesaplanır.' : '.');
+  if (S.feeSrc === 'fatura' && okn(S.feeAt, 1.5e12, 2.5e12)) return 'Fiyatın ' + fDMY.format(S.feeAt) + ' tarihinde biten faturandan hesaplanıyor. Şimdiki dönemi başlatan son faturanı da tutarıyla girersen fiyat en yeni faturana göre güncellenir' + chk;
+  if (S.feeSrc === 'elle') return 'Fiyat için Ayarlar’da kendi yazdığın değer kullanılıyor. ' + (S.ind ? 'Son faturanı da girersen geçmişinde durur ve sonraki dönemlerle karşılaştırılır.' : 'Son faturanı tutarı ve kademe satırlarıyla girersen faturanın doğru kademeden kesilip kesilmediği kontrol edilir.');
+  return 'Tutarı yazılı bir fatura girene kadar TL tahminleri il merkezindeki dağıtım şirketinin' + co + ' fiyatına dayanır. İlçende başka bir şirket varsa tahminler şaşabilir. Son faturanın tutarını yazarsan fiyatın faturandan hesaplanır' + chk;
+};
+$('kc-billB').addEventListener('click', () => { const lb = linkedBill(st.S), nb = lb ? null : nearBill(st.S); if (lb) openBill('past', lb); else openBill('start', nb || undefined); });
 
 /* ---- notices on the main screen: price and limit changes, a bill to check, what is new ---- */
-const YENI = '4';
+const YENI = '5';
 const lastBill = S => (S.past || []).slice().sort((a, b) => b.et - a.et)[0];
 const bKey = p => [p.st, p.et, p.tl, p.sm, p.sm2].join('|');
 const renderNotices = () => {
@@ -2190,6 +2425,7 @@ const renderNotices = () => {
   $('bwarn').hidden = !bw;
   if (bw) $('bwarnt').textContent = fDMY.format(p.st) + ' – ' + fDM.format(p.et) + ' faturası: ' + billShort(c);
   $('yeni').hidden = lsGet('gt-yeni') === YENI;
+  renderBk();
 };
 $('newsOk').addEventListener('click', () => { lsDel(NK); renderNotices(); toast('Değişiklikleri okudun'); });
 $('bwarnGo').addEventListener('click', () => { const p = lastBill(st.S); if (p) openBill('past', p); });
