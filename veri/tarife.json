@@ -1,14 +1,14 @@
 {
  "surum": 2,
- "kontrol": "2026-12-09",
+ "kontrol": "2026-12-12",
  "aciklama": "Gaz Takip veri dosyası. Uygulama bu dosyayı açılışta okur. Fiyatlar BOTAŞ konut toptan satış fiyatıdır (TL/Sm³, KDV ve ÖTV hariç). Her ilin farkı (dağıtım şirketinin sistem kullanım bedeli ve ÖTV) o ilin dağıtım şirketinin yayımladığı birim fiyattan çıkarılır; kullanıcı tutarı yazılı bir fatura girince uygulama kendi farkını faturasından hesaplar.",
  "kaynak": {"fiyat": "BOTAŞ Doğal Gaz Toptan Satış Fiyat Tarifesi, konut tüketicileri (Kademe-1 / Kademe-2)", "limit": "BOTAŞ, Kademeli fiyat uygulamasına esas aylık tüketim limitleri (Sm³)", "limit_belgeleri": ["https://www.botas.gov.tr/uploads/dosyaYoneticisi/325499-kfu_limitler.pdf", "https://www.botas.gov.tr/uploads/dosyaYoneticisi/188939-aylik-tuketim-limitleri1.pdf"], "il_fiyat": "Dağıtım şirketlerinin konut birim fiyatları (KDV dahil, il merkezindeki şirket), dogalgaztakip.com.tr il sayfaları; her sayfa şirketin resmi tarife bağlantısını gösterir. Kaynaklar fark.kaynak içinde.", "sehit_gazi": "Şehit aileleri ile muharip ve malul gazilere BOTAŞ konut toptan satış fiyatı üzerinden %50 indirim uygulanır ve kademe uygulanmaz (Aile ve Sosyal Hizmetler Bakanlığı; BOTAŞ tarifesi). fiyat[].ind bu indirimli fiyattır."},
  "fiyat": [{"bas": "2026-04-04", "k1": 10.625, "k2": 18.0, "kaynak": "BOTAŞ tarifesi, 4 Nisan 2026'dan itibaren", "ind": 5.3125}],
  "kdv": 20,
  "fark": {
-  "kontrol": "2026-12-07",
-  "sira": "Gümüşhane",
-  "varsayilan": 4.0333,
+  "kontrol": "2026-12-12",
+  "sira": "Niğde",
+  "varsayilan": 4.075,
   "not": "İl farkı = dağıtım şirketinin KDV dahil 1. kademe birim fiyatı ÷ (1 + KDV/100) − BOTAŞ 1. kademe fiyatı (TL/Sm³). Uygulamadaki il fiyatı = (BOTAŞ fiyatı + il farkı) × (1 + KDV/100). Kullanıcı tutarı yazılı bir fatura girince kendi farkı kullanılır. teyitsiz: fiyatı ikinci bir kaynakla doğrulanamayan iller; uygulama listede \"teyit bekliyor\" yazar.",
   "iller": {
    "Adana": 7.5167,
@@ -38,7 +38,7 @@
    "Denizli": 3.2083,
    "Diyarbakır": 3.1167,
    "Düzce": 3.1667,
-   "Edirne": 3.525,
+   "Edirne": 3.3103,
    "Elazığ": 2.1667,
    "Erzincan": 4.6917,
    "Erzurum": 6.4167,
@@ -48,7 +48,7 @@
    "Gümüşhane": 4.45,
    "Hakkari": 5.5333,
    "Hatay": 7.5167,
-   "Iğdır": 3.6417,
+   "Iğdır": 5.05,
    "Isparta": 4.7917,
    "İstanbul": 3.2417,
    "İzmir": 5.1167,
@@ -58,9 +58,9 @@
    "Kars": 3.5583,
    "Kastamonu": 4.4583,
    "Kayseri": 4.075,
-   "Kırıkkale": 3.5583,
-   "Kırklareli": 3.525,
-   "Kırşehir": 3.5583,
+   "Kırıkkale": 3.6439,
+   "Kırklareli": 3.3103,
+   "Kırşehir": 3.6439,
    "Kilis": 2.1417,
    "Kocaeli": 3.6917,
    "Konya": 3.475,
@@ -83,7 +83,7 @@
    "Sivas": 3.8667,
    "Şanlıurfa": 3.9833,
    "Şırnak": 5.5333,
-   "Tekirdağ": 3.525,
+   "Tekirdağ": 3.3103,
    "Tokat": 3.45,
    "Trabzon": 3.2083,
    "Tunceli": 7.1917,
@@ -121,7 +121,7 @@
    "Denizli": ["Enerya Denizli", "Kasım 2026", "https://portal.enerya.com.tr/DogalGazBirimFiyatlari/index.xhtml?city=20"],
    "Diyarbakır": ["Diyargaz", "Kasım 2026", "https://www.diyargaz.com.tr/content/prices-and-charges"],
    "Düzce": ["Aksa Düzce Ereğli", "Kasım 2026", "https://www.aksadogalgaz.com.tr/tr/musteri-hizmetleri/fiyat-tarifeleri/tasima-hizmet-tarifesi"],
-   "Edirne": ["Gazdaş Trakya", "Kasım 2026", "https://online.gazdastrakya.com.tr/evsel/satis-tarifeleri"],
+   "Edirne": ["Gazdaş Trakya", "Aralık 2026", "https://online.gazdastrakya.com.tr/evsel/satis-tarifeleri"],
    "Elazığ": ["Aksa Elazığ", "Kasım 2026", "https://www.aksadogalgaz.com.tr/tr/musteri-hizmetleri/fiyat-tarifeleri/tasima-hizmet-tarifesi"],
    "Erzincan": ["Enerya Erzincan", "Kasım 2026", "https://portal.enerya.com.tr/DogalGazBirimFiyatlari/index.xhtml?city=24"],
    "Erzurum": ["Palen", "Aralık 2026", "https://online.palen.com.tr/evsel/satis-tarifeleri"],
@@ -131,7 +131,7 @@
    "Gümüşhane": ["Aksa Gümüşhane Bayburt", "Kasım 2026", "https://www.aksadogalgaz.com.tr/tr/musteri-hizmetleri/fiyat-tarifeleri/tasima-hizmet-tarifesi"],
    "Hakkari": ["Akmercan Hakkari Şırnak", "Aralık 2026", ""],
    "Hatay": ["Aksa Çukurova", "Kasım 2026", "https://www.aksadogalgaz.com.tr/tr/musteri-hizmetleri/fiyat-tarifeleri/tasima-hizmet-tarifesi"],
-   "Iğdır": ["Doğugaz Iğdır", "Ağustos 2025", "https://www.lexpera.com.tr/resmi-gazete/metin/enerji-piyasasi-duzenleme-kurulunun-24-07-2025-tarihli-ve-13657-13658-13659-13660-13661-ve-13662/1/madde-2"],
+   "Iğdır": ["Doğugaz Iğdır", "Aralık 2026", "https://dogalgaztakip.com.tr/igdir-dogalgaz-kademe-limiti/ (abone faturasından hesaplanmış)"],
    "Isparta": ["Torosgaz Isparta Burdur", "Kasım 2026", "https://portal.torosgaz.com.tr/AybsPlus.Portal/birimfiyatlar"],
    "İstanbul": ["İGDAŞ", "Aralık 2026", "https://igdas.istanbul/musteri-hizmetleri/fiyat-tarifeleri/perakende-satis-fiyatlari"],
    "İzmir": ["İzmirgaz", "Kasım 2026", "https://www.izmirgaz.com.tr/musteri_hizmetleri.php?data=id44"],
@@ -141,9 +141,9 @@
    "Kars": ["Doğugaz Kars Ardahan", "Ağustos 2025", "https://www.lexpera.com.tr/resmi-gazete/metin/enerji-piyasasi-duzenleme-kurulunun-24-07-2025-tarihli-ve-13657-13658-13659-13660-13661-ve-13662/1/madde-2"],
    "Kastamonu": ["Kargaz", "Aralık 2026", "https://online.kargaz.com.tr/dxTarifeler.aspx"],
    "Kayseri": ["Aksa Kayseri", "Aralık 2026", "https://www.aksadogalgaz.com.tr/tr/musteri-hizmetleri/fiyat-tarifeleri/tasima-hizmet-tarifesi"],
-   "Kırıkkale": ["Kırgaz", "Kasım 2026", "https://www.kirgaz.com.tr/dogalgaz-satis-fiyatlari"],
-   "Kırklareli": ["Gazdaş Trakya", "Kasım 2026", "https://online.gazdastrakya.com.tr/evsel/satis-tarifeleri"],
-   "Kırşehir": ["Kırgaz", "Kasım 2026", "https://www.kirgaz.com.tr/dogalgaz-satis-fiyatlari"],
+   "Kırıkkale": ["Kırgaz", "Aralık 2026", "https://www.kirgaz.com.tr/dogalgaz-satis-fiyatlari"],
+   "Kırklareli": ["Gazdaş Trakya", "Aralık 2026", "https://online.gazdastrakya.com.tr/evsel/satis-tarifeleri"],
+   "Kırşehir": ["Kırgaz", "Aralık 2026", "https://www.kirgaz.com.tr/dogalgaz-satis-fiyatlari"],
    "Kilis": ["Gazdaş Gaziantep", "Kasım 2026", "https://online.gazdasgaziantep.com.tr/evsel/satis-tarifeleri"],
    "Kocaeli": ["İzgaz", "Aralık 2026", "https://online.izgaz.com.tr/evsel/satis-tarifeleri"],
    "Konya": ["Enerya Konya", "Kasım 2026", "https://portal.enerya.com.tr/DogalGazBirimFiyatlari/index.xhtml?city=42"],
@@ -166,7 +166,7 @@
    "Sivas": ["Aksa Sivas", "Kasım 2026", "https://www.aksadogalgaz.com.tr/tr/musteri-hizmetleri/fiyat-tarifeleri/tasima-hizmet-tarifesi"],
    "Şanlıurfa": ["Aksa Şanlıurfa", "Aralık 2026", "https://www.aksadogalgaz.com.tr/tr/musteri-hizmetleri/fiyat-tarifeleri/tasima-hizmet-tarifesi"],
    "Şırnak": ["Akmercan Hakkari Şırnak", "Aralık 2026", ""],
-   "Tekirdağ": ["Gazdaş Trakya", "Kasım 2026", "https://online.gazdastrakya.com.tr/evsel/satis-tarifeleri"],
+   "Tekirdağ": ["Gazdaş Trakya", "Aralık 2026", "https://online.gazdastrakya.com.tr/evsel/satis-tarifeleri"],
    "Tokat": ["Aksa Tokat Amasya", "Kasım 2026", "https://www.aksadogalgaz.com.tr/tr/musteri-hizmetleri/fiyat-tarifeleri/tasima-hizmet-tarifesi"],
    "Trabzon": ["Aksa Karadeniz", "Kasım 2026", "https://www.aksadogalgaz.com.tr/tr/musteri-hizmetleri/fiyat-tarifeleri/tasima-hizmet-tarifesi"],
    "Tunceli": ["Akmercan Tunceli", "Aralık 2026", ""],
@@ -176,7 +176,7 @@
    "Yozgat": ["Sürmeli", "Aralık 2026", "https://online.surmeligaz.com.tr/dxTarifeler.aspx"],
    "Zonguldak": ["Akmercan Batıkar", "Aralık 2026", ""]
   },
-  "teyitsiz": ["Adıyaman", "Edirne", "Kırklareli", "Tekirdağ"]
+  "teyitsiz": ["Adıyaman", "Iğdır"]
  },
  "limit": {
   "ay": {
@@ -274,5 +274,5 @@
    "2026-12": {"Adana":155.93,"Adıyaman":307.74,"Afyonkarahisar":421.66,"Ağrı":607.6,"Aksaray":411.69,"Amasya":366.63,"Ankara":420.0,"Antalya":157.94,"Ardahan":732.29,"Artvin":385.61,"Aydın":206.5,"Balıkesir":313.16,"Bartın":318.06,"Batman":402.94,"Bayburt":600.08,"Bilecik":356.39,"Bingöl":462.79,"Bitlis":588.61,"Bolu":420.7,"Burdur":368.81,"Bursa":281.66,"Çanakkale":223.39,"Çankırı":436.63,"Çorum":437.06,"Denizli":260.93,"Diyarbakır":415.54,"Düzce":301.53,"Edirne":334.43,"Elazığ":439.69,"Erzincan":509.43,"Erzurum":696.94,"Eskişehir":413.0,"Gaziantep":346.68,"Giresun":204.58,"Gümüşhane":486.68,"Hakkari":527.1,"Hatay":234.41,"Iğdır":502.08,"Isparta":358.66,"İstanbul":259.35,"İzmir":196.23,"Kahramanmaraş":317.71,"Karabük":395.41,"Karaman":406.18,"Kars":682.06,"Kastamonu":470.75,"Kayseri":489.21,"Kırıkkale":410.64,"Kırklareli":348.86,"Kırşehir":446.86,"Kilis":280.44,"Kocaeli":231.09,"Konya":454.56,"Kütahya":431.81,"Malatya":435.31,"Manisa":262.59,"Mardin":335.91,"Mersin":106.4,"Muğla":318.59,"Muş":543.9,"Nevşehir":437.94,"Niğde":445.73,"Ordu":222.69,"Osmaniye":192.06,"Rize":255.41,"Sakarya":251.3,"Samsun":219.1,"Siirt":359.63,"Sinop":206.59,"Sivas":510.74,"Şanlıurfa":267.49,"Şırnak":349.91,"Tekirdağ":294.96,"Tokat":391.13,"Trabzon":214.99,"Tunceli":459.9,"Uşak":378.18,"Van":514.5,"Yalova":250.86,"Yozgat":481.86,"Zonguldak":243.51}
   }
  },
- "gecmis": [{"tarih": "2026-12-07", "not": "İlk sürüm: BOTAŞ 4 Nisan 2026 konut tarifesi (10,625 / 18 TL/Sm³); il limitleri Nisan 2026 tablosu ve 30 Ekim 2026 Kasım–Aralık güncellemesi."}, {"tarih": "2026-12-07", "not": "81 ilin dağıtım şirketi farkı, şirketlerin Kasım–Aralık 2026 konut birim fiyatlarından eklendi (Denizli 16,60 / 25,45 TL, KDV dahil)."}, {"tarih": "2026-12-07", "not": "Şehit yakını / gazi indirimli fiyatı (5,3125 TL/Sm³) eklendi. 10 ilin fiyatı ikinci kaynakla karşılaştırıldı: Muğla (Finansmetre, Kasım 22,38 TL), Tunceli ve Sinop (EPDK sistem kullanım bedelleri) tutarlı; Adıyaman doğrulanamadı."}, {"tarih": "2026-12-07", "not": "EPDK'nın 3 Aralık 2026 tarihli 15093 sayılı kararıyla Trakya Bölgesi Doğal Gaz Dağıtım'ın (Gazdaş Trakya) 0–100 bin Sm³ sistem kullanım bedeli 4 Aralık'tan itibaren 3,466881'den 3,163528 TL/Sm³'e indi. Edirne, Kırklareli ve Tekirdağ'ın il sayfasında Aralık fiyatı henüz yok; bu üç il teyit bekliyor listesine alındı, fiyatlarına dokunulmadı."}]
+ "gecmis": [{"tarih": "2026-12-07", "not": "İlk sürüm: BOTAŞ 4 Nisan 2026 konut tarifesi (10,625 / 18 TL/Sm³); il limitleri Nisan 2026 tablosu ve 30 Ekim 2026 Kasım–Aralık güncellemesi."}, {"tarih": "2026-12-07", "not": "81 ilin dağıtım şirketi farkı, şirketlerin Kasım–Aralık 2026 konut birim fiyatlarından eklendi (Denizli 16,60 / 25,45 TL, KDV dahil)."}, {"tarih": "2026-12-07", "not": "Şehit yakını / gazi indirimli fiyatı (5,3125 TL/Sm³) eklendi. 10 ilin fiyatı ikinci kaynakla karşılaştırıldı: Muğla (Finansmetre, Kasım 22,38 TL), Tunceli ve Sinop (EPDK sistem kullanım bedelleri) tutarlı; Adıyaman doğrulanamadı."}, {"tarih": "2026-12-07", "not": "EPDK'nın 3 Aralık 2026 tarihli 15093 sayılı kararıyla Trakya Bölgesi Doğal Gaz Dağıtım'ın (Gazdaş Trakya) 0–100 bin Sm³ sistem kullanım bedeli 4 Aralık'tan itibaren 3,466881'den 3,163528 TL/Sm³'e indi. Edirne, Kırklareli ve Tekirdağ'ın il sayfasında Aralık fiyatı henüz yok; bu üç il teyit bekliyor listesine alındı, fiyatlarına dokunulmadı."}, {"tarih": "2026-12-12", "not": "Kırıkkale ve Kırşehir, Kırgaz'ın Aralık 2026 tarifesinden (17,12 / 25,97 TL) güncellendi. Edirne, Kırklareli ve Tekirdağ, Gazdaş Trakya'nın 4 Aralık'tan beri geçerli tarifesinden (EPDK 15093; 16,72 / 25,57 TL) güncellendi; ikinci kaynakla teyit edildiler. Iğdır'ın il sayfası, şirket fiyat yayımlamadığı için bir abone faturasından hesaplanan Aralık 2026 fiyatını (18,81 / 27,66 TL) gösteriyor; fiyat bu değerle güncellendi, Iğdır teyit bekliyor listesine alındı."}]
 }
