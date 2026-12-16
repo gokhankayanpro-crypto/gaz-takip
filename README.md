@@ -38,11 +38,11 @@ Doğalgaz sayacını her akşam okuyup kademe limitini aşmamak için küçük b
 
 ## Kurulum
 
-1. Linki telefonda Chrome ya da Safari ile aç.
+1. Linki telefonda Chrome ya da Safari ile aç. Link Claude, WhatsApp ya da Gmail içinde açıldıysa menüden **Chrome'da aç**'ı seç; uygulamaların kendi tarayıcısında ana ekrana ekleme seçeneği yoktur.
 2. Android'de menüden **Ana ekrana ekle** ya da **Uygulamayı yükle**'yi seç. iPhone'da **Paylaş → Ana Ekrana Ekle**'yi seç.
 3. İlk açılışta ilini, termostat durumunu ve son faturadaki okuma tarihi ile son endeksi gir.
 
-Ayarlar › Uygulama bölümü, uygulama ana ekrandaki simgesinden açıldıysa “yüklü” der. Tarayıcıda açıldıysa ve tarayıcı kurmayı teklif ediyorsa “Ana ekrana ekle” düğmesi çıkar; teklif etmiyorsa (iPhone Safari, Firefox, Samsung Internet) elle ekleme adımlarını yazar.
+Ayarlar'ın en üstündeki **Telefona ekle** bölümü bunu uygulamanın içinden de gösterir. Tarayıcı kurmayı teklif ediyorsa tek bir **Telefona ekle** düğmesi çıkar. Teklif etmiyorsa (başka bir uygulamanın içinde, iPhone Safari, Samsung İnternet, Firefox) adımları numaralı yazar; Android'de **Chrome'da aç** düğmesi de çıkar. Uygulama ana ekrandaki simgesinden açıldıysa bu bölüm gizlenir. Özet'teki **Kurulumu tamamla** kartındaki **Nasıl eklenir?** düğmesi de bu bölümü açar.
 
 ## Gizlilik
 

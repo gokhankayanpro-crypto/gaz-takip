@@ -216,6 +216,10 @@ th{font-weight:600;color:var(--mut)}
 .kurc .kstep p{margin-top:2px}
 .kurc .kstep .btns{margin-top:10px}
 .kurc .kstep.done b::after{content:" ✓";color:var(--green)}
+.insl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px;counter-reset:is}
+.insl li{counter-increment:is;display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4}
+.insl li::before{content:counter(is);flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:-1px;border-radius:50%;background:var(--bsoft);color:var(--blue);font-weight:700;font-size:13px}
+#inC{scroll-margin-top:16px;transition:box-shadow .3s}#inC.flash{box-shadow:0 0 0 3px var(--blue),var(--shadow)}
 .x{font-size:28px;line-height:1}
 
 /* page titles, lists */
@@ -677,7 +681,7 @@ dialog h2{font-weight:800;letter-spacing:-.015em;color:var(--navy)}
  </section>
  <section class="card kurc" id="kurC" aria-labelledby="kch" hidden>
   <div class="row" style="align-items:center"><h2 class="h2" id="kch">Kurulumu tamamla</h2><button class="ib x" id="kcX" type="button" aria-label="Kapat">×</button></div>
-  <div class="kstep" id="kc-in"><b>Ana ekrana ekle</b><p class="mut" id="kc-inT"></p><button class="btn pri" id="kc-inB" type="button" style="margin-top:10px" hidden>Ana ekrana ekle</button></div>
+  <div class="kstep" id="kc-in"><b>Telefona ekle</b><p class="mut" id="kc-inT"></p><button class="btn pri" id="kc-inB" type="button" style="margin-top:10px">Telefona ekle</button></div>
   <div class="kstep" id="kc-rem"><b>Her akşam hatırlatsın</b><p class="mut" id="kc-remT"></p><div class="btns"><button class="btn" id="kc-ics" type="button">Takvime ekle</button><a class="btn" id="kc-gc" target="_blank" rel="noopener">Google Takvim</a></div></div>
   <div class="kstep" id="kc-bill"><b>Son faturanı tam gir</b><p class="mut" id="kc-billT"></p><div class="btns"><button class="btn" id="kc-billB" type="button">Faturayı gir</button></div></div>
  </section>
@@ -714,6 +718,7 @@ dialog h2{font-weight:800;letter-spacing:-.015em;color:var(--navy)}
    <li><b>Limit kullanımı:</b> Dönem limiti kartında limitin yüzde kaçını kullandığın, “Şu ana kadar” kutusunda faturadaki gibi Sm³ karşılığı yazıyor.</li>
    <li><b>Okuma kapsamı:</b> Geçmiş’te dönemin kaç günü okunduğunu, okunmayan günleri ve yanlış yazılmış olabilecek, geriye giden okumaları görürsün.</li>
    <li><b>Açık mavi görünüm:</b> Beyaz kartlar ve yuvarlak simgeler. Özet kartının rengi durumu gösterir: mavi yolunda, sarı hedefin biraz üstünde, kırmızı limit riski. Düz görünüm için Ayarlar › Görünüm › “Sade”.</li>
+   <li><b>Telefona ekle:</b> Ayarlar’ın en üstünde; telefonuna adım adım nasıl ekleyeceğini gösterir. Menüde ekleme seçeneği çıkmıyorsa “Chrome’da aç” düğmesiyle sayfayı Chrome’da aç.</li>
   </ul>
   <details class="yold"><summary>Önceki yenilikler</summary><ul class="nl">
    <li><b>Açık ya da koyu renk:</b> Ayarlar › Görünüm › Renk bölümünden hep açık ya da hep koyu seçebilirsin; “Otomatik” telefonunun ayarına uyar.</li>
@@ -724,7 +729,6 @@ dialog h2{font-weight:800;letter-spacing:-.015em;color:var(--navy)}
    <li><b>Hedefin:</b> Ayarlar’da “Limiti aşmayayım”, “Biraz tasarruf” ya da “Çok tasarruf” seçebilirsin; günlük hedef buna göre hesaplanır.</li>
    <li><b>Yedek hatırlatması:</b> Okumaların yalnızca bu telefonda durur. Uzun süre yedek almazsan burada hatırlatılır; yedeği WhatsApp, Drive ya da e-postayla kendine gönderebilirsin.</li>
    <li><b>Büyük yazı:</b> Ayarlar › Görünüm bölümünden yazıları büyütebilirsin.</li>
-   <li><b>Ana ekrana ekle:</b> Uygulama bu telefonda yüklü değilse Ayarlar artık bunu doğru söylüyor ve nasıl ekleneceğini gösteriyor.</li>
   </ul></details>
   <div class="btns"><button class="btn pri" id="yeniOk" type="button">Anladım</button></div>
  </section>
@@ -867,6 +871,14 @@ dialog h2{font-weight:800;letter-spacing:-.015em;color:var(--navy)}
  <div class="vh"><h2>Ayarlar</h2><p class="mut">Rakamlar son faturandan ve ilinin BOTAŞ limitlerinden geliyor.</p></div>
  <div class="card"><button class="btn pri wide" id="newB" type="button">Yeni fatura geldi</button><p class="hint" style="margin-top:8px">Faturadaki son endeksi girince yeni dönem başlar; eski dönem Geçmiş’te kalır. Tutarı ve kademe satırlarını da yazarsan uygulama faturanın doğru kesilip kesilmediğini kontrol eder.</p></div>
 
+ <section class="card" id="inC" aria-labelledby="inh"><div class="cti"><span class="tic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M12 7.5v6M9 10.5h6M10.5 18h3"/></svg></span><h3 class="ct" id="inh">Telefona ekle</h3></div>
+  <p class="hint" id="inT" style="margin-top:8px"></p>
+  <ol class="insl" id="inL" hidden></ol>
+  <p class="hint" id="inA" style="margin-top:14px" hidden></p>
+  <div class="btns" id="inBs"><button class="btn pri" id="inB" type="button" hidden>Telefona ekle</button><a class="btn" id="inCh" hidden>Chrome’da aç</a></div>
+  <p class="hint" id="inN" style="margin-top:12px" hidden></p>
+ </section>
+
  <h3 class="gh">Sayaçlar</h3>
  <section class="card" id="sayC" aria-label="Sayaçlar">
   <div class="msl" id="sayL"></div>
@@ -955,7 +967,6 @@ dialog h2{font-weight:800;letter-spacing:-.015em;color:var(--navy)}
   <p class="hint" style="margin-top:10px">Hesaplar her görünümde aynıdır; yalnızca görünüş değişir. Göz yoruluyorsa “Sade”yi ya da “Koyu”yu, yazılar zor okunuyorsa “Büyük”ü seç. Bu ayarlar yalnızca bu telefonda saklanır; yedeğe girmez.</p>
  </div>
  <a class="card lnkc" id="otLink" href="https://gokhankayanpro-crypto.github.io/odeme-takibi/" target="_blank" rel="noopener"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v4"/><path d="M4 7.5v10A2.5 2.5 0 0 0 6.5 20H20V9H6.5A2.5 2.5 0 0 1 4 7.5z"/><circle cx="16" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="sw"><span class="fk">Kardeş uygulama</span><span class="ft">Ödeme Takibi</span><span class="lnkt">Doğalgaz faturan dahil bütün faturalarını, kartlarını ve taksitlerini tek yerde takip et; ödeme gününü kaçırma.</span></span></a>
- <div class="card"><h3 class="ct">Uygulama</h3><p class="hint" id="inT" style="margin-top:4px"></p><button class="btn pri" id="inB" type="button" style="margin-top:12px" hidden>Ana ekrana ekle</button></div>
  <div class="card">
   <p class="store" id="store"></p>
   <details><summary>Hesap nasıl yapılıyor?</summary>
@@ -1088,6 +1099,7 @@ dialog h2{font-weight:800;letter-spacing:-.015em;color:var(--navy)}
   <li><b>Başka bir ev de mi var?</b> Yazlık ya da annenin evi gibi başka bir sayacı Ayarlar › Sayaçlar’dan ekle. Sayaçlar arasında en üstteki sayaç adına dokunarak geçersin.</li>
   <li><b>Yazılar küçük ya da renkler yorucu mu?</b> Ayarlar › Görünüm bölümünden yazıyı büyütebilir, “Sade” tasarıma ya da koyu renge geçebilirsin.</li>
   <li><b>Yanlış mı yazdın?</b> Son okumanın yanındaki “Düzelt”e ya da Geçmiş’te okumanın üstüne dokun; ilk okuma dahil hepsi düzeltilir.</li>
+  <li><b>Telefona ekle.</b> Ayarlar’ın en üstündeki “Telefona ekle” bölümü adım adım gösterir; ana ekrandaki simgesinden açılır, internetsiz de çalışır.</li>
   <li><b>Kısayol:</b> Android’de ana ekrandaki Gaz Takip simgesine basılı tut; “Sayacı oku” ile okuma ekranı doğrudan açılır.</li>
  </ol>
  <h3 class="gl" id="thh2" style="margin-top:18px">Evinde oda termostatı var mı?</h3><div class="seg" role="radiogroup" aria-labelledby="thh2"><label><input type="radio" name="th2" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen, Cosa gibi</small></span></label><label><input type="radio" name="th2" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th2" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla çalışıyor</small></span></label></div>
@@ -2669,14 +2681,47 @@ const isIOSSafari = isIOS && /Safari\//.test(navigator.userAgent) && !/CriOS|Fxi
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); bip = e; lsDel('gt-inst'); if (st.ready) render(); });
 addEventListener('appinstalled', () => { bip = null; lsSet('gt-inst', '1'); render(); toast('Gaz Takip ana ekrana eklendi'); });
 const doInstall = async () => { if (!bip) return; const p = bip; bip = null; try { p.prompt(); const r = await p.userChoice; if (r && r.outcome === 'accepted') lsSet('gt-inst', '1'); } catch (e) { } render(); };
-for (const id of ['inB', 'kc-inB']) $(id).addEventListener('click', doInstall);
+$('inB').addEventListener('click', doInstall);
+const isAndroid = /android/i.test(navigator.userAgent);
+/* opens this page in Chrome itself: a page opened from another app (Claude, WhatsApp, Gmail) runs in that app's browser, whose menu has no "add to home screen" */
+const chromeUrl = () => 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.origin + location.pathname) + ';end';
+/* the setup card's button installs when the browser offers it, otherwise it shows the steps in Ayarlar */
+const showInst = () => {
+  show('ayar');
+  const c = $('inC'); if (c.hidden) return;
+  requestAnimationFrame(() => { c.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 1800); });
+};
+$('kc-inB').addEventListener('click', () => { if (bip) doInstall(); else showInst(); });
 /* "installed" only when opened from the home-screen icon; in a browser tab always say how to install */
 const instText = () => {
   if (isStandalone()) return 'Uygulama bu telefonda yüklü; simgesinden açabilirsin, internetsiz de çalışır.';
-  if (bip) return 'Ana ekrana ekle; simgesinden açılsın ve internetsiz de çalışsın.';
-  const how = isIOS ? 'Safari’de alttaki Paylaş düğmesine (kare ve yukarı ok) bas, sonra “Ana Ekrana Ekle”yi seç. Ana ekrandaki uygulama Safari’deki kayıtları görmez: önce Yedek bölümünden yedeği indir, sonra uygulamada “Yedekten yükle”yi kullan.' : 'Tarayıcının menüsünden (⋮) “Ana ekrana ekle” ya da “Uygulamayı yükle”yi seç.';
+  if (bip) return 'Tek dokunuşla ana ekrana ekle; simgesinden açılsın, internetsiz de çalışsın.';
   /* a flag from an earlier install may be stale (the app removed, or the install never finished): say both */
-  return (lsGet('gt-inst') ? 'Daha önce yüklediysen ana ekrandaki Gaz Takip simgesinden aç; simge yoksa: ' : '') + how;
+  return (lsGet('gt-inst') ? 'Daha önce eklediysen ana ekrandaki Gaz Takip simgesinden aç; simge yoksa yeniden ekle. ' : '') + 'Ana ekrana simge olarak ekle; tek dokunuşla açılsın, internetsiz de çalışsın.';
+};
+/* where to tap, when the browser has not offered to install */
+const instSteps = () => isIOS
+  ? [(isIOSSafari ? '' : 'Bu sayfayı Safari’de aç. ') + 'Paylaş düğmesine dokun (kare ve yukarı ok; alttaki çubukta ya da ⋯ menüsünde).', 'Listede “Ana Ekrana Ekle”yi seç.', 'Sağ üstteki “Ekle”ye dokun; Gaz Takip simgesi ana ekrana gelir.']
+  : ['Tarayıcının sağ üstündeki ⋮ (üç nokta) menüsüne dokun.', '“Ana ekrana ekle” ya da “Uygulamayı yükle”yi seç.', '“Yükle”ye ya da “Ekle”ye dokun; Gaz Takip simgesi ana ekrana gelir.'];
+/* a page opened from another app runs in that app's browser: say so next to "Chrome’da aç" */
+const instAway = () => isAndroid ? 'Menüde bu seçenek yoksa sayfa başka bir uygulamanın (Claude, WhatsApp, Gmail) içinde açılmıştır. Chrome’da aç, orada yeniden dene:' : '';
+const instNote = () => isIOS
+  ? 'Ana ekrandaki uygulama Safari’deki kayıtları görmez: önce Yedek bölümünden yedeği indir, sonra uygulamada “Yedekten yükle”yi kullan.'
+  : (isAndroid ? 'Samsung İnternet’te: alttaki ≡ menüsü › “Sayfayı ekle” › “Ana ekran”. ' : '') + 'Menüde ekleme yerine “aç” seçeneği varsa uygulama zaten yüklü; ana ekrandaki Gaz Takip simgesinden aç.';
+const renderInst = () => {
+  const inst = isStandalone(), manual = !inst && !bip;
+  $('inC').hidden = inst;
+  if (inst) return;
+  $('inT').textContent = manual ? (lsGet('gt-inst') ? 'Daha önce eklediysen ana ekrandaki Gaz Takip simgesinden aç; simge yoksa şöyle ekle:' : 'Ana ekrana simge olarak ekle; tek dokunuşla açılsın, internetsiz de çalışsın. Şöyle:') : instText();
+  $('inL').hidden = !manual;
+  if (manual) $('inL').replaceChildren(...instSteps().map(t => el('li', null, t)));
+  $('inB').hidden = !bip;
+  $('inCh').hidden = !(manual && isAndroid); if (manual && isAndroid) $('inCh').href = chromeUrl();
+  $('inBs').hidden = $('inB').hidden && $('inCh').hidden;
+  const aw = manual ? instAway() : '';
+  $('inA').hidden = !aw; $('inA').textContent = aw;
+  $('inBs').style.marginTop = aw ? '10px' : '';
+  $('inN').hidden = !manual; $('inN').textContent = manual ? instNote() : '';
 };
 
 /* ---- backup: one small file the user keeps ---- */
@@ -2863,7 +2908,7 @@ $('kcX').addEventListener('click', () => { lsSet('gt-kur', '1'); render(); });
 const renderExtras = () => {
   const S = st.S, inst = isStandalone(), rem = !!lsGet('gt-rem'), it = instText(), gc = gcalUrl();
   $('remGc').href = gc; $('kc-gc').href = gc;
-  $('inT').textContent = it; $('inB').hidden = !bip || inst;
+  renderInst();
   $('remT').textContent = 'Telefonunun takvimi her gün okuma saatinde (' + rtStr(S.rt) + ') “Gaz sayacını oku” diye hatırlatsın.' + (rem ? ' Daha önce ekledin; okuma saatini değiştirirsen yenisini ekleyip eskisini takvimden sil.' : '');
   const lb = +lsGet('gt-bk') || 0;
   $('bkT').textContent = lb ? 'Son yedek: ' + fDT.format(lb) + '.' : st.R.length >= 5 ? 'Henüz yedek almadın. Ayda bir yedek almak iyi olur.' : 'Henüz yedek almadın.';
@@ -2881,7 +2926,7 @@ const renderExtras = () => {
   if (!hide) {
     const left = (inst ? 0 : 1) + (rem ? 0 : 1) + (bill ? 0 : 1);
     $('kch').textContent = left >= 3 ? 'Kurulumu tamamla' : left === 2 ? 'İki adım kaldı' : 'Bir adım kaldı';
-    $('kc-in').hidden = inst; $('kc-inT').textContent = it; $('kc-inB').hidden = !bip;
+    $('kc-in').hidden = inst; $('kc-inT').textContent = it; $('kc-inB').textContent = bip ? 'Telefona ekle' : 'Nasıl eklenir?';
     $('kc-rem').classList.toggle('done', rem);
     $('kc-remT').textContent = rem ? 'Takvime ekledin. Hatırlatma gelmezse yeniden ekleyebilirsin.' : 'Telefonunun takvimi her gün okuma saatinde (' + rtStr(S.rt) + ') hatırlatsın.';
     $('kc-bill').classList.toggle('done', bill);
