@@ -1,13 +1,22 @@
+# Gaz Takip izleme: il fiyatlarını, Resmî Gazete'yi ve BOTAŞ'ı her sabah yapay zekâ kullanmadan
+# kontrol eder (tools/izleme.py). Sonuç tools/izleme.json'a yazılır; Claude'un 08:59'daki günlük
+# görevi önce bu raporu okur. Ayrıntı: tools/GUNCELLEME.md
 name: Gaz Takip izleme
 
 on:
+  # schedule:   (deneme bitince açılacak)
+  #   - cron: "23 3 * * *"
   workflow_dispatch:
     inputs:
       kip:
-        description: "ham: sayfaları indir (hata ayıklama)"
-        default: ham
+        description: "normal: kontrol et ve kaydet | kuru: yalnızca raporu göster | ham: sayfaları indir (hata ayıklama)"
+        default: normal
         type: choice
-        options: [ham]
+        options: [normal, kuru, ham]
+      secenek:
+        description: "Ek seçenekler, ör. --il=Ordu,Rize --rg=20261204"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -16,12 +25,41 @@ concurrency:
   group: izleme
   cancel-in-progress: false
 
+env:
+  IZLEME_MESAJ: /tmp/izleme-mesaj.txt
+
 jobs:
   izle:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Ham sayfaları indir
-        if: inputs.kip == 'ham'
-        run: python3 tools/izleme.py --ham ham --yazdir
+
+      - name: PDF okuyucu
+        run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null)
+
+      - name: Kontrol
+        env:
+          KIP: ${{ inputs.kip || 'normal' }}
+          SECENEK: ${{ inputs.secenek }}
+        run: |
+          case "$KIP" in
+            ham)  python3 tools/izleme.py --ham ham --yazdir ;;
+            kuru) python3 tools/izleme.py --kuru $SECENEK ;;
+            *)    python3 tools/izleme.py $SECENEK ;;
+          esac
+
+      - name: Kaydet
+        if: ${{ (inputs.kip || 'normal') == 'normal' }}
+        run: |
+          git config user.name "Gaz Takip izleme"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add veri/tarife.json tools/izleme.json
+          if git diff --cached --quiet; then echo "Kaydedilecek değişiklik yok"; exit 0; fi
+          git commit -q -F "$IZLEME_MESAJ"
+          for i in 1 2 3; do
+            git push -q origin HEAD:main && exit 0
+            sleep 10
+            git pull -q --rebase origin main || { git rebase --abort; exit 1; }
+          done
+          exit 1
