@@ -35,8 +35,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: PDF okuyucu
-        run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils >/dev/null)
+      - name: PDF ve OCR araçları
+        continue-on-error: true   # kurulamazsa betik taranmış belgeleri Claude'a bırakır
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-tur >/dev/null
 
       - name: Kontrol
         env:

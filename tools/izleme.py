@@ -304,25 +304,58 @@ def kaydet(T, yenilenen, simdi):
 
 # ---------------------------------------------------------------- 2. Resmî Gazete
 
-ANAHTAR = ['sistem kullanım bedel', 'perakende satış tarife', 'dağıtım bedel']
+# Taranmış (OCR'li) metinde Türkçe harfler bozulabilir; karşılaştırmalar harfleri sadeleştirerek yapılır.
+ANAHTAR = ['sistem kullanim bedel', 'perakende satis tarife', 'dagitim bedel']
+DOGALGAZ = ['dogal gaz', 'dogalgaz']
+
+
+def sade(s):
+    return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9.]+', ' ', kucuk(s).translate(TR))).strip()
+
+
+def pdf_metni(govde):
+    """PDF'in metni; metin katmanı yoksa (taranmış belge) ilk 12 sayfayı Türkçe OCR ile okur."""
+    try:
+        r = subprocess.run(['pdftotext', '-q', '-layout', '-', '-'], input=govde, capture_output=True, timeout=120)
+        t = r.stdout.decode('utf-8', 'replace')
+    except Exception:
+        t = ''
+    if len(t.strip()) >= 200:
+        return t, False
+    import shutil
+    if not (shutil.which('pdftoppm') and shutil.which('tesseract')):
+        return t, False
+    parca = []
+    with tempfile.TemporaryDirectory() as d:
+        yol = os.path.join(d, 'belge.pdf')
+        open(yol, 'wb').write(govde)
+        try:
+            subprocess.run(['pdftoppm', '-r', '200', '-gray', '-l', '12', yol, os.path.join(d, 's')], capture_output=True, timeout=300)
+            for f in sorted(os.listdir(d)):
+                if f.startswith('s') and f.endswith('.pgm'):
+                    r = subprocess.run(['tesseract', os.path.join(d, f), '-', '-l', 'tur'], capture_output=True, timeout=180)
+                    parca.append(r.stdout.decode('utf-8', 'replace'))
+        except Exception:
+            pass
+    return '\n'.join(parca), True
 
 
 def belge_metni(govde, url):
     if url.lower().endswith('.pdf') or govde[:5] == b'%PDF-':
-        try:
-            r = subprocess.run(['pdftotext', '-q', '-layout', '-', '-'], input=govde, capture_output=True, timeout=120)
-            return r.stdout.decode('utf-8', 'replace')
-        except Exception:
-            return ''
-    return metin(coz(govde, 'windows-1254'))
+        return pdf_metni(govde)
+    return metin(coz(govde, 'windows-1254')), False
 
 
 def kesit(t, anahtarlar, n=2):
-    tk, out = kucuk(t), []
+    """Anahtar sözcüklerin çevresinden kısa alıntılar (Claude'un karar metnini açmadan anlaması için)."""
+    duz = re.sub(r'\s+', ' ', t)
+    sd = [sade(c) for c in duz]  # her karakterin sade hali; konum eşlemesi için
+    tek = ''.join(x if x else ' ' for x in sd)
+    out = []
     for a in anahtarlar:
-        i = tk.find(a)
+        i = tek.find(a)
         if i >= 0:
-            out.append(re.sub(r'\s+', ' ', t[max(0, i - 250):i + 250]).strip())
+            out.append(duz[max(0, i - 250):i + 300].strip())
         if len(out) >= n:
             break
     return out
@@ -339,12 +372,12 @@ def rg_kontrol(gunler, gorulen):
         s = coz(govde, 'windows-1254')
         for href, bas in re.findall(r'(?is)<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', s):
             baslik = metin(bas).lstrip('–- ').strip()
-            bk = kucuk(baslik)
-            if 'enerji piyasası düzenleme kurulu' in bk:
+            bk = sade(baslik)
+            if 'enerji piyasasi duzenleme kurulu' in bk:
                 tur = 'EPDK'
-            elif 'özel tüketim vergisi' in bk:
+            elif 'ozel tuketim vergisi' in bk:
                 tur = 'ÖTV'
-            elif 'doğal gaz' in bk or 'doğalgaz' in bk:
+            elif any(x in bk for x in DOGALGAZ):
                 tur = 'doğal gaz'
             else:
                 continue
@@ -353,21 +386,24 @@ def rg_kontrol(gunler, gorulen):
                 continue
             time.sleep(1)
             belge, hata = getir(url, zaman=60)
-            t = belge_metni(belge, url) if belge is not None else ''
-            tk = kucuk(t)
+            t, ocr = belge_metni(belge, url) if belge is not None else ('', False)
+            ts = sade(t)
             kayit = {'gun': g.isoformat(), 'baslik': baslik, 'adres': url}
-            if len(tk.strip()) < 200:
+            if ocr:
+                kayit['ocr'] = True
+            gaz = any(x in ts for x in DOGALGAZ)
+            if len(ts) < 200:
                 kayit['neden'] = 'belge okunamadı' + (' (%s)' % hata if hata else '')
                 R['claude'].append(kayit)
             elif tur == 'ÖTV':
-                if '2711.21' in t or 'doğal gaz' in tk or 'doğalgaz' in tk:
+                if '2711.21' in t or gaz:
                     kayit['neden'] = 'ÖTV kararı doğal gazı kapsıyor olabilir'
-                    kayit['kesit'] = kesit(t, ['2711.21', 'doğal gaz', 'doğalgaz'])
+                    kayit['kesit'] = kesit(t, ['2711.21'] + DOGALGAZ)
                     R['claude'].append(kayit)
                 else:
                     kayit['not'] = 'ÖTV kararı doğal gazı kapsamıyor'
                     R['diger'].append(kayit)
-            elif ('doğal gaz' in tk or 'doğalgaz' in tk) and any(a in tk for a in ANAHTAR):
+            elif gaz and any(a in ts for a in ANAHTAR):
                 kayit['neden'] = 'doğal gaz dağıtım tarifesine ilişkin olabilir'
                 kayit['kesit'] = kesit(t, ANAHTAR)
                 R['claude'].append(kayit)
