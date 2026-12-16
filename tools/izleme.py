@@ -307,6 +307,7 @@ def kaydet(T, yenilenen, simdi):
 # Taranmış (OCR'li) metinde Türkçe harfler bozulabilir; karşılaştırmalar harfleri sadeleştirerek yapılır.
 ANAHTAR = ['sistem kullanim bedel', 'perakende satis tarife', 'dagitim bedel']
 DOGALGAZ = ['dogal gaz', 'dogalgaz']
+KESIT = ANAHTAR + ['yatirim tavan', 'tl sm']
 
 
 def sade(s):
@@ -405,7 +406,9 @@ def rg_kontrol(gunler, gorulen):
                     R['diger'].append(kayit)
             elif gaz and any(a in ts for a in ANAHTAR):
                 kayit['neden'] = 'doğal gaz dağıtım tarifesine ilişkin olabilir'
-                kayit['kesit'] = kesit(t, ANAHTAR)
+                if 'sistem kullanim bedel' not in ts and 'yatirim tavan' in ts:
+                    kayit['neden'] += ' (sistem kullanım bedeli geçmiyor; yalnızca yatırım tavanı değişikliği olabilir)'
+                kayit['kesit'] = kesit(t, KESIT, 3)
                 R['claude'].append(kayit)
             else:
                 kayit['not'] = 'doğal gaz dağıtım tarifesiyle ilgili görünmüyor'

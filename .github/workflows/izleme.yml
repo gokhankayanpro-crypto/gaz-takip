@@ -4,8 +4,8 @@
 name: Gaz Takip izleme
 
 on:
-  # schedule:   (deneme bitince açılacak)
-  #   - cron: "23 3 * * *"
+  schedule:
+    - cron: "23 3 * * *"   # her gün 06:23 (İstanbul saati), Claude'un 08:59 görevinden önce
   workflow_dispatch:
     inputs:
       kip:
