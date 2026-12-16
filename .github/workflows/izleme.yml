@@ -1,0 +1,33 @@
+name: Gaz Takip izleme
+
+on:
+  workflow_dispatch:
+    inputs:
+      kip:
+        description: "ham: sayfaları indir (hata ayıklama)"
+        default: ham
+        type: choice
+        options: [ham]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: izleme
+  cancel-in-progress: false
+
+jobs:
+  izle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ham sayfaları indir
+        if: inputs.kip == 'ham'
+        run: python3 tools/izleme.py --ham ham
+      - uses: actions/upload-artifact@v4
+        if: inputs.kip == 'ham'
+        with:
+          name: ham
+          path: ham
+          retention-days: 1
