@@ -1,0 +1,78 @@
+{
+ "tarih": "2026-12-16 10:53",
+ "aciklama": "tools/izleme.py raporu (GitHub Actions, her sabah). Claude önce bunu okur; yalnızca claude_isleri listesindekileri yapar. Ayrıntı: tools/GUNCELLEME.md",
+ "claude_isleri": [
+  {
+   "gun": "2026-12-16",
+   "baslik": "Bazı Mallara Uygulanan Özel Tüketim Vergisi Tutarlarının Yeniden Belirlenmesi Hakkında Karar (Karar Sayısı: 12131)",
+   "adres": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-1.pdf",
+   "neden": "belge okunamadı",
+   "tur": "resmi_gazete"
+  }
+ ],
+ "botas": {
+  "durum": "erisilemedi",
+  "hata": "robots.txt okunamadı: <urlopen error _ssl.c:1063: The handshake operation timed out>"
+ },
+ "resmi_gazete": {
+  "durum": "var",
+  "gunler": [
+   "2026-12-15",
+   "2026-12-16"
+  ],
+  "hatalar": [],
+  "ilgisiz": [],
+  "gorulen": [
+   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-1.pdf"
+  ]
+ },
+ "iller": {
+  "okunan": 81,
+  "yenilenen": [],
+  "eski": [
+   "Adana (Kasım 2026)",
+   "Aksaray (Kasım 2026)",
+   "Amasya (Kasım 2026)",
+   "Ankara (Kasım 2026)",
+   "Antalya (Kasım 2026)",
+   "Ardahan (EPDK 24.07.2025 kararı (1.8.2025 bedeli))",
+   "Batman (Kasım 2026)",
+   "Bayburt (Kasım 2026)",
+   "Bitlis (Kasım 2026)",
+   "Burdur (Kasım 2026)",
+   "Denizli (Kasım 2026)",
+   "Diyarbakır (Kasım 2026)",
+   "Düzce (Kasım 2026)",
+   "Elazığ (Kasım 2026)",
+   "Erzincan (Kasım 2026)",
+   "Eskişehir (Kasım 2026)",
+   "Gaziantep (Kasım 2026)",
+   "Giresun (Kasım 2026)",
+   "Gümüşhane (Kasım 2026)",
+   "Hatay (Kasım 2026)",
+   "Isparta (Kasım 2026)",
+   "İzmir (Kasım 2026)",
+   "Kahramanmaraş (Ekim 2026)",
+   "Karaman (Kasım 2026)",
+   "Kars (EPDK 24.07.2025 kararı (1.8.2025 bedeli))",
+   "Kilis (Kasım 2026)",
+   "Konya (Kasım 2026)",
+   "Malatya (Kasım 2026)",
+   "Manisa (Kasım 2026)",
+   "Mersin (Kasım 2026)",
+   "Muş (Kasım 2026)",
+   "Nevşehir (Kasım 2026)",
+   "Niğde (Kasım 2026)",
+   "Ordu (Kasım 2026)",
+   "Osmaniye (Kasım 2026)",
+   "Rize (Kasım 2026)",
+   "Sakarya (Kasım 2026)",
+   "Siirt (Kasım 2026)",
+   "Sivas (Kasım 2026)",
+   "Tokat (Kasım 2026)",
+   "Trabzon (Kasım 2026)",
+   "Uşak (Kasım 2026)"
+  ],
+  "okunamayan": []
+ }
+}
