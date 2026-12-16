@@ -8,7 +8,7 @@ const { serve, NOW, WX, DAY, IST, baseS, R1, readings } = require('./harness.js'
 const root = path.resolve(process.argv[2]), shots = process.argv[3];
 const tar = JSON.parse(fs.readFileSync(path.join(root, 'veri/tarife.json'), 'utf8'));
 const res = []; const ok = (n, c, i) => res.push([c ? 'OK  ' : 'FAIL', n, i == null ? '' : String(i)]);
-const seedOf = (S, R, extra) => Object.assign({ 'gaz-takip-v1': JSON.stringify({ S, R, done: {} }), 'gt-wx': JSON.stringify(Object.assign({}, WX, { fc: NOW, ar: NOW })), 'gt-tarife': JSON.stringify({ at: NOW, d: tar }), 'gt-help': '1', 'gt-kur': '1', 'gt-yeni': '6', 'gt-bk': String(NOW) }, extra || {});
+const seedOf = (S, R, extra) => Object.assign({ 'gaz-takip-v1': JSON.stringify({ S, R, done: {} }), 'gt-wx': JSON.stringify(Object.assign({}, WX, { fc: NOW, ar: NOW })), 'gt-tarife': JSON.stringify({ at: NOW, d: tar }), 'gt-help': '1', 'gt-kur': '1', 'gt-yeni': '7', 'gt-bk': String(NOW) }, extra || {});
 
 let b, url;
 const open = async (seed, o) => {
@@ -74,7 +74,7 @@ const addReading = async (page, v) => {
     ok('A 3B varsayılan: stil sayfası açık, Ayarlar’da 3B ve Otomatik seçili', L.media === 'all' && (await checked(page, 'gor')) === '3b' && (await checked(page, 'renk')) === 'a', JSON.stringify(L));
     ok('A 3B: alev küresi, 3B logo görünüyor; düz logo gizli', await vis(page, '#bandMain .orb') && await vis(page, '.logo.d3') && !(await vis(page, '.logo.n3')));
     ok('A 3B: özet kartı renkli zeminli (gradient)', /gradient/.test(L.card), L.card);
-    ok('A 3B: tarayıcı çubuğu rengi 3B zeminiyle aynı', L.metas === '#edf1fa,#070b16', L.metas);
+    ok('A 3B: tarayıcı çubuğu rengi 3B zeminiyle aynı', L.metas === '#f4f7fc,#0a1120', L.metas);
     const fills = await page.evaluate(() => [...document.querySelectorAll('#svg path,#svg rect')].map(e => getComputedStyle(e).fill).filter(f => /url/.test(f)).length);
     ok('A 3B: grafikteki sütunlar gölgeli (gradient dolgu)', fills > 10, fills);
     const lg = await page.evaluate(() => getComputedStyle(document.querySelector('.leg i')).backgroundImage);
@@ -129,7 +129,7 @@ const addReading = async (page, v) => {
   { const { page, errs, close } = await open(seedOf(baseS(), R1));
     await page.click('.tab[data-v=ayar]'); await page.check('input[name=renk][value=d]', { force: true }); await page.waitForTimeout(200);
     let L = await look(page);
-    ok('D Koyu seçilince koyu renk (telefon açıkken bile)', L.theme === 'dark' && L.metas === '#070b16,#070b16' && (await ls(page, 'gt-renk')) === 'd' && L.ink === 'rgb(233, 238, 246)', JSON.stringify(L));
+    ok('D Koyu seçilince koyu renk (telefon açıkken bile)', L.theme === 'dark' && L.metas === '#0a1120,#0a1120' && (await ls(page, 'gt-renk')) === 'd' && L.ink === 'rgb(233, 238, 246)', JSON.stringify(L));
     await page.reload(); await page.waitForTimeout(600);
     ok('D yeniden açılınca koyu kalıyor', (await look(page)).theme === 'dark' && (await checked(page, 'renk')) === 'd');
     await page.click('.tab[data-v=ayar]'); await page.check('input[name=renk][value=a]', { force: true }); await page.waitForTimeout(150);
@@ -164,7 +164,7 @@ const addReading = async (page, v) => {
 
   /* ---------- what is new ---------- */
   { const { page, errs, close } = await open(seedOf(baseS(), R1, { 'gt-yeni': '5' }));
-    ok('G yenilikler kartı 3B görünümü anlatıyor, öncekiler katlı', await vis(page, '#yeni') && /Yeni görünüm/.test(await txt(page, 'yeni')) && await page.evaluate(() => !document.querySelector('#yeni details.yold').open));
+    ok('G yenilikler kartı sayaçları ve açık mavi görünümü anlatıyor, öncekiler katlı', await vis(page, '#yeni') && /Birden fazla sayaç.*Açık mavi görünüm/.test(await txt(page, 'yeni')) && await page.evaluate(() => !document.querySelector('#yeni details.yold').open));
     ok('G hata yok', !errs.length, errs.join(' | ')); await close(); }
 
   /* ---------- 360 px in every look ---------- */
