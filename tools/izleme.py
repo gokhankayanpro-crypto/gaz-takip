@@ -321,7 +321,7 @@ def pdf_metni(govde):
         t = r.stdout.decode('utf-8', 'replace')
     except Exception:
         t = ''
-    if len(t.strip()) >= 200:
+    if len(sade(t)) >= 200:   # bazı PDF'lerin metin katmanı bozuk kodlanmış; okunur harf yoksa OCR'a geç
         return t, False
     import shutil
     if not (shutil.which('pdftoppm') and shutil.which('tesseract')):
