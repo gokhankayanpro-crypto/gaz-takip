@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path'), os = require('os');
 const { chromium } = require('playwright');
 const { serve, SCEN, NOW, WX } = require('./harness.js');
 
-const root = path.resolve(process.argv[2]), shots = process.argv[3];
+const root = path.resolve(process.argv[2]), shots = process.argv[3] || require('fs').mkdtempSync(path.join(require('os').tmpdir(), 'gt-ekran-'));
 const tar = JSON.parse(fs.readFileSync(path.join(root, 'veri/tarife.json'), 'utf8'));
 const results = []; const ok = (name, cond, info) => { results.push([cond ? 'OK  ' : 'FAIL', name, info || '']); };
 
