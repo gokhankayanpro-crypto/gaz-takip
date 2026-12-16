@@ -22,7 +22,6 @@ HAM = [
     ('dgt-adiyaman', 'https://dogalgaztakip.com.tr/adiyaman-dogalgaz-kademe-limiti/'),
     ('dgt-afyonkarahisar', 'https://dogalgaztakip.com.tr/afyonkarahisar-dogalgaz-kademe-limiti/'),
     ('dgt-kahramanmaras', 'https://dogalgaztakip.com.tr/kahramanmaras-dogalgaz-kademe-limiti/'),
-    ('rg-bugun', 'https://www.resmigazete.gov.tr/'),
     ('rg-20261216', 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261216.htm'),
     ('rg-20261212', 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261212.htm'),
     ('rg-20261204', 'https://www.resmigazete.gov.tr/eskiler/2026/12/20261204.htm'),
@@ -68,7 +67,9 @@ def getir(url, zaman=40):
         return {'hata': str(e)}
 
 
-def ham(klasor):
+def ham(klasor, yazdir=False):
+    """Sayfaları olduğu gibi indirir (hata ayıklama). --yazdir ile gövdeyi gzip+base64 olarak günlüğe de yazar."""
+    import base64, gzip
     os.makedirs(klasor, exist_ok=True)
     ozet = []
     for i, (ad, url) in enumerate(HAM):
@@ -80,6 +81,12 @@ def ham(klasor):
             uz = '.pdf' if 'pdf' in s.get('tur', '') else ('.xml' if 'xml' in s.get('tur', '') else '.html')
             open(os.path.join(klasor, '%02d-%s%s' % (i, ad, uz)), 'wb').write(g)
             s['bayt'] = len(g)
+            if yazdir and uz != '.pdf':
+                b = base64.b64encode(gzip.compress(g)).decode()
+                print('HAM-BASLA %s' % ad)
+                for j in range(0, len(b), 100):
+                    print(b[j:j + 100])
+                print('HAM-BITIR %s' % ad)
         s.update(ad=ad, istek=url)
         ozet.append(s)
         print(json.dumps(s, ensure_ascii=False))
@@ -89,7 +96,7 @@ def ham(klasor):
 
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == '--ham':
-        ham(sys.argv[2])
+        ham(sys.argv[2], '--yazdir' in sys.argv)
     else:
         print('Kullanım: izleme.py --ham KLASOR')
         sys.exit(2)
