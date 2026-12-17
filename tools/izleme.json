@@ -1,24 +1,16 @@
 {
- "tarih": "2026-12-16 10:53",
+ "tarih": "2026-12-17 13:12",
  "aciklama": "tools/izleme.py raporu (GitHub Actions, her sabah). Claude önce bunu okur; yalnızca claude_isleri listesindekileri yapar. Ayrıntı: tools/GUNCELLEME.md",
- "claude_isleri": [
-  {
-   "gun": "2026-12-16",
-   "baslik": "Bazı Mallara Uygulanan Özel Tüketim Vergisi Tutarlarının Yeniden Belirlenmesi Hakkında Karar (Karar Sayısı: 12131)",
-   "adres": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-1.pdf",
-   "neden": "belge okunamadı",
-   "tur": "resmi_gazete"
-  }
- ],
+ "claude_isleri": [],
  "botas": {
   "durum": "erisilemedi",
   "hata": "robots.txt okunamadı: <urlopen error _ssl.c:1063: The handshake operation timed out>"
  },
  "resmi_gazete": {
-  "durum": "var",
+  "durum": "yok",
   "gunler": [
-   "2026-12-15",
-   "2026-12-16"
+   "2026-12-16",
+   "2026-12-17"
   ],
   "hatalar": [],
   "ilgisiz": [],
