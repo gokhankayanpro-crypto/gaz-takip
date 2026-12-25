@@ -1,24 +1,50 @@
 {
- "tarih": "2026-12-24 13:44",
+ "tarih": "2026-12-25 13:52",
  "aciklama": "tools/izleme.py raporu (GitHub Actions, her sabah). Claude önce bunu okur; yalnızca claude_isleri listesindekileri yapar. Ayrıntı: tools/GUNCELLEME.md",
- "claude_isleri": [],
+ "claude_isleri": [
+  {
+   "tur": "botas",
+   "aciklama": "BOTAŞ'ın site haritası açıldı ama tarife ya da limit bağlantıları çözülemedi; betiğin BOTAŞ bölümü düzeltilmeli",
+   "tarifeler": [],
+   "limit_belgeleri": []
+  }
+ ],
  "botas": {
-  "durum": "erisilemedi",
-  "hata": "robots.txt okunamadı: <urlopen error _ssl.c:1063: The handshake operation timed out>"
+  "durum": "belirsiz",
+  "tarifeler": [],
+  "limit_belgeleri": [],
+  "tarife": "belirsiz",
+  "limit": "belirsiz",
+  "yeni_limit_belgeleri": []
  },
  "resmi_gazete": {
   "durum": "yok",
   "gunler": [
-   "2026-12-23",
-   "2026-12-24"
+   "2026-12-24",
+   "2026-12-25"
   ],
   "hatalar": [],
-  "ilgisiz": [],
+  "ilgisiz": [
+   {
+    "gun": "2026-12-25",
+    "baslik": "Elektrik ve Doğal Gaz İletim Sistemi Yatırımlarına İlişkin İş ve İşlemler ile İlgili 2026/16 Sayılı Cumhurbaşkanlığı Genelgesi",
+    "adres": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-5.pdf",
+    "not": "doğal gaz dağıtım tarifesiyle ilgili görünmüyor"
+   },
+   {
+    "gun": "2026-12-25",
+    "baslik": "4646 Sayılı Doğal Gaz Piyasası Kanununun (Elektrik Piyasası Kanununda Değişiklik Yapılması ve Doğal Gaz Piyasası Hakkında Kanun) 9 uncu Maddesi Uyarınca 2027 Yılında Uygulanacak İdari Para Cezaları Hakkında Tebliğ",
+    "adres": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-11.htm",
+    "not": "doğal gaz dağıtım tarifesiyle ilgili görünmüyor"
+   }
+  ],
   "gorulen": [
    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-1.pdf",
    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261219-7.pdf",
    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-11.pdf",
-   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-12.pdf"
+   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-12.pdf",
+   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-5.pdf",
+   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-11.htm"
   ]
  },
  "iller": {
