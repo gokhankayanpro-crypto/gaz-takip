@@ -1,37 +1,76 @@
 {
- "tarih": "2026-12-26 13:23",
+ "tarih": "2026-12-27 13:33",
  "aciklama": "tools/izleme.py raporu (GitHub Actions, her sabah). Claude önce bunu okur; yalnızca claude_isleri listesindekileri yapar. Ayrıntı: tools/GUNCELLEME.md",
  "claude_isleri": [
   {
-   "tur": "botas",
-   "aciklama": "BOTAŞ'ın site haritası açıldı ama tarife ya da limit bağlantıları çözülemedi; betiğin BOTAŞ bölümü düzeltilmeli",
-   "tarifeler": [],
-   "limit_belgeleri": []
+   "il": "Ardahan",
+   "donem": "Aralık 2026",
+   "k1": 18.78,
+   "k2": 27.63,
+   "eski_k1": 17.02,
+   "eski_fark": 3.5583,
+   "adres": "https://dogalgaztakip.com.tr/ardahan-dogalgaz-kademe-limiti/",
+   "yeni_fark": 5.025,
+   "neden": "fark beklenenden çok değişiyor (3.5583 -> 5.0250)",
+   "tur": "il"
+  },
+  {
+   "il": "Kars",
+   "donem": "Aralık 2026",
+   "k1": 18.78,
+   "k2": 27.63,
+   "eski_k1": 17.02,
+   "eski_fark": 3.5583,
+   "adres": "https://dogalgaztakip.com.tr/kars-dogalgaz-kademe-limiti/",
+   "yeni_fark": 5.025,
+   "neden": "fark beklenenden çok değişiyor (3.5583 -> 5.0250)",
+   "tur": "il"
   }
  ],
  "botas": {
-  "durum": "belirsiz",
-  "tarifeler": [],
-  "limit_belgeleri": [],
-  "tarife": "belirsiz",
-  "limit": "belirsiz",
+  "durum": "ayni",
+  "kaynak": "dogalgaztakip.com.tr il sayfaları",
+  "okunan": 81,
+  "tarife": "ayni",
+  "limit": "ayni",
+  "tarifeler": [
+   "2026-04-04"
+  ],
+  "limit_belgeleri": [
+   "https://www.botas.gov.tr/uploads/dosyaYoneticisi/188939-aylik-tuketim-limitleri1.pdf"
+  ],
   "yeni_limit_belgeleri": []
  },
  "resmi_gazete": {
   "durum": "yok",
   "gunler": [
-   "2026-12-25",
-   "2026-12-26"
+   "2026-12-26",
+   "2026-12-27"
   ],
   "hatalar": [],
-  "ilgisiz": [],
+  "ilgisiz": [
+   {
+    "gun": "2026-12-27",
+    "baslik": "Enerji Piyasası Düzenleme Kurulunun 17/12/2026 Tarihli ve 15143 (1-227) Sayılı Kararları",
+    "adres": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-3.pdf",
+    "not": "doğal gaz dağıtım tarifesiyle ilgili görünmüyor"
+   },
+   {
+    "gun": "2026-12-27",
+    "baslik": "Enerji Piyasası Düzenleme Kurulunun 24/12/2026 Tarihli ve 15162, 15170, 15174, 15175, 15176, 15177, 15178, 15179, 15180, 15181, 15182, 15186 ve 15187 Sayılı Kararları",
+    "adres": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-4.pdf",
+    "not": "doğal gaz dağıtım tarifesiyle ilgili görünmüyor"
+   }
+  ],
   "gorulen": [
    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-1.pdf",
    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261219-7.pdf",
    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-11.pdf",
    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261223-12.pdf",
    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-5.pdf",
-   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-11.htm"
+   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-11.htm",
+   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-3.pdf",
+   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-4.pdf"
   ]
  },
  "iller": {
@@ -43,7 +82,6 @@
    "Amasya (Kasım 2026)",
    "Ankara (Kasım 2026)",
    "Antalya (Kasım 2026)",
-   "Ardahan (EPDK 24.07.2025 kararı (1.8.2025 bedeli))",
    "Batman (Kasım 2026)",
    "Bayburt (Kasım 2026)",
    "Bitlis (Kasım 2026)",
@@ -62,7 +100,6 @@
    "İzmir (Kasım 2026)",
    "Kahramanmaraş (Ekim 2026)",
    "Karaman (Kasım 2026)",
-   "Kars (EPDK 24.07.2025 kararı (1.8.2025 bedeli))",
    "Kilis (Kasım 2026)",
    "Konya (Kasım 2026)",
    "Malatya (Kasım 2026)",
