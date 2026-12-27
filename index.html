@@ -1778,6 +1778,7 @@ const renderSync = () => {
 };
 
 const render = () => {
+  clearTimeout(ozT); ozT = setTimeout(ozetYaz, 250);
   renderMeters();
   if (!isSet(st.S)) { enterSetup(); renderSync(); return; }
   if (st.view === 'kur') leaveSetup();
@@ -2092,20 +2093,51 @@ const wxNote = () => {
 };
 const wxCover = (a, b) => { let n = 0, h = 0; for (let t = sod(a); t < b; t += D) { n++; if (FCX[dk(t)]) h++; } return n ? h / n : 0; };
 
+/* ---- a short summary for the shared screen (Ay Sonu) at the same address; like the readings it stays on the phone ---- */
+const OZ = 'ozet/gaz-takip';
+/* Ay Sonu opens this page unseen to refresh the summary: then only the summary is written */
+const FR = (() => { try { return window.top !== window.self && !!window.top.location.pathname && window.top.location.host === location.host; } catch (e) { return false; } })();
+const ozetOf = (S, R, ad) => {
+  const o = { ad, il: S.il, durum: 'yok', okuma: R.length ? R[R.length - 1].t : 0, faturalar: [] };
+  if (!isSet(S)) return o;
+  const now = Date.now(), M = build(Object.assign({}, S, pricesAt(S, now)), R, now);
+  for (const p of (S.past || []).slice().sort((a, b) => a.et - b.et).slice(-3)) if (okn(p.tl, 1, 1e6) && now - p.et < 75 * D) o.faturalar.push({ bas: dk(p.st), bit: dk(p.et), tutar: Math.round(p.tl * 100) / 100, kesin: true });
+  if (M.bad) return o;
+  o.durum = M.s; o.bitis = dk(M.t1);
+  o.faturalar.push({ bas: dk(M.t0), bit: dk(M.t1), tutar: Math.round(isFinite(M.projBill) ? M.projBill : M.bill(M.TT * S.f)), kesin: false });
+  return o;
+};
+const ozetYaz = () => {
+  try {
+    const m = mList(), L = [], S0 = st.S, F0 = FCX, N0 = NORM;
+    for (const x of m.list) {
+      if (x.id === m.cur) { L.unshift(ozetOf(st.S, st.R, x.ad)); continue; }
+      let o = null; const sl = mSlot(x.id); try { o = sl && typeof sl.d === 'string' ? JSON.parse(sl.d) : null; } catch (e) { }
+      if (!o) continue;
+      /* another meter: its own away days, and the usual weather of its months */
+      try { st.S = cleanS(o.S); if (st.S.il !== S0.il) { FCX = {}; NORM = NORM_DZ; } L.push(ozetOf(st.S, cleanR(o.R), x.ad)); } finally { st.S = S0; FCX = F0; NORM = N0; }
+    }
+    const A = L.filter(x => x.durum !== 'yok' || x.faturalar.length);
+    lsSet(OZ, JSON.stringify({ v: 1, at: Date.now(), gun: dk(Date.now()), bos: !A.length, sayaclar: A }));
+  } catch (e) { }
+};
+let ozT = 0;
+
 const boot = () => {
   st.mode = 'local'; tarLoad(); loadLocal(); wxLoad(); st.ready = true;
   if (isSet(st.S)) recal(st.S);
+  if (FR) { ozetYaz(); return; }
   render();
   if (isSet(st.S)) { onReady(); wxFetch(); }
   tarFetch(true);
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+  if (!FR && 'serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
     navigator.serviceWorker.register('sw.js').catch(() => { });
     navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'gt-updated') toast('Uygulamanın yeni sürümü indi.', 'Yenile', () => location.reload()); });
   }
 };
-addEventListener('online', () => { renderSync(); wxFetch(); tarFetch(); });
+addEventListener('online', () => { if (FR) return; renderSync(); wxFetch(); tarFetch(); });
 addEventListener('offline', () => { renderSync(); if (st.M && !st.M.bad && st.view !== 'kur') $('wxn').textContent = wxNote(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && st.ready) { render(); if (isSet(st.S)) wxFetch(); tarFetch(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && st.ready && !FR) { render(); if (isSet(st.S)) wxFetch(); tarFetch(); } });
 
 /* ---- interactions ---- */
 let tt = 0;
@@ -2972,7 +3004,7 @@ if (shortcut) { try { history.replaceState(null, '', location.pathname + locatio
 
 boot();
 if (shortcut && isSet(st.S)) setTimeout(() => { if (shortcut === 'oku') openAdd(); else openBill('new'); }, 80);
-setInterval(() => { if (!st.ready) return; render(); if (isSet(st.S)) wxFetch(); }, 5 * 6e4);
+if (!FR) setInterval(() => { if (!st.ready) return; render(); if (isSet(st.S)) wxFetch(); }, 5 * 6e4);
 }
 </script>
 </body>
