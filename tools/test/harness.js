@@ -77,5 +77,7 @@ const run = async (root, out, shots, only) => {
   console.log('wrote', out, Object.keys(res).join(', '));
   for (const [n, r] of Object.entries(res)) if (r.errs.length) console.log('ERRORS in', n, r.errs);
 };
-module.exports = { serve, SCEN, IST, NOW, DAY, baseS, R1, WX, readings };
+// Ayarlar'da bir bölümü, satırına dokunulmuş gibi açar
+const bol = async (page, id) => { await page.evaluate(i => { document.getElementById(i).open = true; }, id); await page.waitForTimeout(450); };
+module.exports = { bol, serve, SCEN, IST, NOW, DAY, baseS, R1, WX, readings };
 if (require.main === module) run(process.argv[2], process.argv[3], process.argv[4], process.argv[5] ? process.argv[5].split(',') : null).catch(e => { console.error(e); process.exit(1); });

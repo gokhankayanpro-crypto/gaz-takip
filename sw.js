@@ -1,11 +1,11 @@
 /* Gaz Takip: keeps the app working without internet.
    The page opens instantly from the phone's copy; a newer version, if any, is fetched quietly,
    and the open page is told so it can offer to reload. */
-const V = 'gaz-takip-v8';
+const V = 'gaz-takip-v9';
 const FONTS = ['barlow-latin-400', 'barlow-latin-ext-400', 'barlow-latin-500', 'barlow-latin-ext-500', 'barlow-latin-600', 'barlow-latin-ext-600',
   'barlow-latin-700', 'barlow-latin-ext-700', 'barlow-condensed-latin-600', 'barlow-condensed-latin-ext-600', 'barlow-condensed-latin-700', 'barlow-condensed-latin-ext-700']
   .map(f => 'fonts/' + f + '-normal.woff2');
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'].concat(FONTS);
+const SHELL = ['./', 'index.html', 'oku.js', 'oku-ag.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'].concat(FONTS);
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));

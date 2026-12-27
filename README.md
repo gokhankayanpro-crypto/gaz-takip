@@ -7,11 +7,12 @@ Doğalgaz sayacını her akşam okuyup kademe limitini aşmamak için küçük b
 ## Ne yapar?
 
 - Bir sonraki okumada sayacın en fazla kaç olabileceğini söyler.
+- **Fotoğraftan oku:** Okuma ekranındaki düğme kamerayı açar; sayacın rakamları kutulara gelince uygulama değeri kendisi okur, sen fotoğrafla karşılaştırıp kaydedersin. Daha önce çekilmiş bir fotoğraf da seçilebilir. Hesap telefonda yapılır (`oku.js`), görüntü hiçbir yere gönderilmez. Okuyucu çizilmiş sayaç resimleriyle eğitildi (`tools/rakam`), bu yüzden her okuma kaydedilmeden önce kullanıcıya gösterilir.
 - 81 ilin BOTAŞ kademe limitlerini içerir. Kasım ve Aralık değerleri 30 Ekim 2026 güncellemesinden alındı.
 - Planı hava durumuna göre dağıtır: soğuk günlere daha çok, ılık günlere daha az pay ayırır.
 - Tahmini faturayı, limit aşılırsa gelecek ek tutarı ve haftalık özeti gösterir.
 - İl seçme listesinde 81 ilin bugünkü 1 m³ doğalgaz fiyatını (KDV dahil, 1. ve 2. kademe) gösterir; iller arasındaki farkı görebilirsin.
-- Şehit yakını ve gazi abonelerin kademesiz, indirimli tarifesini destekler (Ayarlar › Tarifen).
+- Şehit yakını ve gazi abonelerin kademesiz, indirimli tarifesini destekler (Ayarlar › İl ve tarife).
 - Faturadaki kademe satırları (Kademe 1 ve Kademe 2, Sm³) girilirse sayaçtaki m³'ü Sm³'e çevirme oranını son faturadan öğrenir. Eski faturalar Geçmiş'ten eklenip düzeltilebilir; fatura formunda örnek bir fatura çizimiyle "Faturada nerede yazar?" yardımı var.
 - **Faturam doğru mu?** Fatura girerken tutarı ya da kademe satırlarını yazarsan faturanın doğru kademeden kesilip kesilmediğini kontrol eder. Kesin kontrol faturadaki kademe satırlarıyla yapılır: 2. kademe satırı uygulamanın hesabından fazlaysa ana ekranda uyarır. Yalnızca tutar yazılmışsa ve kademe tutardan anlaşılamıyorsa satırları ister; tutar ile satırlar tutmuyorsa ya da kademe belirsizse o faturadan fiyat öğrenmez.
 - BOTAŞ'ın henüz açıklamadığı ayların (ör. Ocak) limitini "henüz açıklanmadı" diye belirtir. Yeni BOTAŞ fiyatı, dönemine giren ayların yeni limitleri ya da ilinin yeni tarifesi gelince ana ekranda ne değiştiğini yazar.
@@ -19,6 +20,7 @@ Doğalgaz sayacını her akşam okuyup kademe limitini aşmamak için küçük b
 - Her giriş kutusunun altında neyin faturanın ya da sayacın neresinde yazdığı ve neden sorulduğu anlatılır; kartlardaki "Bu rakam ne demek?" ve "Limit nasıl işliyor?" bölümleri rakamları açıklar.
 - Termostat tipine göre görevler sunar: akıllı, normal ya da termostatsız ev.
 - **Son faturanı tam gir:** Özet'teki “Kurulumu tamamla” kartının üçüncü adımı. Tutarı yazılı bir fatura girilene kadar TL tahminleri il merkezindeki dağıtım şirketinin fiyatına dayanır; ilçede başka bir şirket varsa tahminler şaşabilir. Adıma dokununca eski fatura formu, son endeks ve okuma zamanı dönemin başlangıcıyla dolu açılır; ilk endeks, ilk okuma tarihi, tutar ve kademe satırları yazılır. Kart üç adım da bitince ya da kapatılınca gizlenir.
+- **Ayarlar** satırlardan oluşur: her satırda seçimin yazar, dokununca bölümü açılır.
 - **Evde olmayacağım günler** (Ayarlar): Tatil gibi tarih aralıkları eklenir (en fazla 6 aralık, her biri 1–45 gün). O günlerde kombi kısık sayılır ve günün payı normalin yaklaşık üçte birine iner; kalan pay diğer günlere dağılır, okumalar arasındaki kullanım da buna göre paylaştırılır. Aralık yoksa hesaplar hiç değişmez.
 - **Hedefin** (Ayarlar): “Limiti aşmayayım” (dönemin en düşük günlük limitinin %97 kadarı, varsayılan), “Biraz tasarruf” (%90) ya da “Çok tasarruf” (%80). Seçim yeni dönemde, il ya da limit değişince ve varsayılanlara dönünce de kullanılır. Gelişmiş bölümünde günlük hedef elle yazılırsa seçim “Kendi hedefim” olur.
 - **Yedek hatırlatması:** Okumalar yalnızca telefonda durduğu için hiç yedek alınmamışsa ve en az 10 okuma varsa ya da son yedekten bu yana 30 gün geçip yeni okuma eklendiyse Özet'te hatırlatır. Yedek WhatsApp, Drive ya da e-postayla gönderilebilir ya da indirilebilir; “Sonra” 7 gün erteler. iPhone'da Safari'de kullanılıyorsa, Safari'nin uzun süre açılmayan sitelerin kayıtlarını silebileceğini de yazar.
@@ -27,7 +29,7 @@ Doğalgaz sayacını her akşam okuyup kademe limitini aşmamak için küçük b
 - **Limit kullanımı:** Dönem limiti kartında limitin yüzde kaçının kullanıldığı; “Şu ana kadar” kutusunda tüketimin faturadaki gibi Sm³ karşılığı.
 - **Okuma kapsamı** (Geçmiş): Dönemin kaç günü geçtiği, kaç gün okuma yapıldığı, okunmayan günler (evde olmadığın günler sayılmaz) ve bir öncekinden düşük, yani yanlış yazılmış olabilecek okumalar.
 - **Okuma serisi:** Arka arkaya en az 3 gün okuma girilince Özet'te kaç gündür okunduğu görünür. Hedefteyken yeni okuma kaydedilince 3B görünümde kısa bir kutlama ışığı çıkar (telefonda “hareketi azalt” açıksa çıkmaz).
-- **Ödeme Takibi:** Faturaları, kartları ve taksitleri takip eden kardeş uygulamanın (https://gokhankayanpro-crypto.github.io/odeme-takibi/) bağlantısı Ayarlar › Diğer bölümündedir.
+- **Kardeş uygulamalar:** Ayarlar'ın altında [Ay Sonu](https://gokhankayanpro-crypto.github.io/maas-hesaplama/) (maaştan ödemeler ve gaz faturası çıkınca kalan para, hepsinin tek yedeği) ve [Ödeme Takibi](https://gokhankayanpro-crypto.github.io/odeme-takibi/) bağlantıları vardır. Ay Sonu'nun yedek dosyası buradaki “Yedekten yükle” ile de açılır.
 
 ## Veriler nasıl güncel kalıyor?
 
@@ -42,7 +44,7 @@ Doğalgaz sayacını her akşam okuyup kademe limitini aşmamak için küçük b
 2. Android'de menüden **Ana ekrana ekle** ya da **Uygulamayı yükle**'yi seç. iPhone'da **Paylaş → Ana Ekrana Ekle**'yi seç.
 3. İlk açılışta ilini, termostat durumunu ve son faturadaki okuma tarihi ile son endeksi gir.
 
-Ayarlar'ın en üstündeki **Telefona ekle** bölümü bunu uygulamanın içinden de gösterir. Tarayıcı kurmayı teklif ediyorsa tek bir **Telefona ekle** düğmesi çıkar. Teklif etmiyorsa (başka bir uygulamanın içinde, iPhone Safari, Samsung İnternet, Firefox) adımları numaralı yazar; Android'de **Chrome'da aç** düğmesi de çıkar. Uygulama ana ekrandaki simgesinden açıldıysa bu bölüm gizlenir. Özet'teki **Kurulumu tamamla** kartındaki **Nasıl eklenir?** düğmesi de bu bölümü açar.
+Ayarlar'daki **Telefona ekle** bölümü bunu uygulamanın içinden de gösterir. Tarayıcı kurmayı teklif ediyorsa tek bir **Telefona ekle** düğmesi çıkar. Teklif etmiyorsa (başka bir uygulamanın içinde, iPhone Safari, Samsung İnternet, Firefox) adımları numaralı yazar; Android'de **Chrome'da aç** düğmesi de çıkar. Uygulama ana ekrandaki simgesinden açıldıysa bu bölüm gizlenir. Özet'teki **Kurulumu tamamla** kartındaki **Nasıl eklenir?** düğmesi de bu bölümü açar.
 
 ## Gizlilik
 

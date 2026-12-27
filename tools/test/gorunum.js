@@ -3,7 +3,7 @@
 // Usage: node tools/test/gorunum.js <app-root> [screenshot-folder]
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
-const { serve, NOW, WX, DAY, IST, baseS, R1, readings } = require('./harness.js');
+const { bol, serve, NOW, WX, DAY, IST, baseS, R1, readings } = require('./harness.js');
 
 const root = path.resolve(process.argv[2]), shots = process.argv[3];
 const tar = JSON.parse(fs.readFileSync(path.join(root, 'veri/tarife.json'), 'utf8'));
@@ -56,7 +56,7 @@ const segWords = page => page.evaluate(() => {
   }
   return bad;
 });
-const openFolds = page => page.evaluate(() => document.querySelectorAll('details').forEach(d => { if (!d.closest('dialog')) d.open = true; }));
+const openFolds = page => page.evaluate(() => document.querySelectorAll('details').forEach(d => { if (!d.closest('dialog')) { d.removeAttribute('name'); d.open = true; } }));
 const addReading = async (page, v) => {
   await page.click('#addB'); await page.waitForTimeout(150);
   await page.fill('#a-v', v); await page.click('#a-s'); await page.waitForTimeout(150);
@@ -97,7 +97,7 @@ const addReading = async (page, v) => {
 
   /* ---------- Sade look ---------- */
   { const { page, errs, close } = await open(seedOf(baseS(), R1));
-    await page.click('.tab[data-v=ayar]'); await page.check('input[name=gor][value=sade]', { force: true }); await page.waitForTimeout(200);
+    await page.click('.tab[data-v=ayar]'); await bol(page, 'gorC'); await page.check('input[name=gor][value=sade]', { force: true }); await page.waitForTimeout(200);
     let L = await look(page);
     ok('B Sade seçilince 3B stil kapanıyor', L.media === 'not all' && (await ls(page, 'gt-gorunum')) === 'sade' && L.metas === '#f3f5f9,#0b1017', JSON.stringify(L));
     await page.click('.tab[data-v=takip]'); await page.waitForTimeout(100);
@@ -114,7 +114,7 @@ const addReading = async (page, v) => {
     const s1 = await page.evaluate(() => ({ burst: !!document.querySelector('.burst'), vib: window.__vib.length }));
     ok('B Sade: hedefte okuma kutlamasız, titreşim var', !s1.burst && s1.vib === 1, JSON.stringify(s1));
     if (shots) await page.screenshot({ path: path.join(shots, 'g2-sade.png'), fullPage: true });
-    await page.click('.tab[data-v=ayar]'); await page.check('input[name=gor][value="3b"]', { force: true }); await page.waitForTimeout(150);
+    await page.click('.tab[data-v=ayar]'); await bol(page, 'gorC'); await page.check('input[name=gor][value="3b"]', { force: true }); await page.waitForTimeout(150);
     ok('B 3B’ye dönünce ayar siliniyor', (await look(page)).media === 'all' && (await ls(page, 'gt-gorunum')) === null);
     ok('B hata yok', !errs.length, errs.join(' | ')); await close(); }
 
@@ -127,12 +127,12 @@ const addReading = async (page, v) => {
 
   /* ---------- colours ---------- */
   { const { page, errs, close } = await open(seedOf(baseS(), R1));
-    await page.click('.tab[data-v=ayar]'); await page.check('input[name=renk][value=d]', { force: true }); await page.waitForTimeout(200);
+    await page.click('.tab[data-v=ayar]'); await bol(page, 'gorC'); await page.check('input[name=renk][value=d]', { force: true }); await page.waitForTimeout(200);
     let L = await look(page);
     ok('D Koyu seçilince koyu renk (telefon açıkken bile)', L.theme === 'dark' && L.metas === '#0a1120,#0a1120' && (await ls(page, 'gt-renk')) === 'd' && L.ink === 'rgb(233, 238, 246)', JSON.stringify(L));
     await page.reload(); await page.waitForTimeout(600);
     ok('D yeniden açılınca koyu kalıyor', (await look(page)).theme === 'dark' && (await checked(page, 'renk')) === 'd');
-    await page.click('.tab[data-v=ayar]'); await page.check('input[name=renk][value=a]', { force: true }); await page.waitForTimeout(150);
+    await page.click('.tab[data-v=ayar]'); await bol(page, 'gorC'); await page.check('input[name=renk][value=a]', { force: true }); await page.waitForTimeout(150);
     L = await look(page);
     ok('D Otomatik seçilince telefona uyuyor, ayar siliniyor', L.theme === '' && (await ls(page, 'gt-renk')) === null && L.ink === 'rgb(16, 24, 40)', JSON.stringify(L));
     ok('D hata yok', !errs.length, errs.join(' | ')); await close(); }
@@ -157,14 +157,14 @@ const addReading = async (page, v) => {
     await page.click('.tab[data-v=ayar]');
     const a = await page.evaluate(() => { const e = document.getElementById('otLink'); return e && [e.getAttribute('href'), e.target, e.rel, e.textContent.includes('Ödeme Takibi')]; });
     ok('F Ödeme Takibi bağlantısı Ayarlar’da', a && a[0] === 'https://gokhankayanpro-crypto.github.io/odeme-takibi/' && a[1] === '_blank' && /noopener/.test(a[2]) && a[3], JSON.stringify(a));
-    await page.evaluate(() => document.querySelectorAll('#v-ayar details.fold').forEach(d => d.open = true));
+    await bol(page, 'yedC');
     await page.click('#wipe'); await page.waitForTimeout(150); await page.click('#cd-y'); await page.waitForTimeout(400);
     ok('F Tüm verileri sil görünüm ayarlarını korur', (await ls(page, 'gt-gorunum')) === 'sade' && (await ls(page, 'gt-renk')) === 'd' && (await ls(page, 'gaz-takip-v1')) === null);
     ok('F hata yok', !errs.length, errs.join(' | ')); await close(); }
 
   /* ---------- what is new ---------- */
   { const { page, errs, close } = await open(seedOf(baseS(), R1, { 'gt-yeni': '5' }));
-    ok('G yenilikler kartı sayaçları ve açık mavi görünümü anlatıyor, öncekiler katlı', await vis(page, '#yeni') && /Birden fazla sayaç.*Açık mavi görünüm/.test(await txt(page, 'yeni')) && await page.evaluate(() => !document.querySelector('#yeni details.yold').open));
+    ok('G yenilikler kartı fotoğraftan okumayı, kısa Ayarlar’ı ve Ay Sonu’nu anlatıyor, öncekiler katlı', await vis(page, '#yeni') && /Fotoğraftan oku.*Kısa Ayarlar.*Ay Sonu/.test(await txt(page, 'yeni')) && await page.evaluate(() => !document.querySelector('#yeni details.yold').open));
     ok('G hata yok', !errs.length, errs.join(' | ')); await close(); }
 
   /* ---------- 360 px in every look ---------- */

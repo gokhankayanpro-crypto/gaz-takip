@@ -1,7 +1,7 @@
 // Tests for the review findings. Usage: node review_tests.js <app-root>
 const fs = require('fs'), path = require('path'), os = require('os');
 const { chromium } = require('playwright');
-const { serve, SCEN, NOW, WX, IST, baseS, R1 } = require('./harness.js');
+const { bol, serve, SCEN, NOW, WX, IST, baseS, R1 } = require('./harness.js');
 
 const root = path.resolve(process.argv[2]);
 const tar = JSON.parse(fs.readFileSync(path.join(root, 'veri/tarife.json'), 'utf8'));
@@ -21,7 +21,7 @@ const vis = (page, id) => page.evaluate(i => { const e = document.getElementById
 const stored = page => page.evaluate(() => JSON.parse(localStorage.getItem('gaz-takip-v1')));
 const nov = o => Object.assign({ st: IST('2026-11-03T15:00:00'), et: IST('2026-12-03T15:00:00'), sv: 10490, ev: 10600, sm: 112.2 }, o);
 const withBill = b => baseS({ past: [baseS().past[0], nov(b)] });
-const kvFee = async page => { await page.click('.tab[data-v=ayar]'); await page.evaluate(() => document.querySelectorAll('#v-ayar details.fold')[0].open = true); return (await txt(page, 'kv')).match(/İline özel fark ([^F]+?)(Fiyat|$)/)?.[1] || ''; };
+const kvFee = async page => { await page.click('.tab[data-v=ayar]'); await bol(page, 'kvC'); return (await txt(page, 'kv')).match(/İline özel fark ([^F]+?)(Fiyat|$)/)?.[1] || ''; };
 
 (async () => {
   const b = await chromium.launch();

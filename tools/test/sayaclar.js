@@ -3,7 +3,7 @@
 // Usage: node tools/test/sayaclar.js <app-root> [screenshot-folder]
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
-const { serve, NOW, WX, IST, baseS, R1, readings } = require('./harness.js');
+const { bol, serve, NOW, WX, IST, baseS, R1, readings } = require('./harness.js');
 
 const root = path.resolve(process.argv[2]), shots = process.argv[3];
 const tar = JSON.parse(fs.readFileSync(path.join(root, 'veri/tarife.json'), 'utf8'));
@@ -56,7 +56,7 @@ const overflow = page => page.evaluate(() => {
     ok('A Özet: şu ana kadar Sm³ karşılığı', /Sm³ · yaklaşık/.test(await txt(page, 'f1s')), await txt(page, 'f1s'));
     await tab(page, 'gecmis');
     ok('A Geçmiş: okuma kapsamı kartı, her gün okunmuş', (await vis(page, '#kap')) && (await txt(page, 'kapS')) === 'Tam' && /Okumasız gün yok/.test(await txt(page, 'kapL')), await txt(page, 'kapL'));
-    await tab(page, 'ayar');
+    await tab(page, 'ayar'); await bol(page, 'sayC');
     const r = await rows(page);
     ok('A Ayarlar › Sayaçlar: tek satır, açık, il ve son okuma', r.length === 1 && /^Ev Denizli · son okuma 9 Aralık, 10\.648 m³ Açık$/.test(r[0]), JSON.stringify(r));
     ok('A yeni sayaç düğmesi ve açıklama', (await vis(page, '#sayAdd')) && (await vis(page, '#sayH')));
@@ -85,12 +85,12 @@ const overflow = page => page.evaluate(() => {
     ok('C Yazlık açıldı: il Muğla, okumaları kendi', (await txt(page, 'mswT')) === 'Yazlık' && /^Muğla/.test(await txt(page, 'per')) && JSON.parse(await ls(page, 'gaz-takip-v1')).R.length === 2, await txt(page, 'per'));
     ok('C geçiş bildirildi', /Yazlık sayacı açıldı/.test(await txt(page, 'toast')), await txt(page, 'toast'));
     ok('C Ev bekliyor, kurulum kartı bayrağı Ev’le gitti', JSON.parse(JSON.parse(await ls(page, 'gaz-takip-v1@a')).d).R.length === 7 && JSON.parse(await ls(page, 'gaz-takip-v1@a')).k['gt-kur'] === '1' && (await ls(page, 'gt-kur')) === null);
-    await tab(page, 'ayar');
+    await tab(page, 'ayar'); await bol(page, 'sayC');
     await page.click('#sayL button.mrow'); await reload(page);
     ok('C Ev’e geri dönüldü, 7 okuma yerinde', (await txt(page, 'mswT')) === 'Ev' && JSON.parse(await ls(page, 'gaz-takip-v1')).R.length === 7 && (await ls(page, 'gt-kur')) === '1' && (await ls(page, 'gaz-takip-v1@a')) === null);
 
     /* rename */
-    await tab(page, 'ayar');
+    await tab(page, 'ayar'); await bol(page, 'sayC');
     await page.click('#sayL .mact .sm'); await page.waitForTimeout(150);
     await page.fill('#md-i', 'Yazlık'); await page.click('#md-y'); await page.waitForTimeout(150);
     ok('C aynı ad reddedildi', (await vis(page, '#md-e')) && /zaten var/.test(await txt(page, 'md-e')));
@@ -118,7 +118,7 @@ const overflow = page => page.evaluate(() => {
     ok('C kurulum ekranı taşmıyor', o.doc <= 0 && !o.els.length, JSON.stringify(o));
     await page.click('#kMetB'); await reload(page);
     ok('C “Diğer sayaca dön” önceki sayacı açtı', (await txt(page, 'mswT')) === 'Bizim ev' && !(await vis(page, '#v-kur')));
-    await tab(page, 'ayar');
+    await tab(page, 'ayar'); await bol(page, 'sayC');
     ok('C üçüncü sayaç kurulum bekliyor', /Annemin evi Kurulum bekliyor/.test((await rows(page)).join('|')), JSON.stringify(await rows(page)));
     ok('C hata yok', !errs.length, errs.join(' | ')); await close();
   }
@@ -126,7 +126,7 @@ const overflow = page => page.evaluate(() => {
   /* D: a phone with one meter restores the two-meter backup */
   {
     const { page, errs, close } = await open(one);
-    await tab(page, 'ayar');
+    await tab(page, 'ayar'); await bol(page, 'sayC');
     await page.setInputFiles('#bkFile', path.join(require('os').tmpdir(), 'gt-iki-sayac.json')); await page.waitForTimeout(200);
     ok('D yükleme sorusu bütün sayaçları söylüyor', /bütün sayaçların yerine yedektekiler gelir \(2 sayaç/.test(await txt(page, 'cd-t')), await txt(page, 'cd-t'));
     await page.click('#cd-y'); await page.waitForTimeout(400);
@@ -144,7 +144,7 @@ const overflow = page => page.evaluate(() => {
     const s = Object.assign({}, two, { 'gt-sayac': JSON.stringify({ cur: 'a', list: [{ id: 'a', ad: 'Annemin Bodrum’daki evi' }, { id: 'y', ad: 'Yazlık' }] }) });
     const { page, errs, close } = await open(s, { viewport: { width: 360, height: 780 }, dark });
     for (const v of ['takip', 'gecmis', 'ayar']) {
-      await tab(page, v); await page.evaluate(() => document.querySelectorAll('details').forEach(d => { if (!d.closest('dialog')) d.open = true; }));
+      await tab(page, v); await page.evaluate(() => document.querySelectorAll('details').forEach(d => { if (!d.closest('dialog')) { d.removeAttribute('name'); d.open = true; } }));
       const o = await overflow(page); ok('E 360 px ' + (dark ? 'koyu ' : '') + v + ': taşma yok', o.doc <= 0 && !o.els.length, JSON.stringify(o));
       if (shots && !dark) await page.screenshot({ path: path.join(shots, 's-' + v + '.png'), fullPage: v !== 'takip' });
     }

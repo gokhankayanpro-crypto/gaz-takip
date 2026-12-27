@@ -2,7 +2,7 @@
 // Usage: node tools/test/kullanislilik.js <app-root>
 const fs = require('fs'), path = require('path'), os = require('os');
 const { chromium } = require('playwright');
-const { serve, NOW, WX, IST, DAY, baseS, R1, readings } = require('./harness.js');
+const { bol, serve, NOW, WX, IST, DAY, baseS, R1, readings } = require('./harness.js');
 
 const root = path.resolve(process.argv[2]);
 const tar = JSON.parse(fs.readFileSync(path.join(root, 'veri/tarife.json'), 'utf8'));
@@ -68,7 +68,7 @@ const segWords = page => page.evaluate(() => {
   }
   return bad;
 });
-const openFolds = page => page.evaluate(() => { document.querySelectorAll('details').forEach(d => { if (!d.closest('dialog')) d.open = true; }); });
+const openFolds = page => page.evaluate(() => { document.querySelectorAll('details').forEach(d => { if (!d.closest('dialog')) { d.removeAttribute('name'); d.open = true; } }); });
 
 (async () => {
   const srv = await serve(root); url = 'http://127.0.0.1:' + srv.address().port + '/index.html';
@@ -234,7 +234,7 @@ const openFolds = page => page.evaluate(() => { document.querySelectorAll('detai
     ok('C hata yok (boşluk)', !errs.length, errs.join(' | ')); await close(); }
   // settings: add, check, delete, undo
   { const { page, errs, close } = await open(seedOf(baseS(), R1));
-    await page.click('.tab[data-v=ayar]');
+    await page.click('.tab[data-v=ayar]'); await bol(page, 'awC');
     await page.fill('#aw-a', '2026-12-20'); await page.fill('#aw-b', '2026-12-24'); await page.click('#aw-add'); await page.waitForTimeout(200);
     let s = await stored(page);
     ok('C ayarlardan eklendi', JSON.stringify(s.S.away) === JSON.stringify([aw('2026-12-20', '2026-12-24')]) && /20 Aralık – 24 Aralık 2026/.test(await txt(page, 'awL')) && /5 gün/.test(await txt(page, 'awL')), JSON.stringify(s.S.away));
@@ -254,7 +254,7 @@ const openFolds = page => page.evaluate(() => { document.querySelectorAll('detai
   { const junk = [{ a: IST('2025-06-01T00:00:00'), b: IST('2025-06-10T00:00:00') }, aw('2026-01-01', '2026-02-19'), { a: 'x', b: 5 }, { a: IST('2026-12-15T00:00:00'), b: IST('2026-12-15T00:00:00') }, null,
       aw('2026-11-01', '2026-11-02'), aw('2026-11-10', '2026-11-11'), aw('2026-12-15', '2026-12-16'), aw('2026-12-20', '2026-12-21'), { a: IST('2026-12-25T10:00:00'), b: IST('2026-12-26T18:00:00') }, aw('2027-01-05', '2027-01-06'), aw('2027-01-15', '2027-01-16'), aw('2027-02-01', '2027-02-02')];
     const { page, errs, close } = await open(seedOf(baseS({ away: junk }), R1));
-    await page.click('.tab[data-v=ayar]');
+    await page.click('.tab[data-v=ayar]'); await bol(page, 'awC');
     const items = await page.evaluate(() => [...document.querySelectorAll('#awL .d')].map(e => e.textContent));
     ok('C doğrulama: 6 aralık kaldı, eskiler ve bozuklar atıldı', items.length === 6 && items[0] === '15 Aralık – 16 Aralık 2026' && items[2] === '25 Aralık – 26 Aralık 2026' && items[5] === '1 Şubat – 2 Şubat 2027', items.join(' | '));
     await page.click('#awL li >> nth=0 >> button'); await page.waitForTimeout(150);
@@ -265,7 +265,7 @@ const openFolds = page => page.evaluate(() => { document.querySelectorAll('detai
   /* ---------- D. target choice ---------- */
   const pd = 8.42 / 1.02, at = r => Math.floor(pd * r * 10) / 10;   // December's daily limit for Denizli, meter m³
   { const { page, errs, close } = await open(seedOf(baseS(), R1));
-    await page.click('.tab[data-v=ayar]');
+    await page.click('.tab[data-v=ayar]'); await bol(page, 'tgC');
     ok('D varsayılan: Limiti aşmayayım', (await checked(page, 'tgp')) === '0.97' && !(await vis(page, 'tgp-cw')));
     ok('D seçeneklerde günlük hedef', (await txt(page, 'tgp-97')) === 'Limitin %97 kadarı: günde 8,0 m³' && (await txt(page, 'tgp-90')) === 'Limitin %90 kadarı: günde 7,4 m³' && (await txt(page, 'tgp-80')) === 'Limitin %80 kadarı: günde 6,6 m³', (await txt(page, 'tgp-90')) + ' / ' + (await txt(page, 'tgp-80')));
     const up0 = await txt(page, 'uplan');
@@ -279,37 +279,37 @@ const openFolds = page => page.evaluate(() => { document.querySelectorAll('detai
     ok('D yeni dönemde oran korunuyor', s.S.st === IST('2026-12-10T19:00:00') && s.S.tgp === 0.9 && s.S.tg === at(0.9), s.S.tgp + ' ' + s.S.tg);
     // a different province: the ratio is applied to its limit (the new period Dec 10 – Jan 10: Ankara's January limit is the lower one)
     const ank = Math.floor(Math.min(Math.round(420 / 31 * 100) / 100, Math.round(344.73 / 31 * 100) / 100) / 1.02 * 0.8 * 10) / 10;
-    await page.check('input[name=tgp][value="0.8"]', { force: true }); await page.waitForTimeout(150);
-    await page.click('#s-il'); await page.fill('#il-q', 'ankara'); await page.waitForTimeout(100); await page.click('.ilr[data-il=Ankara]'); await page.waitForTimeout(300);
+    await bol(page, 'tgC'); await page.check('input[name=tgp][value="0.8"]', { force: true }); await page.waitForTimeout(150);
+    await bol(page, 'ilC'); await page.click('#s-il'); await page.fill('#il-q', 'ankara'); await page.waitForTimeout(100); await page.click('.ilr[data-il=Ankara]'); await page.waitForTimeout(300);
     s = await stored(page);
     ok('D il değişince oran yeni limite uygulanıyor', s.S.il === 'Ankara' && s.S.tgp === 0.8 && s.S.tg === ank, s.S.tg);
     // "Varsayılanlara dön" keeps the choice
-    await page.click('#sreset'); await page.click('#cd-y'); await page.waitForTimeout(200);
+    await bol(page, 'dnC'); await page.click('#sreset'); await page.click('#cd-y'); await page.waitForTimeout(200);
     s = await stored(page);
     ok('D varsayılanlara dönünce oran korunuyor', s.S.tgp === 0.8 && s.S.tg === ank, s.S.tgp + ' ' + s.S.tg);
     ok('D hata yok', !errs.length, errs.join(' | ')); await close(); }
   // a target typed in "Gelişmiş" becomes "Kendi hedefim"; a new period goes back to 97%
   { const { page, errs, close } = await open(seedOf(baseS(), R1));
-    await page.click('.tab[data-v=ayar]'); await page.evaluate(() => { document.getElementById('adv').open = true; });
+    await page.click('.tab[data-v=ayar]'); await bol(page, 'dnC'); await page.evaluate(() => { document.getElementById('adv').open = true; });
     await page.fill('#s-tg', '6,5'); await page.click('#sf button[type=submit]'); await page.waitForTimeout(250);
-    let s = await stored(page);
+    let s = await stored(page); await bol(page, 'tgC');
     ok('D elle yazılan hedef: Kendi hedefim', s.S.tgp === 0 && s.S.tg === 6.5 && (await checked(page, 'tgp')) === '0' && await vis(page, 'tgp-cw') && /günde 6,5 m³/.test(await txt(page, 'tgp-c')), s.S.tgp + ' ' + s.S.tg);
-    await page.fill('#s-sv', '10600'); await page.click('#sf button[type=submit]'); await page.waitForTimeout(200);
+    await bol(page, 'dnC'); await page.fill('#s-sv', '10600'); await page.click('#sf button[type=submit]'); await page.waitForTimeout(200);
     ok('D başka ayar kaydedilince kendi hedef kalıyor', (await stored(page)).S.tg === 6.5);
-    await page.click('#sreset'); await page.click('#cd-y'); await page.waitForTimeout(200);
+    await bol(page, 'dnC'); await page.click('#sreset'); await page.click('#cd-y'); await page.waitForTimeout(200);
     s = await stored(page);
     ok('D kendi hedefle varsayılana dönünce %97', s.S.tgp === 0.97 && s.S.tg === at(0.97), s.S.tgp + ' ' + s.S.tg);
-    await page.fill('#s-tg', '6,5'); await page.click('#sf button[type=submit]'); await page.waitForTimeout(200);
+    await bol(page, 'dnC'); await page.fill('#s-tg', '6,5'); await page.click('#sf button[type=submit]'); await page.waitForTimeout(200);
     await page.click('#newB'); await page.fill('#b-v', '10650'); await page.fill('#b-t', '2026-12-10T19:00'); await page.click('#b-s'); await page.waitForTimeout(400);
     s = await stored(page);
     ok('D kendi hedefle yeni dönemde Limiti aşmayayım', s.S.tgp === 0.97 && s.S.tg === at(0.97) && /Limiti aşmayayım/.test(await toastT(page)), s.S.tgp + ' ' + s.S.tg + ' ' + await toastT(page));
     ok('D hata yok (kendi)', !errs.length, errs.join(' | ')); await close(); }
   // saved before this version (no tgp): a target that is not the app's own value was typed
-  { let r = await open(seedOf(baseS({ tg: 6 }), R1)); await r.page.click('.tab[data-v=ayar]');
+  { let r = await open(seedOf(baseS({ tg: 6 }), R1)); await r.page.click('.tab[data-v=ayar]'); await bol(r.page, 'tgC');
     ok('D eski kayıt, elle hedef: Kendi hedefim seçili', (await checked(r.page, 'tgp')) === '0' && await vis(r.page, 'tgp-cw')); await r.close();
-    r = await open(seedOf(baseS(), R1)); await r.page.click('.tab[data-v=ayar]');
+    r = await open(seedOf(baseS(), R1)); await r.page.click('.tab[data-v=ayar]'); await bol(r.page, 'tgC');
     ok('D eski kayıt, otomatik hedef: Limiti aşmayayım', (await checked(r.page, 'tgp')) === '0.97'); await r.close();
-    r = await open(seedOf(baseS({ f: 1.04, fSrc: 'elle', tg: 8 }), R1)); await r.page.click('.tab[data-v=ayar]');
+    r = await open(seedOf(baseS({ f: 1.04, fSrc: 'elle', tg: 8 }), R1)); await r.page.click('.tab[data-v=ayar]'); await bol(r.page, 'tgC');
     ok('D eski kayıt, katsayı sonradan değişmiş: yine Limiti aşmayayım', (await checked(r.page, 'tgp')) === '0.97' && (await stored(r.page)).S.tg === 8); await r.close(); }
   // new limits from the data file: a chosen ratio follows, a typed target stays
   { const t = JSON.parse(JSON.stringify(tar)); t.limit.ym['2027-01'] = Object.fromEntries(Object.entries(t.limit.ay).map(([n, a]) => [n, n === 'Denizli' ? 242.4 : a[0]]));
@@ -327,7 +327,7 @@ const openFolds = page => page.evaluate(() => { document.querySelectorAll('detai
     const f = path.join(tmp, 'yedek-yeni.json'); fs.writeFileSync(f, JSON.stringify(bk));
     await page.click('.tab[data-v=ayar]'); await page.setInputFiles('#bkFile', f); await page.waitForTimeout(200); await page.click('#cd-y'); await page.waitForTimeout(300);
     ok('Yedekten yükleme: evde olmadığın günler ve hedef geldi', /20 Aralık – 24 Aralık 2026/.test(await txt(page, 'awL')) && (await checked(page, 'tgp')) === '0.8' && (await stored(page)).S.tg === at(0.8));
-    await page.evaluate(() => { localStorage.setItem('gt-bkl', '1'); localStorage.setItem('gt-yazi', 'b'); document.querySelectorAll('#v-ayar details.fold').forEach(d => d.open = true); });
+    await page.evaluate(() => { localStorage.setItem('gt-bkl', '1'); localStorage.setItem('gt-yazi', 'b'); }); await bol(page, 'yedC');
     await page.click('#wipe'); await page.click('#cd-y'); await page.waitForTimeout(300);
     const left = await page.evaluate(() => ({ d: localStorage.getItem('gaz-takip-v1'), l: localStorage.getItem('gt-bkl'), y: localStorage.getItem('gt-yazi') }));
     ok('Tüm verileri sil: veri ve erteleme silindi, yazı boyutu kaldı', left.d === null && left.l === null && left.y === 'b' && await vis(page, 'v-kur'), JSON.stringify(left));
@@ -341,7 +341,7 @@ const openFolds = page => page.evaluate(() => { document.querySelectorAll('detai
   const big = { 'gt-yazi': 'b' };
   { const n = await open(seedOf(baseS(), R1), { viewport: { width: 360, height: 780 } });
     const dn = await n.page.evaluate(() => { const r = document.querySelector('.drum').getBoundingClientRect(); return [r.width, r.height]; });
-    await n.page.click('.tab[data-v=ayar]'); await n.page.check('input[name=yazi][value=b]', { force: true }); await n.page.waitForTimeout(200);
+    await n.page.click('.tab[data-v=ayar]'); await bol(n.page, 'gorC'); await n.page.check('input[name=yazi][value=b]', { force: true }); await n.page.waitForTimeout(200);
     const fz = await n.page.evaluate(() => [document.documentElement.dataset.yazi, getComputedStyle(document.body).fontSize, getComputedStyle(document.querySelector('.hint')).fontSize, localStorage.getItem('gt-yazi')]);
     ok('E Büyük seçilince yazılar yaklaşık %15 büyüyor ve telefonda saklanıyor', fz[0] === 'b' && fz[1] === '18.4px' && fz[2] === '16px' && fz[3] === 'b', fz.join(' '));
     await n.page.reload(); await n.page.waitForTimeout(600);
@@ -350,7 +350,7 @@ const openFolds = page => page.evaluate(() => { document.querySelectorAll('detai
     ok('E sayaç çarkları aynı boyutta', db[0] === dn[0] && db[1] === dn[1], dn + ' / ' + db);
     const ch = await n.page.evaluate(() => { const s = document.getElementById('svg'), f = document.getElementById('fig'); return { n: s.querySelectorAll('rect,path').length, w: Math.round(s.getBoundingClientRect().width), fw: Math.round(f.getBoundingClientRect().width), t: getComputedStyle(s.querySelector('text')).fontSize }; });
     ok('E grafik çiziliyor, taşmıyor', ch.n > 20 && ch.w === ch.fw && ch.t === '14px', JSON.stringify(ch));
-    await n.page.click('.tab[data-v=ayar]'); await n.page.check('input[name=yazi][value=n]', { force: true }); await n.page.waitForTimeout(150);
+    await n.page.click('.tab[data-v=ayar]'); await bol(n.page, 'gorC'); await n.page.check('input[name=yazi][value=n]', { force: true }); await n.page.waitForTimeout(150);
     ok('E Normal seçilince geri dönüyor', (await n.page.evaluate(() => document.documentElement.dataset.yazi)) === undefined && (await ls(n.page, 'gt-yazi')) === null);
     ok('E hata yok', !n.errs.length, n.errs.join(' | ')); await n.close(); }
   // 360 px, light and dark, big and normal text: no horizontal overflow anywhere; the tab bar fits

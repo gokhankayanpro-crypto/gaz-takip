@@ -5,6 +5,7 @@ Uygulamayı gerçek bir tarayıcıda (Playwright, Chromium) sabit saat, sabit ha
     NODE_PATH=$(npm root -g) node tools/test/harness.js . /tmp/sonuc.json [ekran-klasoru]   # rakamları kaydeder; eski ve yeni sürümü karşılaştırmak için ikisinde de çalıştır
     NODE_PATH=$(npm root -g) node tools/test/features.js . /tmp/ekranlar                    # yenilikler, duyuru, fatura penceresi, kısayol, kurulum, dar ekran
     NODE_PATH=$(npm root -g) node tools/test/review_tests.js .                              # fatura kontrolü ve veri değişikliği senaryoları
+    NODE_PATH=$(npm root -g) node tools/test/foto.js . [ekran-klasoru]                     # taklit kamerayla ve fotoğraftan okuma, Ayarlar satırları, Ay Sonu yedeği
     NODE_PATH=$(npm root -g) node tools/test/offline.js .                                   # çevrimdışı açılış ve kısayol
     NODE_PATH=$(npm root -g) node tools/test/install.js .                                   # ana ekrana ekleme metni ve düğmesi (bayrak, beforeinstallprompt, simgeden açılış, iPhone)
     NODE_PATH=$(npm root -g) node tools/test/kullanislilik.js .                             # fatura adımı, yedek hatırlatması, evde olmayacağım günler, hedef seçimi, büyük yazı (360 px taşma)

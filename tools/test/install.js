@@ -1,7 +1,7 @@
 // "Telefona ekle": a flag from an earlier install must not say "installed" or hide the steps; without an install offer the steps are shown. Usage: node tools/test/install.js <app-root>
 const path = require('path'), fs = require('fs');
 const { chromium } = require('playwright');
-const { serve, SCEN, NOW, WX } = require('./harness.js');
+const { bol, serve, SCEN, NOW, WX } = require('./harness.js');
 const ANDROID = 'Mozilla/5.0 (Linux; Android 14; SM-A546B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
 (async () => {
@@ -58,7 +58,7 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebK
 
   // 3. iPhone Safari, no install offer: manual steps with the Share button
   { const { ctx, p, errs } = await open(seedOf(), false, { userAgent: IPHONE });
-    await p.click('.tab[data-v=ayar]');
+    await p.click('.tab[data-v=ayar]'); await bol(p, 'inC');
     const t = await inT(p), c = await card(p);
     ok('iPhone Safari: Paylaş › Ana Ekrana Ekle › Ekle adımları', !/yüklü/.test(t) && c.steps.length === 3 && /^Paylaş düğmesine dokun \(kare ve yukarı ok/.test(c.steps[0]) && /“Ana Ekrana Ekle”/.test(c.steps[1]) && /“Ekle”/.test(c.steps[2]), c.steps.join(' / '));
     ok('iPhone Safari: kayıtlar ayrı uyarısı var, düğme yok', /Safari’deki kayıtları görmez/.test(c.note) && !(await inB(p)) && c.chrome === null, c.note);

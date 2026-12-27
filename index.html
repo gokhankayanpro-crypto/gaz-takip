@@ -219,7 +219,7 @@ th{font-weight:600;color:var(--mut)}
 .insl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px;counter-reset:is}
 .insl li{counter-increment:is;display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4}
 .insl li::before{content:counter(is);flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:-1px;border-radius:50%;background:var(--bsoft);color:var(--blue);font-weight:700;font-size:13px}
-#inC{scroll-margin-top:16px;transition:box-shadow .3s}#inC.flash{box-shadow:0 0 0 3px var(--blue),var(--shadow)}
+.ays{transition:background .4s}.ays.flash{background:var(--bsoft)}
 .x{font-size:28px;line-height:1}
 
 /* page titles, lists */
@@ -245,6 +245,15 @@ th{font-weight:600;color:var(--mut)}
 .ib:hover,.ib:active{background:var(--soft);color:var(--red)}
 .ib svg{width:22px;height:22px}
 .sm{min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:15px;font-weight:600}
+.ayg{padding:0;overflow:hidden}
+.ays{scroll-margin-top:72px}
+.ays+.ays{border-top:1px solid var(--line)}
+.ays>summary{display:flex;align-items:center;gap:12px;list-style:none;min-height:64px;padding:11px 18px;color:var(--ink);cursor:pointer}
+.ays>summary::-webkit-details-marker{display:none}
+.ays>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 4px auto;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s}
+.ays[open]>summary::after{margin-bottom:-4px;transform:rotate(-135deg)}
+.ays>summary .sw{min-width:0}.ays>summary .fk{margin-top:1px;font-weight:500;overflow-wrap:anywhere}.ays .fk.uy{color:var(--red);font-weight:600}
+.ays .fb>:first-child{margin-top:0}
 .gh{margin:26px 4px 0;font-size:15px;font-weight:600;color:var(--mut)}
 .lc .hint{padding:4px 8px 12px 0}
 
@@ -357,6 +366,32 @@ dialog h2{font-size:22px;font-weight:700;line-height:1.2}
 .mini i{padding:4px 3px;border-radius:3px;background:#121720;color:#fff;font:600 15px/1 "Barlow Condensed",Barlow,sans-serif;font-style:normal}
 .mini i.r{background:#c42830}
 .when{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.foto{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:10px}.foto svg{width:22px;height:22px;color:var(--blue)}
+.fres{margin:10px 0 0}.fres canvas{display:block;width:100%;border-radius:12px}.fres figcaption{margin-top:6px;font-size:14px;line-height:1.4;color:var(--mut)}
+dialog.fd{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border-radius:0;background:#05070d;color:#fff;overflow:hidden}
+.fd h2{color:#fff}
+.fsh{position:absolute;inset:0;overflow:hidden;touch-action:none}
+.fsh video,.fsh>canvas{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
+.fcr{position:absolute;left:50%;top:42%;display:flex;width:min(92vw,560px);aspect-ratio:8/1.3;transform:translate(-50%,-50%);border-radius:6px;box-shadow:0 0 0 200vmax rgba(5,7,13,.55)}
+.fcr i{position:relative;flex:1;border:1.5px solid rgba(255,255,255,.85);border-left-width:.75px;border-right-width:.75px;font-style:normal}
+.fcr i.r{border-color:#ff6b72}.fcr i:first-child{border-left-width:1.5px;border-radius:6px 0 0 6px}.fcr i:last-child{border-right-width:1.5px;border-radius:0 6px 6px 0}
+.fcr i::after{content:attr(data-d);position:absolute;left:0;right:0;top:calc(100% + 8px);text-align:center;font:600 28px/1 "Barlow Condensed",Barlow,sans-serif;color:#fff}
+.fcr i.az::after{color:#ffce5c}
+.fcr.iyi i{border-color:#4ade80}
+.fup{position:absolute;left:0;right:0;top:0;background:linear-gradient(rgba(5,7,13,.62),transparent);display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;text-align:center}
+.fup h2{grid-column:2;font-size:19px;font-weight:700}.fup .fbt:last-child{grid-column:3}
+.fbt{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff}.fbt svg{width:24px;height:24px}
+.fbt[aria-pressed=true]{background:#ffce5c;color:#1b1400}
+.fdn{position:absolute;left:0;right:0;bottom:0;padding:12px 20px calc(18px + env(safe-area-inset-bottom));text-align:center}
+.fms{min-height:46px;margin:0 auto 14px;max-width:420px;font-size:16px;line-height:1.4;text-wrap:balance}
+.fbs{display:flex;align-items:center;justify-content:center;gap:26px}
+.fsn{width:84px;height:84px;border:5px solid rgba(255,255,255,.4);border-radius:50%;background:#fff;background-clip:padding-box;color:#0e1f45;font-size:18px;font-weight:700}
+.fln{min-height:48px;margin-top:10px;padding:0 14px;border:0;background:none;color:#cfe0ff;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.fok{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:auto;padding:20px 18px calc(20px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--card);color:var(--ink)}
+.fok canvas{display:block;width:100%;border-radius:12px}
+.fnum{margin-top:14px;text-align:center;font:700 40px/1.1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.03em;outline:none}.fnum small{font-size:22px;font-weight:600}
+.fok .hint{text-align:center}
+@media (max-height:560px){.fcr{top:32%}.fsn{width:64px;height:64px;font-size:16px}.fms{min-height:0;margin-bottom:8px}.fln{margin-top:2px}}
 .lnk{min-height:44px;padding:0 4px;border:0;background:none;color:var(--blue);font-weight:600}
 #a-t{width:100%;min-height:50px;padding:10px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg)}
 .prev{min-height:50px;margin-top:10px;font-size:15px}
@@ -510,7 +545,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 :root[data-theme=dark] .fi{background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--c) 34%,#1b2b4b),#152340);color:color-mix(in srgb,var(--c) 55%,#fff)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fi{background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--c) 34%,#1b2b4b),#152340);color:color-mix(in srgb,var(--c) 55%,#fff)}}
 #nt .fi{--c:#16a34a}#wk .fi{--c:#4f46e5}#wx .fi{--c:#0284c7}#wi .fi{--c:#d97706}#ly .fi{--c:#db2777}.lnkc .fi{--c:#4338ca}
-section[aria-labelledby=fh] .tic{color:#7c3aed}section[aria-labelledby=ch] .tic{color:#0d9488}#gorC .tic{color:#c026d3}
+section[aria-labelledby=fh] .tic{color:#7c3aed}section[aria-labelledby=ch] .tic{color:#0d9488}
 .fold>summary{min-height:74px}
 .more-h,.gh{font-weight:700;color:var(--navy)}
 
@@ -714,21 +749,15 @@ dialog h2{font-weight:800;letter-spacing:-.015em;color:var(--navy)}
  <section class="card yeni news" id="yeni" aria-labelledby="yenih" hidden>
   <div class="row" style="align-items:center;flex-wrap:nowrap"><h2 class="h2" id="yenih">Gaz Takip’te yenilikler</h2><button class="ib x" id="yeniX" type="button" aria-label="Yenilikleri kapat">×</button></div>
   <ul class="nl">
-   <li><b>Birden fazla sayaç:</b> Yazlık ya da annenin evi gibi başka bir sayacı Ayarlar › Sayaçlar bölümünden ekle. Sayaçlar arasında en üstteki sayaç adına dokunarak geçersin; her birinin ili, dönemi ve okumaları ayrıdır.</li>
-   <li><b>Limit kullanımı:</b> Dönem limiti kartında limitin yüzde kaçını kullandığın, “Şu ana kadar” kutusunda faturadaki gibi Sm³ karşılığı yazıyor.</li>
-   <li><b>Okuma kapsamı:</b> Geçmiş’te dönemin kaç günü okunduğunu, okunmayan günleri ve yanlış yazılmış olabilecek, geriye giden okumaları görürsün.</li>
-   <li><b>Açık mavi görünüm:</b> Beyaz kartlar ve yuvarlak simgeler. Özet kartının rengi durumu gösterir: mavi yolunda, sarı hedefin biraz üstünde, kırmızı limit riski. Düz görünüm için Ayarlar › Görünüm › “Sade”.</li>
-   <li><b>Telefona ekle:</b> Ayarlar’ın en üstünde; telefonuna adım adım nasıl ekleyeceğini gösterir. Menüde ekleme seçeneği çıkmıyorsa “Chrome’da aç” düğmesiyle sayfayı Chrome’da aç.</li>
+   <li><b>Fotoğraftan oku:</b> “Oku”ya basınca çıkan düğmeyle kamerayı sayaca tut; rakamları uygulama yazar, sen fotoğrafla karşılaştırıp kaydedersin. Görüntü telefonundan çıkmaz.</li>
+   <li><b>Kısa Ayarlar:</b> Her satırda seçimin yazıyor, dokununca bölümü açılıyor.</li>
+   <li><b>Ay Sonu:</b> Maaşından ödemelerin ve gaz faturan çıkınca ne kaldığını gösteren yeni uygulama; tek dosyayla hepsinin yedeğini alır. Bağlantısı Ayarlar’ın altında.</li>
   </ul>
   <details class="yold"><summary>Önceki yenilikler</summary><ul class="nl">
-   <li><b>Açık ya da koyu renk:</b> Ayarlar › Görünüm › Renk bölümünden hep açık ya da hep koyu seçebilirsin; “Otomatik” telefonunun ayarına uyar.</li>
-   <li><b>Okuma serisi:</b> 3 gün üst üste okuyunca Özet’te kaç gündür okuduğun görünür; seriyi bozma.</li>
-   <li><b>Ödeme Takibi:</b> Faturalarını ve taksitlerini takip eden kardeş uygulamanın bağlantısı Ayarlar › Diğer bölümünde.</li>
-   <li><b>Son faturanı tam gir:</b> Tutarı yazılı son faturanı girince TL tahminleri il merkezindeki dağıtım şirketinin fiyatına göre değil, kendi faturana göre hesaplanır. “Kurulumu tamamla” kartından ya da Geçmiş’teki “Eski fatura ekle” düğmesinden girebilirsin.</li>
-   <li><b>Evde olmayacağın günler:</b> Tatil gibi günleri Ayarlar’dan ekle; plan o günlere az pay ayırır, kalanı diğer günlere dağıtır.</li>
-   <li><b>Hedefin:</b> Ayarlar’da “Limiti aşmayayım”, “Biraz tasarruf” ya da “Çok tasarruf” seçebilirsin; günlük hedef buna göre hesaplanır.</li>
-   <li><b>Yedek hatırlatması:</b> Okumaların yalnızca bu telefonda durur. Uzun süre yedek almazsan burada hatırlatılır; yedeği WhatsApp, Drive ya da e-postayla kendine gönderebilirsin.</li>
-   <li><b>Büyük yazı:</b> Ayarlar › Görünüm bölümünden yazıları büyütebilirsin.</li>
+   <li><b>Birden fazla sayaç:</b> Yazlık ya da annenin evi gibi başka bir sayacı Ayarlar › Sayaçlar bölümünden ekle; en üstteki sayaç adına dokunarak aralarında geçersin.</li>
+   <li><b>Limit kullanımı:</b> Dönem limiti kartında limitin yüzde kaçını kullandığın, “Şu ana kadar” kutusunda faturadaki gibi Sm³ karşılığı yazıyor.</li>
+   <li><b>Okuma kapsamı:</b> Geçmiş’te dönemin kaç günü okunduğunu, okunmayan günleri ve yanlış yazılmış olabilecek, geriye giden okumaları görürsün.</li>
+   <li><b>Açık mavi görünüm:</b> Özet kartının rengi durumu gösterir: mavi yolunda, sarı hedefin biraz üstünde, kırmızı limit riski. Düz görünüm için Ayarlar › Görünüm › “Sade”.</li>
   </ul></details>
   <div class="btns"><button class="btn pri" id="yeniOk" type="button">Anladım</button></div>
  </section>
@@ -868,57 +897,59 @@ dialog h2{font-weight:800;letter-spacing:-.015em;color:var(--navy)}
 
 <main id="v-ayar" class="view" hidden>
 <div class="wrap">
- <div class="vh"><h2>Ayarlar</h2><p class="mut">Rakamlar son faturandan ve ilinin BOTAŞ limitlerinden geliyor.</p></div>
- <div class="card"><button class="btn pri wide" id="newB" type="button">Yeni fatura geldi</button><p class="hint" style="margin-top:8px">Faturadaki son endeksi girince yeni dönem başlar; eski dönem Geçmiş’te kalır. Tutarı ve kademe satırlarını da yazarsan uygulama faturanın doğru kesilip kesilmediğini kontrol eder.</p></div>
+ <div class="vh"><h2>Ayarlar</h2></div>
+ <div class="card"><button class="btn pri wide" id="newB" type="button">Yeni fatura geldi</button><p class="hint" style="margin-top:8px">Faturadaki son endeksi gir, yeni dönem başlasın. Tutarını da yazarsan faturanın doğru kesilip kesilmediğini söyler.</p></div>
 
- <section class="card" id="inC" aria-labelledby="inh"><div class="cti"><span class="tic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M12 7.5v6M9 10.5h6M10.5 18h3"/></svg></span><h3 class="ct" id="inh">Telefona ekle</h3></div>
-  <p class="hint" id="inT" style="margin-top:8px"></p>
-  <ol class="insl" id="inL" hidden></ol>
-  <p class="hint" id="inA" style="margin-top:14px" hidden></p>
-  <div class="btns" id="inBs"><button class="btn pri" id="inB" type="button" hidden>Telefona ekle</button><a class="btn" id="inCh" hidden>Chrome’da aç</a></div>
-  <p class="hint" id="inN" style="margin-top:12px" hidden></p>
- </section>
-
- <h3 class="gh">Sayaçlar</h3>
- <section class="card" id="sayC" aria-label="Sayaçlar">
+ <h3 class="gh">Sayaç ve ev</h3>
+ <div class="card ayg">
+ <details class="ays" id="sayC" name="ays"><summary><span class="sw"><span class="ft">Sayaçlar</span><span class="fk" id="av-say"></span></span></summary>
+  <div class="fb">
   <div class="msl" id="sayL"></div>
   <button class="madd" id="sayAdd" type="button"><span aria-hidden="true">+</span>Yeni sayaç ekle</button>
   <p class="hint" id="sayH">Yazlık ya da annenin evi gibi başka bir doğalgaz sayacını da takip edebilirsin. Her sayacın ili, dönemi, okumaları ve görevleri ayrıdır; yedek hepsini birlikte saklar.</p>
- </section>
-
- <h3 class="gh">Evin</h3>
- <div class="card">
+  </div>
+ </details>
+ <details class="ays" id="ilC" name="ays"><summary><span class="sw"><span class="ft">İl ve tarife</span><span class="fk" id="av-il"></span></span></summary>
+  <div class="fb">
   <div class="fld"><span class="gl" id="s-ill">İlin</span><button type="button" class="ilb" id="s-il" aria-labelledby="s-ill s-il"><span class="ilbn"></span></button><span class="hint">Doğalgaz aboneliğinin olduğu il. Kademe limitleri (BOTAŞ), birim fiyat ve hava durumu bu ile göre gelir. Dokununca 81 ilin 1 m³ fiyatını görüp karşılaştırabilirsin.</span></div>
   <div class="fsep"></div>
   <p class="gl" id="s-trl">Tarifen</p><div class="seg two" role="radiogroup" aria-labelledby="s-trl"><label><input type="radio" name="trf" value="n"><span><b>Normal konut</b><small>Kademeli: limit aşılırsa o ay 2. kademe</small></span></label><label><input type="radio" name="trf" value="ind"><span><b>Şehit yakını / gazi</b><small>Kademesiz, BOTAŞ fiyatında %50 indirim</small></span></label></div>
   <p class="hint" style="margin-top:8px">Faturanda şehit yakını ya da gazi indirimi görünüyorsa ikincisini seç; hesaplar indirimli ve kademesiz fiyatla yapılır.</p>
-  <div class="fsep"></div>
-  <div id="thGrp"><h3 class="gl" id="thh">Evin ısıtması</h3><p class="hint" style="margin-top:2px">Oda termostatın var mı? Görevler ve öneriler buna göre değişir.</p><div class="seg" role="radiogroup" aria-labelledby="thh"><label><input type="radio" name="th" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen, Cosa gibi</small></span></label><label><input type="radio" name="th" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla çalışıyor</small></span></label></div></div>
- </div>
- <div class="card" id="awC">
-  <h3 class="gl" id="awh">Evde olmayacağım günler</h3>
+  </div>
+ </details>
+ <details class="ays" id="thC" name="ays"><summary><span class="sw"><span class="ft">Evin ısıtması</span><span class="fk" id="av-th"></span></span></summary>
+  <div class="fb">
+  <div id="thGrp"><p class="hint" id="thh">Oda termostatın var mı? Görevler ve öneriler buna göre değişir.</p><div class="seg" role="radiogroup" aria-label="Evin ısıtması"><label><input type="radio" name="th" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen, Cosa gibi</small></span></label><label><input type="radio" name="th" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla çalışıyor</small></span></label></div></div>
+  </div>
+ </details>
+ <details class="ays" id="awC" name="ays"><summary><span class="sw"><span class="ft">Evde olmayacağım günler</span><span class="fk" id="av-aw"></span></span></summary>
+  <div class="fb">
   <p class="hint" style="margin-top:2px">Tatil ya da yolculuk gibi evde olmayacağın, kombiyi kısacağın günleri ekle. O günlerde normalin yaklaşık üçte biri kadar gaz yakılacağı varsayılır: plan o günlere az pay ayırır, kalan payı diğer günlere dağıtır. Okumalar arasındaki kullanım da günlere buna göre paylaştırılır.</p>
-  <ul class="list" id="awL" aria-labelledby="awh" hidden></ul>
+  <ul class="list" id="awL" aria-label="Evde olmayacağım günler" hidden></ul>
   <div class="fld"><label for="aw-a">İlk gün</label><input id="aw-a" type="date"><span class="hint">Kombiyi kısacağın ilk gün.</span></div>
   <div class="fld"><label for="aw-b">Son gün</label><input id="aw-b" type="date"><span class="hint">Eve dönmeden önceki son gün; iki gün de dahil. En fazla 6 aralık eklenebilir, her biri 1 ile 45 gün arasında olmalı. Bu bilgi yalnızca bu telefonda ve yedeğinde durur.</span></div>
   <p class="err" id="aw-err" role="alert" style="margin-top:10px"></p>
   <div class="btns"><button class="btn" id="aw-add" type="button">Ekle</button></div>
+  </div>
+ </details>
  </div>
 
- <h3 class="gh" id="tgph">Hedefin</h3>
- <div class="card">
+ <h3 class="gh">Dönem ve hedef</h3>
+ <div class="card ayg">
+ <details class="ays" id="tgC" name="ays"><summary><span class="sw"><span class="ft">Hedefin</span><span class="fk" id="av-tg"></span></span></summary>
+  <div class="fb">
   <p class="hint">Günlük hedefin, ilinin BOTAŞ limitinden hesaplanır. Ne kadar tasarruf etmek istediğini seç; sonraki okuma hedefi ve plan buna göre değişir. Seçimin yeni dönemlerde de kullanılır.</p>
-  <div class="seg rows" role="radiogroup" aria-labelledby="tgph">
+  <div class="seg rows" role="radiogroup" aria-label="Hedefin">
    <label><input type="radio" name="tgp" value="0.97"><span><b>Limiti aşmayayım</b><small id="tgp-97"></small></span></label>
    <label><input type="radio" name="tgp" value="0.9"><span><b>Biraz tasarruf</b><small id="tgp-90"></small></span></label>
    <label><input type="radio" name="tgp" value="0.8"><span><b>Çok tasarruf</b><small id="tgp-80"></small></span></label>
    <label id="tgp-cw" hidden><input type="radio" name="tgp" value="0"><span><b>Kendi hedefim</b><small id="tgp-c"></small></span></label>
   </div>
- </div>
-
- <form id="sf" novalidate>
-  <h3 class="gh">Sayaç ve dönem</h3>
-  <div class="card">
+  </div>
+ </details>
+ <details class="ays" id="dnC" name="ays"><summary><span class="sw"><span class="ft">Dönem ve okuma saati</span><span class="fk" id="av-dn"></span></span></summary>
+  <div class="fb">
+  <form id="sf" novalidate>
    <div class="fld"><label for="s-ser">Sayaç seri no</label><input id="s-ser" autocomplete="off" inputmode="numeric"><span class="hint">İsteğe bağlı. Sayacın etiketinde “Seri No” yazar; yardım ekranında görünür, apartmanda yanlış sayacı okumazsın.</span></div>
    <div class="fld"><label for="s-rt">Her gün okuma saatin</label><input id="s-rt" type="time"><span class="hint">Sonraki okuma hedefi bu saate göre hesaplanır; takvim hatırlatıcısı da bu saatte çalar.</span></div>
    <div class="fsep"></div>
@@ -930,34 +961,25 @@ dialog h2{font-weight:800;letter-spacing:-.015em;color:var(--navy)}
     <p class="hint" id="advNote" style="margin-top:2px"></p>
     <div id="s-lims"></div>
     <div class="fld"><label for="s-f">Dönüşüm katsayısı (Sm³ / m³)</label><input id="s-f" inputmode="decimal" autocomplete="off"><span class="hint" id="s-fh"></span></div>
-    <div class="fld"><label for="s-tg">Günlük hedefin (m³)</label><input id="s-tg" inputmode="decimal" autocomplete="off"><span class="hint">Uygulama bunu yukarıdaki “Hedefin” seçimine göre kendisi ayarlar (“Limiti aşmayayım” için günlük limitin %97 kadarı). Buraya kendin yazarsan seçim “Kendi hedefim” olur; yeni dönem başlayınca yeniden “Limiti aşmayayım” seçilir. Limitin biraz altında tut: okuma günü ve gazın ısıl değeri oynayabilir.</span></div>
+    <div class="fld"><label for="s-tg">Günlük hedefin (m³)</label><input id="s-tg" inputmode="decimal" autocomplete="off"><span class="hint">Uygulama bunu “Hedefin” seçimine göre kendisi ayarlar (“Limiti aşmayayım” için günlük limitin %97 kadarı). Buraya kendin yazarsan seçim “Kendi hedefim” olur; yeni dönem başlayınca yeniden “Limiti aşmayayım” seçilir. Limitin biraz altında tut: okuma günü ve gazın ısıl değeri oynayabilir.</span></div>
     <div class="fld"><label for="s-k1" id="s-k1l">1. kademe birim fiyatın (TL / Sm³, KDV hariç)</label><input id="s-k1" inputmode="decimal" autocomplete="off"><span class="hint" id="s-k1h"></span></div>
    </details>
    <p class="err" id="serr" role="alert" style="margin-top:12px"></p>
    <div class="btns"><button class="btn pri" type="submit">Kaydet</button><button class="btn" type="button" id="sreset">Varsayılanlara dön</button></div>
+  </form>
   </div>
- </form>
+ </details>
+ <details class="ays" id="kvC" name="ays"><summary><span class="sw"><span class="ft">Bu ayarlarla hesap</span><span class="fk" id="av-kv"></span></span></summary>
+  <div class="fb">
+   <dl class="kv" id="kv"></dl>
+  </div>
+ </details>
+ </div>
 
- <h3 class="gh">Diğer</h3>
- <details class="card fold">
-  <summary><span class="sw"><span class="fk">Hesap</span><span class="ft">Bu ayarlarla</span></span></summary>
-  <div class="fb"><dl class="kv" id="kv"></dl></div>
- </details>
- <details class="card fold">
-  <summary><span class="sw"><span class="fk">Her akşam</span><span class="ft">Hatırlatıcı</span></span></summary>
-  <div class="fb"><p class="hint" id="remT"></p>
-   <div class="btns"><button class="btn" id="remIcs" type="button">Takvime ekle</button><a class="btn" id="remGc" target="_blank" rel="noopener">Google Takvim’e ekle</a></div>
-   <p class="hint" style="margin-top:10px">“Takvime ekle” bir takvim dosyası indirir; açıp eklediğinde telefonunun takvimi her gün aynı saatte hatırlatır. İstersen saat uygulamasında her güne alarm da kurabilirsin.</p></div>
- </details>
- <details class="card fold">
-  <summary><span class="sw"><span class="fk">Telefon değiştirirken</span><span class="ft">Yedek</span></span></summary>
-  <div class="fb"><p class="hint">Okumaların yalnızca bu telefonda durur. Telefon değiştirirken ya da tarayıcı verilerini silmeden önce yedek al; yeni telefonda “Yedekten yükle” ile kaldığın yerden devam edersin.</p>
-   <div class="btns"><button class="btn" id="bkDl" type="button">Yedeği indir</button><button class="btn" id="bkSh" type="button" hidden>Yedeği gönder</button><button class="btn" id="bkUp" type="button">Yedekten yükle</button></div>
-   <input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" hidden>
-   <p class="hint" id="bkT" style="margin-top:8px"></p>
-   <div class="btns"><button class="btn" id="wipe" type="button" style="color:var(--red)">Tüm verileri sil</button></div></div>
- </details>
- <div class="card" id="gorC"><div class="cti"><span class="tic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.6-4-8.2-9-8.2z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg></span><h3 class="ct">Görünüm</h3></div>
+ <h3 class="gh">Uygulama</h3>
+ <div class="card ayg">
+ <details class="ays" id="gorC" name="ays"><summary><span class="sw"><span class="ft">Görünüm</span><span class="fk" id="av-gor"></span></span></summary>
+  <div class="fb">
   <p class="gsub" id="gorh">Tasarım</p>
   <div class="seg two" role="radiogroup" aria-labelledby="gorh"><label><input type="radio" name="gor" value="3b"><span><b>3B</b><small>Açık mavi, yuvarlak simgeler</small></span></label><label><input type="radio" name="gor" value="sade"><span><b>Sade</b><small>Düz, yalın kartlar</small></span></label></div>
   <p class="gsub" id="rnh">Renk</p>
@@ -965,24 +987,53 @@ dialog h2{font-weight:800;letter-spacing:-.015em;color:var(--navy)}
   <p class="gsub" id="yzh">Yazı boyutu</p>
   <div class="seg two" role="radiogroup" aria-labelledby="yzh"><label><input type="radio" name="yazi" value="n"><span><b>Normal</b><small>Varsayılan boyut</small></span></label><label><input type="radio" name="yazi" value="b"><span><b>Büyük</b><small>Yazılar yaklaşık %15 büyük</small></span></label></div>
   <p class="hint" style="margin-top:10px">Hesaplar her görünümde aynıdır; yalnızca görünüş değişir. Göz yoruluyorsa “Sade”yi ya da “Koyu”yu, yazılar zor okunuyorsa “Büyük”ü seç. Bu ayarlar yalnızca bu telefonda saklanır; yedeğe girmez.</p>
- </div>
- <a class="card lnkc" id="otLink" href="https://gokhankayanpro-crypto.github.io/odeme-takibi/" target="_blank" rel="noopener"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v4"/><path d="M4 7.5v10A2.5 2.5 0 0 0 6.5 20H20V9H6.5A2.5 2.5 0 0 1 4 7.5z"/><circle cx="16" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="sw"><span class="fk">Kardeş uygulama</span><span class="ft">Ödeme Takibi</span><span class="lnkt">Doğalgaz faturan dahil bütün faturalarını, kartlarını ve taksitlerini tek yerde takip et; ödeme gününü kaçırma.</span></span></a>
- <div class="card">
-  <p class="store" id="store"></p>
-  <details><summary>Hesap nasıl yapılıyor?</summary>
+  </div>
+ </details>
+ <details class="ays" id="remC" name="ays"><summary><span class="sw"><span class="ft">Her akşam hatırlat</span><span class="fk" id="av-rem"></span></span></summary>
+  <div class="fb">
+   <p class="hint" id="remT"></p>
+   <div class="btns"><button class="btn" id="remIcs" type="button">Takvime ekle</button><a class="btn" id="remGc" target="_blank" rel="noopener">Google Takvim’e ekle</a></div>
+   <p class="hint" style="margin-top:10px">“Takvime ekle” bir takvim dosyası indirir; açıp eklediğinde telefonunun takvimi her gün aynı saatte hatırlatır. İstersen saat uygulamasında her güne alarm da kurabilirsin.</p>
+  </div>
+ </details>
+ <details class="ays" id="yedC" name="ays"><summary><span class="sw"><span class="ft">Yedek</span><span class="fk" id="av-bk"></span></span></summary>
+  <div class="fb">
+   <p class="hint">Okumaların yalnızca bu telefonda durur. Telefon değiştirirken ya da tarayıcı verilerini silmeden önce yedek al; yeni telefonda “Yedekten yükle” ile kaldığın yerden devam edersin.</p>
+   <div class="btns"><button class="btn" id="bkDl" type="button">Yedeği indir</button><button class="btn" id="bkSh" type="button" hidden>Yedeği gönder</button><button class="btn" id="bkUp" type="button">Yedekten yükle</button></div>
+   <input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" hidden>
+   <p class="hint" id="bkT" style="margin-top:8px"></p>
+   <div class="btns"><button class="btn" id="wipe" type="button" style="color:var(--red)">Tüm verileri sil</button></div>
+  </div>
+ </details>
+ <details class="ays" id="inC" name="ays"><summary><span class="sw"><span class="ft">Telefona ekle</span><span class="fk" id="av-in"></span></span></summary>
+  <div class="fb">
+  <p class="hint" id="inT" style="margin-top:8px"></p>
+  <ol class="insl" id="inL" hidden></ol>
+  <p class="hint" id="inA" style="margin-top:14px" hidden></p>
+  <div class="btns" id="inBs"><button class="btn pri" id="inB" type="button" hidden>Telefona ekle</button><a class="btn" id="inCh" hidden>Chrome’da aç</a></div>
+  <p class="hint" id="inN" style="margin-top:12px" hidden></p>
+  </div>
+ </details>
+ <details class="ays" id="howC" name="ays"><summary><span class="sw"><span class="ft">Hesap nasıl yapılıyor?</span><span class="fk" id="av-how"></span></span></summary>
+  <div class="fb">
    <ul class="how">
     <li id="howLim"></li>
     <li>Günlük sınır, aylık limit bölü ayın gün sayısıdır ve iki haneye yuvarlanır. İki aya yayılan faturada her ayın günleri o ayın sınırıyla ayrı ayrı karşılaştırılır; aşan ayın payının tamamı 2. kademeden hesaplanır.</li>
     <li>Sayaçtaki m³, faturadaki Sm³’e katsayıyla çevrilir. Fatura girerken Sm³ kutusunu doldurursan katsayı faturandan öğrenilir; doldurmazsan 1,02 kullanılır.</li>
     <li>Plan, hedef toplamını günlere hava sıcaklığına göre dağıtır: soğuk güne daha çok, ılık güne daha az pay düşer. Önümüzdeki 16 gün için hava tahmini, sonrası için ilinin aylık normalleri kullanılır.</li>
     <li>Evde olmayacağın günleri eklersen o günlerin payı normalin yaklaşık üçte birine iner (kombi kısık varsayılır); kalan pay diğer günlere dağıtılır. Okumalar arasındaki kullanım da günlere buna göre paylaştırılır.</li>
-    <li>Günlük hedef, dönemin en düşük günlük limitinin seçtiğin kadarıdır: “Limiti aşmayayım” %97, “Biraz tasarruf” %90, “Çok tasarruf” %80. Gelişmiş bölümünde kendi hedefini de yazabilirsin.</li>
+    <li>Günlük hedef, dönemin en düşük günlük limitinin seçtiğin kadarıdır: “Limiti aşmayayım” %97, “Biraz tasarruf” %90, “Çok tasarruf” %80. Kendi hedefini “Dönem ve okuma saati” bölümünün Gelişmiş kısmına yazabilirsin.</li>
     <li>Sonraki okuma hedefi, kalan hedefini kalan günlere aynı kuralla böler ve her okumada yeniden hesaplanır.</li>
     <li id="howSrc"></li>
     <li>Hava verisi: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Uygulama internete yalnızca hava tahmini ve fiyat bilgisi için bağlanır; okumaların hiçbir yere gönderilmez.</li>
    </ul>
-  </details>
+  </div>
+ </details>
  </div>
+
+ <a class="card lnkc" id="ayLink" href="https://gokhankayanpro-crypto.github.io/maas-hesaplama/" target="_blank" rel="noopener"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5c-3 2.4-4.4 5.2-4.4 8.5s1.4 6.1 4.4 8.5" fill="none"/></svg></span><span class="sw"><span class="ft">Ay Sonu</span><span class="lnkt">Maaşından ödemelerin ve gaz faturan çıkınca ne kalıyor? Bütün uygulamalar tek ekranda, tek yedekte.</span></span></a>
+ <a class="card lnkc" id="otLink" href="https://gokhankayanpro-crypto.github.io/odeme-takibi/" target="_blank" rel="noopener"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v4"/><path d="M4 7.5v10A2.5 2.5 0 0 0 6.5 20H20V9H6.5A2.5 2.5 0 0 1 4 7.5z"/><circle cx="16" cy="14.5" r="1.3" fill="currentColor" stroke="none"/></svg></span><span class="sw"><span class="ft">Ödeme Takibi</span><span class="lnkt">Bütün faturaların, kartların ve taksitlerin; ödeme gününü kaçırma.</span></span></a>
+ <p class="store" id="store"></p>
 </div>
 </main>
 
@@ -1032,6 +1083,8 @@ dialog h2{font-weight:800;letter-spacing:-.015em;color:var(--navy)}
   <h2 id="dh">Sayaç okuması</h2>
   <p class="me" id="a-me"></p>
   <div class="big"><input id="a-v" inputmode="decimal" autocomplete="off" enterkeyhint="done" autofocus aria-label="Sayaçtaki değer, m³" aria-describedby="a-h"><span aria-hidden="true">m³</span></div>
+  <button type="button" class="btn wide foto" id="a-f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.6-2.4h4.8L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.4"/></svg>Fotoğraftan oku</button>
+  <figure class="fres" id="a-ff" hidden><canvas id="a-fk" role="img" aria-label="Sayacın fotoğrafı"></canvas><figcaption>Kaydetmeden önce rakamları fotoğrafla karşılaştır.</figcaption></figure>
   <p class="hint" id="a-h" style="margin-top:8px">Siyah 5 rakam, virgül, kırmızının ilk 2 rakamı: <span class="mini" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i>,<i class="r">6</i><i class="r">7</i></span></p>
   <p class="hint" id="a-last"></p>
   <div class="when"><span id="a-wt">Zaman: şimdi</span><button type="button" class="lnk" id="a-wb">Değiştir</button></div>
@@ -1040,6 +1093,24 @@ dialog h2{font-weight:800;letter-spacing:-.015em;color:var(--navy)}
   <div class="prev" id="a-p" aria-live="polite"></div>
   <div class="acts"><button type="button" class="btn" id="a-c">Vazgeç</button><button type="submit" class="btn pri" id="a-s">Kaydet</button></div>
  </form>
+</dialog>
+<dialog id="fdlg" class="fd" aria-labelledby="fh">
+ <div class="fsh" id="f-s">
+  <video id="f-v" playsinline muted hidden></video><canvas id="f-i" hidden></canvas>
+  <div class="fcr" id="f-c" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="r"></i><i class="r"></i><i class="r"></i></div>
+ </div>
+ <div class="fup"><button type="button" class="fbt" id="f-x" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h2 id="fh">Rakamları kutulara getir</h2><button type="button" class="fbt" id="f-l" aria-label="Telefonun ışığı" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 6 13.5h5L10.5 21 18 10.5h-5.2z"/></svg></button></div>
+ <div class="fdn" id="f-d">
+  <p class="fms" id="f-t" aria-live="polite"></p>
+  <div class="fbs"><button type="button" class="fbt" id="f-zo" aria-label="Uzaklaştır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button><button type="button" class="fsn" id="f-o">Oku</button><button type="button" class="fbt" id="f-zi" aria-label="Yakınlaştır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button></div>
+  <button type="button" class="fln" id="f-g">Çekilmiş bir fotoğraf seç</button>
+ </div>
+ <div class="fok" id="f-r" hidden>
+  <canvas id="f-k" role="img" aria-label="Sayacın fotoğrafı"></canvas>
+  <p class="fnum" id="f-n" tabindex="-1"></p><p class="hint" id="f-w"></p>
+  <div class="acts"><button type="button" class="btn" id="f-b">Yeniden çek</button><button type="button" class="btn pri" id="f-u">Bu okumayı kullan</button></div>
+ </div>
+ <input type="file" id="f-f" accept="image/*" hidden>
 </dialog>
 <dialog id="bdlg" aria-labelledby="bh">
  <form id="bf" novalidate>
@@ -1086,7 +1157,7 @@ dialog h2{font-weight:800;letter-spacing:-.015em;color:var(--navy)}
  <ol class="how2">
   <li><b>Doğru sayacı bul.</b> Apartmanda birden çok sayaç olabilir; etiketteki “Seri No”ya bak<span id="h-serw">, seninki <b id="h-ser"></b></span>. Komşunun sayacını okursan rakamlar tutmaz.</li>
   <li><b>Rakamları oku.</b> Siyah 5 rakam, virgül, sonra kırmızı çerçevedeki ilk 2 rakam. Üçüncü küçük çarkı yazma. <span class="mini" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i>,<i class="r">6</i><i class="r">7</i></span></li>
-  <li><b>Her gün aynı saatte gir.</b> Alttaki “Oku” düğmesiyle yaz. Okuma saatin: <b id="h-rt">21:00</b>. Ayarlar’dan telefonunun takvimine hatırlatıcı ekleyebilirsin.</li>
+  <li><b>Her gün aynı saatte gir.</b> Alttaki “Oku” düğmesine bas; rakamları yaz ya da “Fotoğraftan oku” ile kameraya okut. Okuma saatin: <b id="h-rt">21:00</b>. Ayarlar’dan telefonunun takvimine hatırlatıcı ekleyebilirsin.</li>
   <li><b>Özet’teki büyük sayıya bak.</b> Sonraki okumada sayacın bu sayıyı geçmesin.</li>
   <li><b>Renkler:</b> yeşil iyi gidiyorsun, sarı hedefin biraz üstünde, kırmızı limit riski var.</li>
   <li><b>Kural şu:</b> <span id="h-rule">Bir ayın payı o ayın günlük sınırını aşarsa o ayın tamamı pahalı 2. kademeden hesaplanır.</span></li>
@@ -1099,7 +1170,7 @@ dialog h2{font-weight:800;letter-spacing:-.015em;color:var(--navy)}
   <li><b>Başka bir ev de mi var?</b> Yazlık ya da annenin evi gibi başka bir sayacı Ayarlar › Sayaçlar’dan ekle. Sayaçlar arasında en üstteki sayaç adına dokunarak geçersin.</li>
   <li><b>Yazılar küçük ya da renkler yorucu mu?</b> Ayarlar › Görünüm bölümünden yazıyı büyütebilir, “Sade” tasarıma ya da koyu renge geçebilirsin.</li>
   <li><b>Yanlış mı yazdın?</b> Son okumanın yanındaki “Düzelt”e ya da Geçmiş’te okumanın üstüne dokun; ilk okuma dahil hepsi düzeltilir.</li>
-  <li><b>Telefona ekle.</b> Ayarlar’ın en üstündeki “Telefona ekle” bölümü adım adım gösterir; ana ekrandaki simgesinden açılır, internetsiz de çalışır.</li>
+  <li><b>Telefona ekle.</b> Ayarlar’daki “Telefona ekle” bölümü adım adım gösterir; ana ekrandaki simgesinden açılır, internetsiz de çalışır.</li>
   <li><b>Kısayol:</b> Android’de ana ekrandaki Gaz Takip simgesine basılı tut; “Sayacı oku” ile okuma ekranı doğrudan açılır.</li>
  </ol>
  <h3 class="gl" id="thh2" style="margin-top:18px">Evinde oda termostatı var mı?</h3><div class="seg" role="radiogroup" aria-labelledby="thh2"><label><input type="radio" name="th2" value="smart"><span><b>Akıllı</b><small>Telefondan yönetilen, Cosa gibi</small></span></label><label><input type="radio" name="th2" value="normal"><span><b>Normal</b><small>Duvardaki termostat</small></span></label><label><input type="radio" name="th2" value="none"><span><b>Yok</b><small>Kombi kendi ayarıyla çalışıyor</small></span></label></div>
@@ -1470,11 +1541,12 @@ const renderTop = M => {
   const s = !st.ready ? 'load' : M.bad ? 'bad' : M.s;
   $('pill').dataset.s = s; $('bandMain').dataset.s = s; $('pillI').innerHTML = IC[s]; $('pillT').textContent = PILL[s];
   const cta = $('cta');
-  cta.hidden = s === 'load';
-  cta.textContent = s === 'none' ? 'İlk okumanı gir' : s === 'done' ? 'Yeni faturayı gir' : 'Sayacı oku';
+  /* everyday readings have the button in the middle of the bottom bar */
+  cta.hidden = s !== 'none' && s !== 'done';
+  cta.textContent = s === 'done' ? 'Yeni faturayı gir' : 'İlk okumanı gir';
   cta.dataset.act = s === 'done' ? 'bill' : 'add';
   let lab = '', big = '…', unit = 'm³', cap = '', v = 'Okumaların yükleniyor.', why = '';
-  if (s === 'bad') { big = '–'; unit = ''; v = (M.miss.map(mName).join(', ') || 'Dönem') + ' limiti eksik. Ayarlar › Gelişmiş bölümünden gir.'; }
+  if (s === 'bad') { big = '–'; unit = ''; v = (M.miss.map(mName).join(', ') || 'Dönem') + ' limiti eksik. Ayarlar › Dönem ve okuma saati › Gelişmiş bölümünden gir.'; }
   else if (s === 'none') { lab = 'Plana göre şu an sayaç en fazla'; big = nf(M.v0 + M.plan, 1); cap = 'Sayacı okuyup aşağıdaki düğmeyle gir; sonraki okuma hedefin hemen hesaplanır.'; v = ''; why = 'Henüz bu dönemin okumasını girmedin. Bu sayı, fatura okumasından (' + nf(M.v0, 1) + ' m³) bu yana plana göre sayacın şu an en fazla kaç olması gerektiğini gösterir. Sayacı okuyup gir; bir sonraki okumada sayacın en fazla kaç olabileceği hemen hesaplanır.'; }
   else if (s === 'done') { lab = 'Dönem toplamı'; big = M.none ? '–' : nf(M.used, 1); v = 'Dönem bitti. Yeni faturadaki son endeksi gir; yeni dönem başlasın.'; }
   else if (s === 'lost') { lab = 'Dönem limitinin üstünde'; big = '+' + nf(M.used - M.LT, 1); v = M.bind.map(mName).join(' ve ') + ' payı 2. kademeden hesaplanacak. Yine de her m³ yaklaşık ' + tl(S.k2 * S.f * (1 + S.kdv / 100)) + '; az yakmak faturayı düşürür.'; why = 'Bu dönemde şu ana kadar ' + m3(M.used) + ' yaktın; dönem limiti ' + m3(M.LT) + '. Limit aşıldığı için o ayın tüketiminin tamamı pahalı 2. kademeden faturalanacak. Artık her az yaktığın m³ doğrudan 2. kademe fiyatı kadar kazandırır.'; }
@@ -1484,7 +1556,7 @@ const renderTop = M => {
     big = nf(L.v + al, 1);
     cap = 'Hedef zaman: ' + whenLabel(M.tn) + '. Son okumadan sonra ' + m3(al) + ' payın var' + (M.awayN ? '; evde olmadığın günler için pay az.' : M.hot > 1.1 ? '; hava soğuk, pay normalden fazla.' : M.hot < 0.9 ? '; hava ılık, pay normalden az.' : '.');
     const plan = ' Pay günlere hava durumuna göre dağıtılır: soğuk günlere daha çok, ılık günlere daha az' + (awayDays(M.ref, M.t1) > 0.01 ? '; evde olmayacağın günlere de az pay ayrılır' : '') + '. Her okumadan sonra yeniden hesaplanır.';
-    const tgw = !(S.tgp > 0) ? 'günlük hedefin Ayarlar › Gelişmiş bölümündeki “Günlük hedefin” değeri.' : S.tgp === 0.97 ? 'hedef, limitin biraz altında tutulur.' : 'seçtiğin “' + TGPN[S.tgp] + '” ayarıyla hedef, limitin %' + Math.round(S.tgp * 100) + ' kadarı.';
+    const tgw = !(S.tgp > 0) ? 'günlük hedefin Ayarlar › Dönem ve okuma saati › Gelişmiş bölümündeki “Günlük hedefin” değeri.' : S.tgp === 0.97 ? 'hedef, limitin biraz altında tutulur.' : 'seçtiğin “' + TGPN[S.tgp] + '” ayarıyla hedef, limitin %' + Math.round(S.tgp * 100) + ' kadarı.';
     why = useT ? 'Bir sonraki okumada (' + whenLabel(M.tn) + ') sayaç ' + big + ' m³’ü geçmiyorsa hedefindesin. Bu sayı, son okumana (' + nf(L.v, 1) + ' m³) dönem sonuna kadar kalan hedef payının o okumaya düşen kısmı (' + m3(al) + ') eklenerek bulunur. Dönem hedefin ' + m3(M.TT, 0) + ', limitin ' + m3(M.LT, 0) + '; ' + tgw + plan
       : S.ind ? 'Plana göre ayırdığın payı aştın. Sana kademe uygulanmıyor; bu sayı, ilinin BOTAŞ limitine göre bir sonraki okumada (' + whenLabel(M.tn) + ') sayacın en fazla kaç olması gerektiğini gösterir.' + plan
       : 'Kendine koyduğun hedefi aştın ama limitin altındasın. Bu sayı, dönem limitini (' + m3(M.LT, 0) + ') aşmaman için bir sonraki okumada (' + whenLabel(M.tn) + ') sayacın en fazla kaç olabileceğini gösterir. Limitin altında kalırsan fatura 1. kademeden kesilir.' + plan;
@@ -1785,7 +1857,7 @@ const render = () => {
   Object.assign(st.S, pricesAt(st.S, Date.now()));
   const M = build(st.S, st.R, Date.now()); st.M = M;
   $('v-takip').classList.toggle('isbad', !!M.bad);
-  renderTop(M); renderBill(M); renderWeek(M); renderWhatIf(M); renderChart(M); renderWx(M); renderLastYear(M); renderHist(M); renderTasks(); renderKV(M); renderAway(); renderTgp(); renderHelp(M); renderSync(); renderExtras(); renderNotices();
+  renderTop(M); renderBill(M); renderWeek(M); renderWhatIf(M); renderChart(M); renderWx(M); renderLastYear(M); renderHist(M); renderTasks(); renderKV(M); renderAway(); renderTgp(); renderHelp(M); renderSync(); renderExtras(); renderNotices(); renderAyar();
   const bt = st.err || staleText();
   $('ban').hidden = !bt; $('ban').textContent = bt;
   if (st.view === 'ayar' && !st.dirty) fillForm();
@@ -2123,6 +2195,34 @@ const ozetYaz = () => {
 };
 let ozT = 0;
 
+/* ---- settings rows: each shows its present value and opens on a tap ---- */
+const GOR = { '3b': '3B', sade: 'Sade' }, RNK = { a: 'otomatik renk', l: 'açık', d: 'koyu' };
+const renderAyar = () => {
+  const S = st.S, M = st.M, m = mList(), t = (id, x, w) => { const e = $('av-' + id); e.textContent = x; e.classList.toggle('uy', !!w); }, on = n => { const e = document.querySelector('input[name=' + n + ']:checked'); return e ? e.value : ''; };
+  t('say', m.list.length > 1 ? m.list.length + ' sayaç: ' + m.list.map(x => x.ad).join(', ') : m.list[0].ad);
+  t('il', S.il + ', ' + (S.ind ? 'şehit yakını / gazi' : 'normal konut'));
+  t('th', { smart: 'Akıllı oda termostatı', normal: 'Normal oda termostatı', none: 'Oda termostatı yok' }[S.th || 'smart']);
+  const A = (S.away || []).filter(x => x.b > Date.now()).sort((a, b) => a.a - b.a); t('aw', A.length ? awSpan(A[0]) + (A.length > 1 ? ' ve ' + (A.length - 1) + ' aralık daha' : '') : 'Yok');
+  t('tg', ({ 0.97: 'Limiti aşmayayım', 0.9: 'Biraz tasarruf', 0.8: 'Çok tasarruf' }[S.tgp] || 'Kendi hedefim') + ', günde ' + nf(S.tg, 1) + ' m³');
+  t('dn', st.dirty ? 'Kaydedilmemiş değişiklik var' : fDM.format(S.st) + ' – ' + fDM.format(S.et) + ', her gün ' + rtStr(S.rt), st.dirty);
+  t('kv', M && !M.bad ? 'Günlük sınır ' + nf(M.pd, 2) + ' m³, dönem limiti ' + m3(M.LT) : 'Limit eksik', !M || M.bad);
+  t('gor', GOR[on('gor')] + ', ' + RNK[on('renk')] + (on('yazi') === 'b' ? ', büyük yazı' : ''));
+  t('rem', lsGet('gt-rem') ? 'Takvime eklendi, her gün ' + rtStr(S.rt) : 'Eklenmedi');
+  const b = +lsGet('gt-bk') || 0, n = b ? Math.floor((Date.now() - b) / D) : 0; t('bk', b ? 'Son yedek ' + (n < 1 ? 'bugün' : n === 1 ? 'dün' : n + ' gün önce') : 'Henüz alınmadı', st.R.length >= 5 && (!b || n > 45));
+  t('in', 'Simgesinden açılsın, internetsiz çalışsın'); t('how', 'Kurallar ve kaynaklar');
+};
+/* opens a settings row from elsewhere in the app */
+const openSet = id => {
+  show('ayar'); const d = $(id); if (!d || d.hidden) return; if (!d.open) { openSet.d = d; d.open = true; }
+  requestAnimationFrame(() => { d.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); d.classList.add('flash'); setTimeout(() => d.classList.remove('flash'), 1800); });
+};
+/* the opened row comes into view: closing another one above must not push it off, and its content must not stay behind the bottom bar */
+for (const d of document.querySelectorAll('.ays')) d.addEventListener('toggle', () => {
+  if (!d.open) return; if (openSet.d === d) { openSet.d = null; return; }
+  const r = d.getBoundingClientRect(), alt = innerHeight - 100, y = r.top < 72 ? r.top - 72 : r.bottom > alt ? Math.min(r.bottom - alt, r.top - 72) : 0;
+  if (y) scrollBy({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
+
 const boot = () => {
   st.mode = 'local'; tarLoad(); loadLocal(); wxLoad(); st.ready = true;
   if (isSet(st.S)) recal(st.S);
@@ -2184,7 +2284,7 @@ const doneToast = k => { if (NOEFF.includes(k)) toast('Görev tamamlandı'); els
 $('yl').addEventListener('change', e => { const b = e.target; if (!b.dataset || !b.dataset.k) return; if (!st.ready) { b.checked = !b.checked; toast('Bağlantı bekleniyor'); return; } toggleTask(b.dataset.k, b.checked); if (b.checked) doneToast(b.dataset.k); });
 $('ntDone').addEventListener('click', () => { const k = $('nt').dataset.k; if (!k || !st.ready) return; toggleTask(k, true); doneToast(k); });
 $('ntGo').addEventListener('click', () => show('gorev'));
-thLink.addEventListener('click', () => { show('ayar'); $('thGrp').scrollIntoView({ block: 'center' }); });
+thLink.addEventListener('click', () => openSet('thC'));
 document.querySelectorAll('input[name=th],input[name=th2]').forEach(r => r.addEventListener('change', () => {
   if (!r.checked) return;
   if (!st.ready) { toast('Bağlantı bekleniyor'); renderTh(); return; }
@@ -2235,7 +2335,7 @@ const openAdd = r => {
   if (!st.ready) { toast('Okumalar yükleniyor, birazdan tekrar dene'); return; }
   const M = st.M, edit = r && r.id ? r : null;
   editId = edit ? edit.id : null; warned = false;
-  $('dh').textContent = edit ? 'Okumayı düzelt' : 'Sayaç okuması';
+  $('dh').textContent = edit ? 'Okumayı düzelt' : 'Sayaç okuması'; $('a-ff').hidden = true;
   av.value = edit ? inp(edit.v) : '';
   tEdited = !!edit; at.hidden = !edit; $('a-wb').hidden = !!edit; $('a-wt').textContent = edit ? 'Okuma zamanı' : 'Zaman: şimdi';
   $('a-wh').textContent = edit ? 'Bu okumanın yapıldığı zaman. Yanlışsa düzelt; hedefler buna göre yeniden hesaplanır.' : 'Sayacı şimdi okuduysan zamana dokunma. Daha önce okuyup girmeyi unuttuysan “Değiştir”e dokunup okuduğun saati seç; hesap doğru çıkar.';
@@ -2263,6 +2363,137 @@ $('af').addEventListener('submit', async e => {
   if (ok) toast(id ? 'Okuma düzeltildi' : 'Okuma kaydedildi');
   if (ok && !id) { try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) { } if ($('bandMain').dataset.s === 'ok') celebrate(); }
 });
+
+/* ---- reading the meter from a photo: oku.js looks at the picture on this phone, nothing is sent anywhere ---- */
+const fo = { M: null, src: null, foto: false, sw: 0, sh: 0, tr: null, live: false, z: 2, n: 0, key: '', oi: null, t: 0, t0: 0, res: null, no: 0 };
+const fBox = () => { const a = $('f-s').getBoundingClientRect(), b = $('f-c').getBoundingClientRect(); return { w: a.width, h: a.height, x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height / 2, p: b.width / 8 }; };
+const okuYukle = () => okuYukle.p || (okuYukle.p = (async () => {
+  if (typeof Oku !== 'undefined') return;
+  for (const f of ['oku.js', 'oku-ag.js']) await new Promise((a, b) => { const e = el('script', { src: f }); e.onload = a; e.onerror = () => { e.remove(); b(new Error(f)); }; document.head.append(e); });
+})().catch(e => { okuYukle.p = null; throw e; }));
+const fMsg = t => { if ($('f-t').textContent !== t) $('f-t').textContent = t; };
+/* places the camera picture or the chosen photo on the screen; fo.M maps a source pixel to the stage */
+const fYer = () => {
+  const B = fBox();
+  if (fo.live) { const k = Math.max(B.w / fo.sw, B.h / fo.sh) * fo.z; fo.M = [k, 0, 0, k, B.x + (B.w / 2 - B.x) * fo.z - fo.sw / 2 * k, B.y + (B.h / 2 - B.y) * fo.z - fo.sh / 2 * k]; }
+  if (fo.src && fo.M) fo.src.style.transform = 'matrix(' + fo.M.join(',') + ')';
+};
+/* draws the part of the picture around the frame: 9.2 digits wide, 2.4 digits high */
+const fCiz = (cv, w, h) => {
+  const B = fBox(), q = w / (9.2 * B.p), M = fo.M, x = cv.getContext('2d', { willReadFrequently: true });
+  cv.width = w; cv.height = h; x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.imageSmoothingQuality = 'high';
+  x.setTransform(M[0] * q, M[1] * q, M[2] * q, M[3] * q, (M[4] - (B.x - 4.6 * B.p)) * q, (M[5] - B.y) * q + h / 2); x.drawImage(fo.src, 0, 0); x.setTransform(1, 0, 0, 1, 0, 0);
+  return x;
+};
+/* what the meter can show now: not less than the last reading, not more than a boiler can burn since */
+const fOnce = () => {
+  const t = tEdited ? fromIn(at.value) : Date.now(), p = isFinite(t) ? prevPt(t) : null; if (!p) return null;
+  const nx = nextPt(t); return { v: p.v, en: Math.min(nx ? nx.v : 1e5, p.v + 1 + 2.6 * 24 * Math.max(0, (t - p.t) / D)) };
+};
+const fCv = document.createElement('canvas');
+const fOku = tam => { const x = fCiz(fCv, Oku.GEN, Oku.YUK); return Oku.oku(x.getImageData(0, 0, Oku.GEN, Oku.YUK).data, Oku.GEN, Oku.YUK, fOnce(), tam || fo.oi == null ? null : [fo.oi - 1, fo.oi, fo.oi + 1].filter(i => i >= 0 && i < 5)); };
+const fIyi = r => !!r && r.uygun && r.ort > -0.35 && r.emin.every((v, i) => v > (i < 6 ? 0.6 : 0.4));
+const fGoster = r => {
+  const C = $('f-c').children, g = r && r.ort > -1.1;
+  for (let i = 0; i < 8; i++) { C[i].dataset.d = g && i < 7 ? r.rakam[i] : ''; C[i].classList.toggle('az', !!g && i < 7 && r.emin[i] < 0.6); }
+  $('f-c').classList.toggle('iyi', fIyi(r));
+};
+const fDur = () => { clearTimeout(fo.t); fo.t = 0; if (fo.tr) { for (const t of fo.tr.getTracks()) t.stop(); fo.tr = null; } $('f-v').srcObject = null; fo.live = false; $('f-l').hidden = true; $('f-l').setAttribute('aria-pressed', 'false'); };
+/* the camera reads by itself: three equal, clear readings in a row are enough */
+const fTur = () => {
+  clearTimeout(fo.t); if (!fo.live || !$('fdlg').open || !$('f-r').hidden) return;
+  const t0 = performance.now(); let r = null;
+  if ($('f-v').readyState >= 2) { fYer(); r = fOku(fo.n === 0); fGoster(r); }
+  const ms = performance.now() - t0, k = fIyi(r) ? r.deger.toFixed(1) : '';
+  fo.oi = k ? r.oi : null; fo.n = k && k === fo.key ? fo.n + 1 : k ? 1 : 0; fo.key = k;
+  if (fo.n >= 3) { fBitti(fOku(true) || r); return; }
+  if (Date.now() - fo.t0 > 12000) fMsg('Okunamıyor. Işığı aç, cam parlıyorsa telefonu biraz eğ. Rakamlar kutulara tam sığmalı; yaklaş, uzaklaş ya da + ve − ile ayarla.');
+  fo.t = setTimeout(fTur, Math.max(90, ms * 0.8));
+};
+/* keeps the last camera picture on the screen after the camera stops */
+const fKare = () => { const c = $('f-i'); c.width = fo.sw; c.height = fo.sh; c.getContext('2d').drawImage(fo.src, 0, 0); c.style.width = fo.sw + 'px'; c.style.height = fo.sh + 'px'; c.style.transform = fo.src.style.transform; c.hidden = false; $('f-v').hidden = true; };
+/* the result: the photo on top, what was read right under each digit */
+const fBitti = r => {
+  clearTimeout(fo.t); if (!r || r.ort < -1.6) { fMsg('Rakamlar okunamadı. Kutulara iyice denk getirip yeniden dene.'); fGoster(null); if (fo.live) fo.t = setTimeout(fTur, 600); return; }
+  fo.res = r; const S = 3, w = Oku.GEN * S, h = Oku.YUK * S, tmp = document.createElement('canvas'); fCiz(tmp, w, h);
+  const k = r.kutu, pg = r.pg, x0 = k[0].x - pg * 0.75, W = k[7].x + pg * 0.75 - x0, yo = (k[0].y + k[7].y) / 2, H = Math.max(r.rh * 1.9, pg * 1.5), cv = $('f-k'), g = 1000 / W, alt = 128, x = cv.getContext('2d');
+  cv.width = 1000; cv.height = Math.round(H * g) + alt; x.fillStyle = '#10182a'; x.fillRect(0, 0, cv.width, cv.height); x.imageSmoothingQuality = 'high';
+  x.drawImage(tmp, x0 * S, (yo - H / 2) * S, W * S, H * S, 0, 0, 1000, H * g);
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '600 84px "Barlow Condensed",Barlow,sans-serif';
+  r.rakam.forEach((d, i) => { const X = (k[i].x - x0) * g, a = Math.min(96, pg * g * 0.86), az = r.emin[i] < 0.6; x.fillStyle = i < 5 ? '#2a3346' : '#c42830'; x.fillRect(X - a / 2, cv.height - alt + 14, a, 100); if (az) { x.strokeStyle = '#ffce5c'; x.lineWidth = 7; x.strokeRect(X - a / 2, cv.height - alt + 14, a, 100); } x.fillStyle = '#fff'; x.fillText(d, X, cv.height - alt + 68); });
+  $('f-n').replaceChildren(nf(r.deger, 2), ' ', el('small', null, 'm³'));
+  const az = r.emin.filter(v => v < 0.6).length, o = fOnce();
+  $('f-w').textContent = az ? 'Sarı çerçeveli ' + (az > 1 ? 'rakamlardan' : 'rakamdan') + ' emin değilim; fotoğrafla karşılaştır.' : !r.uygun && o ? 'Son okumanla (' + nf(o.v, 2) + ') uyuşmuyor; rakamları fotoğrafla karşılaştır.' : 'Üstteki fotoğrafla aynı mı, bir bak.';
+  $('f-w').classList.toggle('uyk', !!az || !r.uygun);
+  if (fo.live) { fKare(); fDur(); } $('f-d').hidden = true; $('f-r').hidden = false; $('f-c').hidden = true; $('f-n').focus({ preventScroll: true });
+  try { if (navigator.vibrate) navigator.vibrate(20); } catch (e) { }
+};
+const fKam = async () => {
+  const no = ++fo.no; fDur(); fo.src = null; fo.foto = false; fo.n = 0; fo.key = ''; fo.oi = null; fo.z = 2; $('f-i').hidden = true; $('f-v').hidden = true; $('f-r').hidden = true; $('f-d').hidden = false; $('f-c').hidden = false; fGoster(null);
+  $('f-b').textContent = 'Yeniden çek'; fMsg('Kamera açılıyor…');
+  const md = navigator.mediaDevices;
+  if (!md || !md.getUserMedia) { fMsg('Bu tarayıcı kamerayı açamıyor. Sayacın fotoğrafını çekip buradan seçebilirsin.'); return; }
+  try {
+    const s = await md.getUserMedia({ audio: false, video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } } });
+    if (no !== fo.no || !$('fdlg').open) { for (const t of s.getTracks()) t.stop(); return; }
+    const v = $('f-v'), k = s.getVideoTracks()[0]; fo.tr = s; v.srcObject = s; await v.play();
+    if (no !== fo.no) return;
+    fo.src = v; fo.sw = v.videoWidth; fo.sh = v.videoHeight; v.style.width = fo.sw + 'px'; v.style.height = fo.sh + 'px'; v.hidden = false; fo.live = true; fYer();
+    let c = {}; try { c = k.getCapabilities ? k.getCapabilities() : {}; } catch (e) { } $('f-l').hidden = !c.torch;
+    fMsg('Sayacın rakamlarını kutulara sığdır; okuyunca kendiliğinden durur.'); fo.t0 = Date.now(); fo.t = setTimeout(fTur, 350);
+  } catch (e) {
+    if (no !== fo.no) return; fDur();
+    fMsg(e && e.name === 'NotAllowedError' ? 'Kamera izni verilmedi. Tarayıcının site ayarlarından izin verebilir ya da çekilmiş bir fotoğraf seçebilirsin.' : e && e.name === 'NotFoundError' ? 'Kamera bulunamadı. Çekilmiş bir fotoğraf seçebilirsin.' : 'Kamera açılamadı. Başka bir uygulama kullanıyor olabilir; çekilmiş bir fotoğraf da seçebilirsin.');
+  }
+};
+$('a-f').addEventListener('click', async () => {
+  $('a-f').disabled = true;
+  try { await okuYukle(); } catch (e) { toast('Okuyucu indirilemedi; internete bağlanıp yeniden dene'); return; } finally { $('a-f').disabled = false; }
+  openD($('fdlg')); fKam();
+});
+$('f-x').addEventListener('click', () => closeD($('fdlg')));
+$('fdlg').addEventListener('close', () => { fo.no++; fDur(); fo.src = null; });
+$('f-b').addEventListener('click', () => { if (fo.foto) { $('f-r').hidden = true; $('f-d').hidden = false; $('f-c').hidden = false; } else fKam(); });
+$('f-l').addEventListener('click', async () => { const k = fo.tr && fo.tr.getVideoTracks()[0], on = $('f-l').getAttribute('aria-pressed') !== 'true'; if (!k) return; try { await k.applyConstraints({ advanced: [{ torch: on }] }); $('f-l').setAttribute('aria-pressed', String(on)); } catch (e) { toast('Işık açılamadı'); } });
+$('f-o').addEventListener('click', () => { if (!fo.src || !fo.M) { fMsg('Önce kamerayı aç ya da bir fotoğraf seç.'); return; } fYer(); fBitti(fOku(true)); });
+$('f-u').addEventListener('click', () => {
+  const r = fo.res; if (!r) return; const a = $('f-k'), b = $('a-fk'), h = a.height - 128; b.width = a.width; b.height = h; b.getContext('2d').drawImage(a, 0, 0, a.width, h, 0, 0, a.width, h);
+  $('a-ff').hidden = false; av.value = inp(r.deger.toFixed(2)); warned = false; closeD($('fdlg')); preview(); $('a-s').focus({ preventScroll: true });
+});
+/* a photo taken before: put it under the frame, move and zoom it with the fingers */
+$('f-g').addEventListener('click', () => $('f-f').click());
+$('f-f').addEventListener('change', async () => {
+  const f = $('f-f').files && $('f-f').files[0]; $('f-f').value = ''; if (!f) return;
+  const u = URL.createObjectURL(f), im = new Image();
+  try {
+    im.src = u; await im.decode(); fo.no++; fDur(); $('f-v').hidden = true;
+    const k = Math.min(1, 2400 / Math.max(im.naturalWidth, im.naturalHeight)), c = $('f-i'), B = fBox(); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height);
+    c.style.width = c.width + 'px'; c.style.height = c.height + 'px'; fo.src = c; fo.foto = true; fo.sw = c.width; fo.sh = c.height; const z = B.w / fo.sw; fo.M = [z, 0, 0, z, B.x - fo.sw * z / 2, B.y - fo.sh * z / 2]; c.hidden = false;
+    $('f-r').hidden = true; $('f-d').hidden = false; $('f-c').hidden = false; $('f-b').textContent = 'Geri dön'; fYer(); fGoster(null); fMsg('İki parmağınla büyüt ve sürükle: rakamlar kutulara gelsin, sonra Oku’ya bas.'); fSon();
+  } catch (e) { fMsg('Bu dosya açılamadı. Başka bir fotoğraf seç.'); } finally { URL.revokeObjectURL(u); }
+});
+const fSon = () => { clearTimeout(fo.t); fo.t = setTimeout(() => { if (fo.foto && $('f-r').hidden) fGoster(fOku(true)); }, 220); };
+/* scales by k around a point of the stage */
+const fZoom = (k, x, y) => {
+  if (!fo.src) return; if (fo.live) { fo.z = Math.max(1, Math.min(6, fo.z * k)); fo.n = 0; fYer(); return; }
+  const s = Math.hypot(fo.M[0], fo.M[1]) * k, B = fBox(); if (s * fo.sw < B.w * 0.6 || s > 8) return;
+  fo.M = fo.M.map((v, i) => i < 4 ? v * k : i === 4 ? x + (v - x) * k : y + (v - y) * k); fYer(); fSon();
+};
+for (const [id, k] of [['f-zi', 1.25], ['f-zo', 0.8]]) $(id).addEventListener('click', () => { const B = fBox(); fZoom(k, B.x, B.y); });
+{ const P = new Map(), S = $('f-s');
+  const bit = e => { P.delete(e.pointerId); if (!P.size && fo.foto) fSon(); };
+  S.addEventListener('pointerdown', e => { if (!fo.src) return; P.set(e.pointerId, [e.clientX, e.clientY]); try { S.setPointerCapture(e.pointerId); } catch (x) { } });
+  S.addEventListener('pointermove', e => {
+    if (!P.has(e.pointerId) || !fo.src) return; const o = P.get(e.pointerId), n = [e.clientX, e.clientY], d = [...P.entries()].find(x => x[0] !== e.pointerId); P.set(e.pointerId, n);
+    if (!d) { if (!fo.live) { fo.M[4] += n[0] - o[0]; fo.M[5] += n[1] - o[1]; fYer(); } return; }
+    const a = d[1], u = [o[0] - a[0], o[1] - a[1]], w = [n[0] - a[0], n[1] - a[1]], l = u[0] * u[0] + u[1] * u[1]; if (l < 100) return;
+    if (fo.live) { fZoom(Math.hypot(...w) / Math.sqrt(l)); return; }
+    const c = (u[0] * w[0] + u[1] * w[1]) / l, q = (u[0] * w[1] - u[1] * w[0]) / l, M = fo.M, x = M[4] - a[0], y = M[5] - a[1];
+    fo.M = [c * M[0] - q * M[1], q * M[0] + c * M[1], c * M[2] - q * M[3], q * M[2] + c * M[3], a[0] + c * x - q * y, a[1] + q * x + c * y]; fYer();
+  });
+  S.addEventListener('pointerup', bit); S.addEventListener('pointercancel', bit); }
+addEventListener('resize', () => { if ($('fdlg').open) fYer(); });
+document.addEventListener('visibilitychange', () => { if (!$('fdlg').open || !$('f-r').hidden) return; if (document.hidden) { if (fo.live) { fDur(); fo.src = null; fo.bekle = true; } } else if (fo.bekle) { fo.bekle = false; fKam(); } });
 
 /* bills: start the next period, or add an old bill for comparisons */
 let billMode = 'new';
@@ -2354,7 +2585,7 @@ $('bf').addEventListener('submit', e => {
   const tg = autoTg(recalF(cleanS(Object.assign(clone(S), { st: t, sv: v, et: addMonth(t), tgp, past: (S.past || []).concat([closing]) }))));
   const nS = Object.assign(clone(S), { st: t, sv: v, et: addMonth(t), tg, tgp, past: (S.past || []).concat([closing]).sort((a, b) => a.st - b.st).slice(-24) });
   recal(nS); closeD($('bdlg')); st.dirty = false; setS(nS); fillForm();
-  toast(st.M.bad ? st.M.miss.map(mName).join(', ') + ' limiti eksik; Ayarlar › Gelişmiş bölümünden gir.' : 'Yeni dönem başladı; günlük hedef ' + m3(st.S.tg) + (S.tgp > 0 ? '' : ' (yeni dönemde “Limiti aşmayayım” seçildi; istersen Ayarlar’dan değiştir)') + (tv !== null && st.S.feeSrc === 'fatura' ? '. Fiyat hesabı faturana göre düzeldi.' : '') + (warn ? '. Dikkat: faturada beklenenden fazla 2. kademe görünüyor; Özet’te yazıyor.' : ''));
+  toast(st.M.bad ? st.M.miss.map(mName).join(', ') + ' limiti eksik; Ayarlar › Dönem ve okuma saati › Gelişmiş bölümünden gir.' : 'Yeni dönem başladı; günlük hedef ' + m3(st.S.tg) + (S.tgp > 0 ? '' : ' (yeni dönemde “Limiti aşmayayım” seçildi; istersen Ayarlar’dan değiştir)') + (tv !== null && st.S.feeSrc === 'fatura' ? '. Fiyat hesabı faturana göre düzeldi.' : '') + (warn ? '. Dikkat: faturada beklenenden fazla 2. kademe görünüyor; Özet’te yazıyor.' : ''));
 });
 
 /* settings */
@@ -2392,7 +2623,7 @@ const priceRows = () => {
   const S = st.S, w = Wat(Date.now());
   return [S.ind ? ['BOTAŞ indirimli fiyatı (KDV hariç)', nf(indOf(w), 4) + ' TL'] : ['BOTAŞ fiyatı (KDV hariç)', nf(w.k1, 3) + ' / ' + nf(w.k2, 3) + ' TL'], ['İline özel fark', nf(feeOf(S), 2) + ' TL, ' + (S.feeSrc === 'fatura' ? 'faturandan' : S.feeSrc === 'elle' ? 'elle' : ilFiyat(S.il, Date.now()) ? 'il tarifesinden' : 'tahmini')], ['Fiyat ve limit kontrolü', fDMY.format(dayMs(TAR.kontrol))]];
 };
-$('sf').addEventListener('input', () => { st.dirty = true; });
+$('sf').addEventListener('input', () => { st.dirty = true; renderAyar(); });
 $('s-st').addEventListener('change', () => limFields(st.S));
 $('s-et').addEventListener('change', () => limFields(st.S));
 $('sf').addEventListener('submit', e => {
@@ -2718,11 +2949,7 @@ const isAndroid = /android/i.test(navigator.userAgent);
 /* opens this page in Chrome itself: a page opened from another app (Claude, WhatsApp, Gmail) runs in that app's browser, whose menu has no "add to home screen" */
 const chromeUrl = () => 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.origin + location.pathname) + ';end';
 /* the setup card's button installs when the browser offers it, otherwise it shows the steps in Ayarlar */
-const showInst = () => {
-  show('ayar');
-  const c = $('inC'); if (c.hidden) return;
-  requestAnimationFrame(() => { c.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 1800); });
-};
+const showInst = () => openSet('inC');
 $('kc-inB').addEventListener('click', () => { if (bip) doInstall(); else showInst(); });
 /* "installed" only when opened from the home-screen icon; in a browser tab always say how to install */
 const instText = () => {
@@ -2796,10 +3023,20 @@ const applyBackup = o => {
   if (isSet(st.S)) { wxFetch(true); if (!many) toast('Yedek yüklendi: ' + R.length + ' okuma'); }
   else toast('Yedekte dönem bilgisi eksik; kurulumu tamamla');
 };
+/* the Ay Sonu backup holds every app's records as they are stored: take this app's share out of it */
+const bkShared = o => {
+  if (!o || o.app !== 'ay-sonu' || !o.veri || typeof o.veri !== 'object') return o;
+  const g = k => { try { const x = JSON.parse(o.veri[k]); return x && typeof x === 'object' ? x : null; } catch (e) { return null; } }, d = g(LK);
+  if (!d || !d.S || typeof d.S !== 'object') return null;
+  const r = { app: 'gaz-takip', v: 1, at: o.at, S: d.S, R: d.R, done: d.done }, m = mClean(g(MK));
+  if (m) { r.sayac = { cur: m.cur, list: m.list, data: {} }; for (const x of m.list) { const sl = x.id !== m.cur && g(LK + '@' + x.id); if (sl) r.sayac.data[x.id] = sl; } }
+  return r;
+};
 $('bkFile').addEventListener('change', async () => {
   const f = $('bkFile').files && $('bkFile').files[0]; $('bkFile').value = '';
   if (!f) return;
   let o = null; try { o = JSON.parse(await f.text()); } catch (e) { }
+  if (o && o.app === 'ay-sonu') { o = bkShared(o); if (!o) { toast('Bu ortak yedekte Gaz Takip kaydı yok'); return; } }
   if (!o || o.app !== 'gaz-takip' || !o.S || typeof o.S !== 'object') { toast('Bu dosya Gaz Takip yedeği değil'); return; }
   const n = Array.isArray(o.R) ? o.R.filter(okR).length : 0, has = isSet(st.S) && (st.R.length > 0 || (st.S.past || []).length > 0);
   const ns = o.sayac && mClean(o.sayac) ? mClean(o.sayac).list.length : 0, many = mList().list.length > 1;
@@ -2912,7 +3149,7 @@ $('sayAdd').addEventListener('click', () => mAsk('Yeni sayaç', 'Sayaca bir ad v
 $('kMetB').addEventListener('click', () => { const m = mList(); mSwitch(m.prev && m.list.some(x => x.id === m.prev) ? m.prev : m.list.find(x => x.id !== m.cur).id); });
 $('msw').addEventListener('click', () => { const m = mList(), L = $('swL'); L.replaceChildren(...m.list.map(x => mRow(x, m.cur, id => { closeD($('swdlg')); mSwitch(id); }))); openD($('swdlg')); });
 $('sw-n').addEventListener('click', () => closeD($('swdlg')));
-$('sw-m').addEventListener('click', () => { closeD($('swdlg')); show('ayar'); setTimeout(() => $('sayC').scrollIntoView({ block: 'center' }), 60); });
+$('sw-m').addEventListener('click', () => { closeD($('swdlg')); openSet('sayC'); });
 /* the other meters travel in the backup file too; an older app restores only the open one */
 const bkMeters = () => {
   if (lsGet(MK) == null) return null;
@@ -2979,7 +3216,7 @@ const billStepText = (S, bill, nb) => {
 $('kc-billB').addEventListener('click', () => { const lb = linkedBill(st.S), nb = lb ? null : nearBill(st.S); if (lb) openBill('past', lb); else openBill('start', nb || undefined); });
 
 /* ---- notices on the main screen: price and limit changes, a bill to check, what is new ---- */
-const YENI = '7';
+const YENI = '8';
 const lastBill = S => (S.past || []).slice().sort((a, b) => b.et - a.et)[0];
 const bKey = p => [p.st, p.et, p.tl, p.sm, p.sm2].join('|');
 const renderNotices = () => {
