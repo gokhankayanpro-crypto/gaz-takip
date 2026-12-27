@@ -3,13 +3,13 @@
 // Usage: node tools/test/sayaclar.js <app-root> [screenshot-folder]
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
-const { bol, serve, NOW, WX, IST, baseS, R1, readings } = require('./harness.js');
+const { yeniNo, bol, serve, NOW, WX, IST, baseS, R1, readings } = require('./harness.js');
 
-const root = path.resolve(process.argv[2]), shots = process.argv[3];
+const root = path.resolve(process.argv[2]), shots = process.argv[3], YENI = yeniNo(root);
 const tar = JSON.parse(fs.readFileSync(path.join(root, 'veri/tarife.json'), 'utf8'));
 const res = []; const ok = (n, c, i) => res.push([c ? 'OK  ' : 'FAIL', n, i == null ? '' : String(i)]);
 const data = (S, R) => JSON.stringify({ S, R, done: {} });
-const common = { 'gt-wx': JSON.stringify(Object.assign({}, WX, { fc: NOW, ar: NOW })), 'gt-tarife': JSON.stringify({ at: NOW, d: tar }), 'gt-help': '1', 'gt-yeni': '7' };
+const common = { 'gt-wx': JSON.stringify(Object.assign({}, WX, { fc: NOW, ar: NOW })), 'gt-tarife': JSON.stringify({ at: NOW, d: tar }), 'gt-help': '1', 'gt-yeni': YENI };
 const one = Object.assign({ 'gaz-takip-v1': data(baseS(), R1), 'gt-kur': '1' }, common);
 /* two meters: Ev is open, Yazlık (Muğla, two readings) waits in its slot with its own setup-card flag */
 const yS = Object.assign(baseS(), { il: 'Muğla', ser: 'Y-55' }), yR = readings(2300, IST('2026-12-03T21:00:00'), [1, 2]);

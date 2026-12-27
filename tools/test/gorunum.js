@@ -3,12 +3,12 @@
 // Usage: node tools/test/gorunum.js <app-root> [screenshot-folder]
 const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
-const { bol, serve, NOW, WX, DAY, IST, baseS, R1, readings } = require('./harness.js');
+const { yeniNo, bol, serve, NOW, WX, DAY, IST, baseS, R1, readings } = require('./harness.js');
 
-const root = path.resolve(process.argv[2]), shots = process.argv[3];
+const root = path.resolve(process.argv[2]), shots = process.argv[3], YENI = yeniNo(root);
 const tar = JSON.parse(fs.readFileSync(path.join(root, 'veri/tarife.json'), 'utf8'));
 const res = []; const ok = (n, c, i) => res.push([c ? 'OK  ' : 'FAIL', n, i == null ? '' : String(i)]);
-const seedOf = (S, R, extra) => Object.assign({ 'gaz-takip-v1': JSON.stringify({ S, R, done: {} }), 'gt-wx': JSON.stringify(Object.assign({}, WX, { fc: NOW, ar: NOW })), 'gt-tarife': JSON.stringify({ at: NOW, d: tar }), 'gt-help': '1', 'gt-kur': '1', 'gt-yeni': '7', 'gt-bk': String(NOW) }, extra || {});
+const seedOf = (S, R, extra) => Object.assign({ 'gaz-takip-v1': JSON.stringify({ S, R, done: {} }), 'gt-wx': JSON.stringify(Object.assign({}, WX, { fc: NOW, ar: NOW })), 'gt-tarife': JSON.stringify({ at: NOW, d: tar }), 'gt-help': '1', 'gt-kur': '1', 'gt-yeni': YENI, 'gt-bk': String(NOW) }, extra || {});
 
 let b, url;
 const open = async (seed, o) => {

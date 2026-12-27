@@ -79,5 +79,7 @@ const run = async (root, out, shots, only) => {
 };
 // Ayarlar'da bir bölümü, satırına dokunulmuş gibi açar
 const bol = async (page, id) => { await page.evaluate(i => { document.getElementById(i).open = true; }, id); await page.waitForTimeout(450); };
-module.exports = { bol, serve, SCEN, IST, NOW, DAY, baseS, R1, WX, readings };
+// "yenilikler" kartının şimdiki numarası: testte kart görülmüş sayılsın diye uygulamanın kendisinden okunur
+const yeniNo = root => /const YENI = '(\d+)'/.exec(fs.readFileSync(path.join(root, 'index.html'), 'utf8'))[1];
+module.exports = { yeniNo, bol, serve, SCEN, IST, NOW, DAY, baseS, R1, WX, readings };
 if (require.main === module) run(process.argv[2], process.argv[3], process.argv[4], process.argv[5] ? process.argv[5].split(',') : null).catch(e => { console.error(e); process.exit(1); });

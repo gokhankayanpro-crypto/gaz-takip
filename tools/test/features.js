@@ -1,11 +1,11 @@
 // Feature tests for the new Gaz Takip version. Usage: node features.js <app-root> <shots-dir>
 const fs = require('fs'), path = require('path'), os = require('os');
 const { chromium } = require('playwright');
-const { serve, SCEN, NOW, WX } = require('./harness.js');
+const { yeniNo, serve, SCEN, NOW, WX } = require('./harness.js');
 
 const root = path.resolve(process.argv[2]), shots = process.argv[3] || require('fs').mkdtempSync(path.join(require('os').tmpdir(), 'gt-ekran-'));
 const tar = JSON.parse(fs.readFileSync(path.join(root, 'veri/tarife.json'), 'utf8'));
-const results = []; const ok = (name, cond, info) => { results.push([cond ? 'OK  ' : 'FAIL', name, info || '']); };
+const YENI = yeniNo(root), results = []; const ok = (name, cond, info) => { results.push([cond ? 'OK  ' : 'FAIL', name, info || '']); };
 
 // a copy of the app whose data file has: a new BOTAŞ price from 1 Jan 2027, January 2027 limits, a new Denizli add-on
 const mkNewData = () => {
@@ -44,7 +44,7 @@ const vis = (page, id) => page.evaluate(i => { const e = document.getElementById
     ok('yenilikler kartı görünüyor', await vis(page, 'yeni'));
     await page.screenshot({ path: shots + '/f1-yeni.png' });
     await page.click('#yeniOk'); await page.waitForTimeout(200);
-    ok('yenilikler kapanıyor', !(await vis(page, 'yeni')) && (await page.evaluate(() => localStorage.getItem('gt-yeni'))) === '7');
+    ok('yenilikler kapanıyor', !(await vis(page, 'yeni')) && (await page.evaluate(() => localStorage.getItem('gt-yeni'))) === YENI);
     ok('hata yok (1)', !page.errs.length, page.errs.join(' | ')); await ctx.close(); }
 
   // 2. news after a data change
