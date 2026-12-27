@@ -23,18 +23,18 @@ Uygulama fiyat ve limitleri `veri/tarife.json` dosyasından okur. Bu dosya her g
   `{"bas": "YYYY-AA-GG", "k1": 0.0, "k2": 0.0, "ind": 0.0, "kaynak": "BOTAŞ tarifesi, <tarih>"}`
 - Yeni rakamı ancak şu iki yoldan biriyle doğruladıysan yaz: BOTAŞ'ın kendi belgesi, ya da aynı değeri veren en az iki güvenilir kaynak.
 
-**Hafif kontrol (her gün):**
+**Hafif kontrol (her gün).** BOTAŞ'ın sitesi GitHub'ın sunucularını reddediyor ("Erişim isteğiniz BOTAŞ politikaları gereği reddedildi" sayfası). Bu yüzden betik oraya istek atmaz; aynı bilgiyi her sabah okuduğu 81 il sayfasından alır: BOTAŞ tarife bağlantısının tarihi, limit belgesinin adresi ve ayların limit tablosu.
 
-- Raporda `botas.durum` "ayni" ise betik BOTAŞ'ın site haritasında yeni bir tarife ya da limit belgesi görmemiştir. Bu bölümde başka bir şey yapma.
-- Değilse (çoğu gün "erisilemedi" olur; BOTAŞ'ın sitesi GitHub'ın sunucularına açılmıyor) BOTAŞ'ın tarife sayfasını WebFetch ile bir kez dene. Açılırsa en yeni tarifenin tarihini ve konut fiyatlarını dosyadakiyle karşılaştır.
-- Açılmazsa en fazla iki standart WebSearch yap: biri BOTAŞ konut doğal gaz zammı ya da yeni tarife haberi için, biri yeni aylık tüketim limitleri tablosu için (bu ayın ve gelecek ayın adıyla). Sonuçlarda son 7 güne ait bir zam ya da yeni limit tablosu haberi yoksa değişiklik yok say.
+- Raporda `botas.durum` "ayni" ise il sayfalarında yeni bir tarife, yeni bir limit belgesi ya da dosyadakinden farklı bir limit yoktur. İl sayfaları BOTAŞ'ı birkaç gün geriden izleyebilir; bu yüzden **ayın son üç günü, ilk beş günü ve pazartesileri** ayrıca tek bir standart WebSearch yap (BOTAŞ konut doğal gaz zammı ve yeni aylık limit tablosu haberi). Öteki günler bu bölümde başka bir şey yapma.
+- "yeni" ise raporun `botas` alanında ne değiştiği yazar (`tarifeler`, `yeni_limitler`, `degisen_limitler`, `yeni_limit_belgeleri`). Tam doğrulama yap.
+- "belirsiz" ya da "erisilemedi" ise en fazla iki standart WebSearch yap: biri zam ya da yeni tarife haberi için, biri yeni aylık tüketim limitleri tablosu için (bu ayın ve gelecek ayın adıyla). Son 7 güne ait bir haber yoksa değişiklik yok say.
 - Zam ya da yeni tablo haberi varsa tam doğrulama yap. Bu bölümdeki ve 2. bölümdeki kurallar geçerlidir.
 - **Yeni BOTAŞ fiyatı eklediğinde:** Betik il farkını o günkü BOTAŞ fiyatıyla hesaplar. Yeni fiyatın geçerlilik tarihinden sonraki bir ay için betiğin güncellediği iller olabilir; bunlar `gecmis` satırlarında "İzleme betiği" diye, KDV dahil 1. kademe fiyatlarıyla geçer. Bu illerin farkını yeni fiyatla yeniden hesapla: fark = KDV dahil 1. kademe ÷ (1 + KDV/100) − yeni BOTAŞ 1. kademe.
 
 ## 2. İl limitleri
 
 - BOTAŞ'ın **aylık tüketim limitleri** tablosundan yeni bir sürüm çıkmış mı bak (1. bölümdeki hafif kontrol). Bilinen son güncelleme 30 Ekim 2026 tarihli; Kasım ve Aralık 2026'yı kapsıyor.
-- Yeni tablo yayımlandıysa 81 ilin değerlerini resmi PDF'ten al ve bağımsız bir kopyayla (tablo veren bir haber) karşılaştır. Tek bir değer bile tutmuyorsa dosyaya yazma; durumu bildir.
+- Yeni tablo yayımlandıysa 81 ilin değerlerini resmi PDF'ten al ve bağımsız bir kopyayla (rapordaki `botas.yeni_limitler` ya da tablo veren bir haber) karşılaştır. Tek bir değer bile tutmuyorsa dosyaya yazma; durumu bildir.
 - Yayımlanan her ay için `limit.ym["YYYY-AA"]` alanına 81 ilin değerini yaz. Aynı takvim ayını `limit.ay` içinde de güncelle; bu alan ileriki yıllar için en son bilinen değerdir.
 
 ## 3. İl fiyatları (dağıtım şirketi farkı)
@@ -116,4 +116,5 @@ Uygulama telefondaki eski veriyle yeni dosyayı karşılaştırır ve kullanıc�
 
 - GitHub'da Actions sekmesinden "Gaz Takip izleme" iş akışını elle çalıştırabilirsin. `kuru` kipi hiçbir dosyaya yazmaz, raporu günlüğe basar. `ham` kipi sayfaları olduğu gibi indirip günlüğe yazar; site düzeni değiştiğinde ayrıştırıcıyı düzeltmek için kullanılır.
 - Yerelde: `python3 tools/izleme.py --kuru --il=Ordu,Rize --rg=20261204` (internet erişimi gerekir).
+- BOTAŞ bölümü il sayfasındaki `botas.gov.tr` bağlantılarını ve başlığında "Aylık limit" yazan tabloyu okur. İnternetsiz denemek için: `python3 tools/test/izleme_test.py`.
 - Betik il sayfasındaki `birim-fiyat-kutu` bölümünü okur: dönem `<strong>` içinde, fiyatlar `sayi k1` / `sayi k2` hücrelerinde, resmî bağlantı `kaynak-satir` paragrafında, özel durumlar `fiyat-not` kutusunda.

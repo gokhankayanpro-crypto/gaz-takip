@@ -12,5 +12,6 @@ Uygulamayı gerçek bir tarayıcıda (Playwright, Chromium) sabit saat, sabit ha
     NODE_PATH=$(npm root -g) node tools/test/sayaclar.js . [ekran-klasoru]                 # birden fazla sayaç, geçiş, yedek ve geri yükleme, limit yüzdesi, okuma kapsamı, 360 px
     NODE_PATH=$(npm root -g) node tools/test/ozet.js .                                      # Ay Sonu ekranına yazılan özet: rakamlar ekrandakiyle aynı mı, görünmeden açılınca başka bir şey yazıyor mu
     NODE_PATH=$(npm root -g) node tools/test/store_screens.js . screenshots                 # mağaza ekran görüntüleri (824x1830)
+    python3 tools/test/izleme_test.py                                                      # izleme betiğinin BOTAŞ bölümü (internet istemez)
 
 Beklenen rakamlar 10 Aralık 2026 tarihli veri/tarife.json'a göre yazıldı (Denizli farkı 3,2083; BOTAŞ 10,625 / 18 TL). Veri değiştiyse testleri o günkü dosyanın bir kopyasıyla çalıştır ya da beklenen rakamları güncelle.

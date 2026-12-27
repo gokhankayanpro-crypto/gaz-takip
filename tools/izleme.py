@@ -10,8 +10,11 @@ yaptığı sıradan kontrolleri yapay zekâ kullanmadan yapar:
      durumu (resmî kaynak yok, kontrol tutmuyor, fark çok değişiyor...) Claude'a bırakır.
   2. Resmî Gazete: bugünkü ve dünkü sayıda doğal gaz dağıtım tarifesine ilişkin EPDK kararı ya da
      doğal gazı kapsayan bir ÖTV kararı var mı diye bakar.
-  3. BOTAŞ: siteye ulaşabilirse yeni bir tarife ya da yeni bir limit belgesi var mı diye bakar.
-     BOTAŞ verisini hiçbir zaman kendisi yazmaz.
+  3. BOTAŞ: aynı 81 il sayfasındaki BOTAŞ bağlantılarına ve aylık limit tablosuna bakar: yeni bir
+     tarife, yeni bir limit belgesi ya da dosyada olmayan bir ayın limiti var mı? BOTAŞ'ın kendi
+     sitesi GitHub'ın sunucularını reddettiği için (HTTP 200 ile "Erişim isteğiniz BOTAŞ
+     politikaları gereği reddedildi" sayfası) oraya istek atmaz. BOTAŞ verisini hiçbir zaman
+     kendisi yazmaz.
 
 Sonucu tools/izleme.json raporuna yazar. Claude'un günlük görevi önce bu raporu okur ve yalnızca
 raporun "claude_isleri" listesindeki işleri yapar.
@@ -37,7 +40,6 @@ UA = 'GazTakipIzleme/1.0 (+https://github.com/gokhankayanpro-crypto/gaz-takip)'
 AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 IL_ADRES = 'https://dogalgaztakip.com.tr/%s-dogalgaz-kademe-limiti/'
 RG_ADRES = 'https://www.resmigazete.gov.tr/eskiler/%Y/%m/%Y%m%d.htm'
-BOTAS_HARITA = 'https://www.botas.gov.tr/Site-Haritasi'
 GECIKME = 3.0           # il sayfaları arasında beklenen saniye (site toplu isteği engelliyor)
 ORAN_SINIRI = 0.20      # il farkı bundan fazla değişirse yazma, Claude'a bırak
 AYLIK_SINIR = 0.30      # il farkı ay başına bundan fazla (TL/Sm³) değişirse yazma, Claude'a bırak
@@ -201,7 +203,7 @@ def iller_kontrol(T, simdi, secili=None, gecikme=GECIKME):
     aralik = round((b['k2'] - b['k1']) * m, 2)
     bu_ay = (simdi.year, simdi.month)
     fk = T['fark']
-    R = {'yenilenen': [], 'claude': [], 'eski': [], 'okunamayan': [], 'okunan': 0}
+    R = {'yenilenen': [], 'claude': [], 'eski': [], 'okunamayan': [], 'okunan': 0, 'botas': {}}
     ardisik = 0
     for n, il in enumerate(secili or ILLER):
         kay = fk['kaynak'].get(il) or ['', '', '']
@@ -219,7 +221,9 @@ def iller_kontrol(T, simdi, secili=None, gecikme=GECIKME):
             continue
         ardisik = 0
         R['okunan'] += 1
-        s = il_oku(coz(govde))
+        sayfa = coz(govde)
+        R['botas'][il] = botas_izi(sayfa)
+        s = il_oku(sayfa)
         if s is None:
             R['okunamayan'].append({'il': il, 'neden': 'fiyat kutusu bulunamadı (sayfa düzeni değişmiş olabilir)', 'duzen': True})
             continue
@@ -424,40 +428,88 @@ def rg_kontrol(gunler, gorulen):
 
 # ---------------------------------------------------------------- 3. BOTAŞ
 
-TARIFE_RE = re.compile(r'(\d{1,2})\s+(\S+)\s+(\d{4})\s+Tarihinden\s+[İi]tibaren\s+Geçerli\s+BOTAŞ\s+Doğal\s*[Gg]az\s+Toptan\s+Satış\s+Fiyat\s+Tarifesi')
+# "4-nisan-2026-tarihinden-itibaren-gecerli-botas-dogal-gaz-toptan-satis-fiyat-tarifesi"
+TARIFE_RE = re.compile(r'(\d{1,2})-([a-z]+)-(\d{4})-tarihinden-itibaren-gecerli-botas-dogal-?gaz-toptan-satis')
+SADE_AYLAR = [a.translate(TR).lower() for a in AYLAR]
+LIMIT_SATIR = re.compile(r'(?s)<tr[^>]*>\s*<td[^>]*>\s*([^<\s]+\s+\d{4})[^<]*</td>\s*<td[^>]*>\s*([\d.]+,\d+)\s*m³')
 
 
-def botas_kontrol(T):
-    govde, hata = getir(BOTAS_HARITA, zaman=25, deneme=1)
-    if govde is None:
-        return {'durum': 'erisilemedi', 'hata': hata}
-    h = coz(govde)
-    t = metin(h)
-    R = {'durum': 'belirsiz', 'tarifeler': [], 'limit_belgeleri': []}
-    for gun, ay, yil in TARIFE_RE.findall(t):
-        a = ay_coz('%s %s' % (ay, yil))
-        if a:
-            R['tarifeler'].append('%s-%02d-%02d' % (a[0], a[1], int(gun)))
-    R['tarifeler'] = sorted(set(R['tarifeler']))
-    bilinen = set(T.get('kaynak', {}).get('limit_belgeleri', []))
-    for href in re.findall(r'(?i)href="([^"]+\.pdf)"', h):
-        u = urljoin(BOTAS_HARITA, html.unescape(href))
-        if 'limit' in u.lower():
-            R['limit_belgeleri'].append(u)
-    R['limit_belgeleri'] = sorted(set(R['limit_belgeleri']))
+def botas_izi(h):
+    """Bir il sayfasındaki BOTAŞ bilgisi: tarife tarihleri, limit belgeleri, ayların limitleri."""
+    iz = {'tarife': set(), 'belge': set(), 'limit': {}}
+    for href in re.findall(r'(?i)href="(https?://(?:www\.)?botas\.gov\.tr/[^"]+)"', h):
+        u = html.unescape(href).replace('://botas', '://www.botas')
+        for gun, ay, yil in TARIFE_RE.findall(u.lower()):
+            if ay in SADE_AYLAR:
+                iz['tarife'].add('%s-%02d-%02d' % (yil, SADE_AYLAR.index(ay) + 1, int(gun)))
+        if u.lower().endswith('.pdf') and 'limit' in u.lower():
+            iz['belge'].add(u)
+    for blok in re.findall(r'(?is)<table\b.*?</table>', h):
+        if 'Aylık limit' not in blok:
+            continue
+        for ad, deger in LIMIT_SATIR.findall(blok):
+            a = ay_coz(ad)
+            if a:
+                iz['limit']['%d-%02d' % a] = float(deger.replace('.', '').replace(',', '.'))
+        break
+    return iz
+
+
+def botas_kontrol(T, izler, simdi):
+    """İl sayfalarındaki BOTAŞ izlerini dosyayla karşılaştırır. Dosyaya yazmaz, yalnız haber verir."""
     son = max(x['bas'] for x in T['fiyat'])
-    tarife = 'belirsiz' if not R['tarifeler'] else ('yeni' if R['tarifeler'][-1] > son else 'ayni')
-    yeni_limit = [u for u in R['limit_belgeleri'] if u.replace('://botas', '://www.botas') not in bilinen and u not in bilinen]
-    limit = 'yeni' if yeni_limit else ('ayni' if R['limit_belgeleri'] else 'belirsiz')
-    R.update(tarife=tarife, limit=limit, yeni_limit_belgeleri=yeni_limit)
-    R['durum'] = 'yeni' if 'yeni' in (tarife, limit) else ('ayni' if tarife == limit == 'ayni' else 'belirsiz')
+    ym = T['limit']['ym']
+    onceki_ay = '%d-%02d' % ((simdi.year, simdi.month - 1) if simdi.month > 1 else (simdi.year - 1, 12))
+    tarifeler = sorted(set(x for iz in izler.values() for x in iz['tarife']))
+    belgeler = sorted(set(x for iz in izler.values() for x in iz['belge']))
+    limitli = [il for il, iz in izler.items() if iz['limit']]
+    yeni, degisen = {}, {}
+    for il in limitli:
+        for ay, d in izler[il]['limit'].items():
+            if ay not in ym:
+                if ay > max(ym):
+                    yeni.setdefault(ay, {})[il] = d
+            elif ay >= onceki_ay and abs(ym[ay][il] - d) > 0.011:
+                degisen.setdefault(ay, {})[il] = [ym[ay][il], d]
+    bilinen = set(T.get('kaynak', {}).get('limit_belgeleri', []))
+    yeni_belge = [u for u in belgeler if u not in bilinen]
+    tarife = 'belirsiz' if not tarifeler else ('yeni' if tarifeler[-1] > son else 'ayni')
+    limit = 'yeni' if yeni or degisen or yeni_belge else ('ayni' if limitli and belgeler else 'belirsiz')
+    R = {'durum': 'yeni' if 'yeni' in (tarife, limit) else ('ayni' if tarife == limit == 'ayni' else 'belirsiz'),
+         'kaynak': 'dogalgaztakip.com.tr il sayfaları', 'okunan': len(izler), 'tarife': tarife, 'limit': limit,
+         'tarifeler': tarifeler, 'limit_belgeleri': belgeler, 'yeni_limit_belgeleri': yeni_belge}
+    if yeni:
+        R['yeni_limitler'] = yeni
+    if degisen:
+        R['degisen_limitler'] = degisen
+    if not izler:
+        R['durum'] = 'erisilemedi'
     return R
+
+
+def botas_isi(R):
+    """Rapordaki BOTAŞ durumundan Claude için iş; iş yoksa None."""
+    if R['durum'] == 'yeni':
+        ne = []
+        if R['tarife'] == 'yeni':
+            ne.append('%s tarihli yeni bir tarife' % R['tarifeler'][-1])
+        if R.get('yeni_limitler'):
+            ne.append('yeni ayların limitleri (%s)' % ', '.join('%s: %d il' % (a, len(v)) for a, v in sorted(R['yeni_limitler'].items())))
+        if R.get('degisen_limitler'):
+            ne.append('değişen limitler (%s)' % ', '.join('%s: %d il' % (a, len(v)) for a, v in sorted(R['degisen_limitler'].items())))
+        if R['yeni_limit_belgeleri']:
+            ne.append('yeni limit belgesi')
+        return {'tur': 'botas', 'aciklama': 'İl sayfaları şunu gösteriyor: ' + '; '.join(ne) + ". Rakamlar raporun botas alanında; BOTAŞ'ın belgesiyle doğrulamadan yazma",
+                'tarifeler': R['tarifeler'], 'yeni_limit_belgeleri': R['yeni_limit_belgeleri']}
+    if R['durum'] == 'belirsiz' and R['okunan'] >= 5:
+        return {'tur': 'botas', 'aciklama': 'İl sayfaları açıldı ama BOTAŞ bağlantıları ya da limit tablosu bulunamadı; site düzeni değişmiş olabilir',
+                'tarifeler': R['tarifeler'], 'limit_belgeleri': R['limit_belgeleri']}
+    return None
 
 
 # ---------------------------------------------------------------- hata ayıklama
 
 HAM = [
-    ('botas-site-haritasi', BOTAS_HARITA),
     ('dgt-sitemap', 'https://dogalgaztakip.com.tr/sitemap.xml'),
     ('dgt-istanbul', IL_ADRES % 'istanbul'),
     ('dgt-ordu', IL_ADRES % 'ordu'),
@@ -512,13 +564,14 @@ def main():
         print('Bilinmeyen il: %s' % [x for x in secili if x not in ILLER])
         return 2
 
-    botas = botas_kontrol(T)
-    print('BOTAŞ:', botas['durum'], botas.get('hata', ''))
     rg = rg_kontrol(rg_gunler, set(gorulen))
     print('Resmî Gazete:', rg['durum'], len(rg['claude']), 'iş,', len(rg['diger']), 'ilgisiz karar', rg['hatalar'] or '')
     il = iller_kontrol(T, simdi, secili, float(secenek.get('--gecikme', GECIKME)))
     print('İller: %d sayfa okundu, %d yenilenecek, %d Claude\'a, %d eski, %d okunamadı' % (
         il['okunan'], len(il['yenilenen']), len(il['claude']), len(il['eski']), len(il['okunamayan'])))
+
+    botas = botas_kontrol(T, il['botas'], simdi)
+    print('BOTAŞ (il sayfalarından): %s; tarife %s, limit %s' % (botas['durum'], botas['tarife'], botas['limit']))
 
     kayit_sorunu, kontrol_ciktisi, degisen = None, '', []
     if il['yenilenen'] and not kuru:
@@ -528,12 +581,9 @@ def main():
             print('YAZILMADI:', kayit_sorunu)
 
     isler = []
-    if botas['durum'] == 'yeni':
-        isler.append({'tur': 'botas', 'aciklama': "BOTAŞ'ın site haritasında yeni bir tarife ya da limit belgesi var",
-                      'tarifeler': botas.get('tarifeler'), 'yeni_limit_belgeleri': botas.get('yeni_limit_belgeleri')})
-    elif botas['durum'] == 'belirsiz':
-        isler.append({'tur': 'botas', 'aciklama': "BOTAŞ'ın site haritası açıldı ama tarife ya da limit bağlantıları çözülemedi; betiğin BOTAŞ bölümü düzeltilmeli",
-                      'tarifeler': botas.get('tarifeler'), 'limit_belgeleri': botas.get('limit_belgeleri')})
+    is_botas = botas_isi(botas)
+    if is_botas:
+        isler.append(is_botas)
     for k in rg['claude']:
         isler.append(dict(k, tur='resmi_gazete'))
     for k in il['claude']:
