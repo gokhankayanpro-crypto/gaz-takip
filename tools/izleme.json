@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-27 13:33",
+ "tarih": "2026-12-28 14:58",
  "aciklama": "tools/izleme.py raporu (GitHub Actions, her sabah). Claude önce bunu okur; yalnızca claude_isleri listesindekileri yapar. Ayrıntı: tools/GUNCELLEME.md",
  "claude_isleri": [
   {
@@ -44,24 +44,11 @@
  "resmi_gazete": {
   "durum": "yok",
   "gunler": [
-   "2026-12-26",
-   "2026-12-27"
+   "2026-12-27",
+   "2026-12-28"
   ],
   "hatalar": [],
-  "ilgisiz": [
-   {
-    "gun": "2026-12-27",
-    "baslik": "Enerji Piyasası Düzenleme Kurulunun 17/12/2026 Tarihli ve 15143 (1-227) Sayılı Kararları",
-    "adres": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-3.pdf",
-    "not": "doğal gaz dağıtım tarifesiyle ilgili görünmüyor"
-   },
-   {
-    "gun": "2026-12-27",
-    "baslik": "Enerji Piyasası Düzenleme Kurulunun 24/12/2026 Tarihli ve 15162, 15170, 15174, 15175, 15176, 15177, 15178, 15179, 15180, 15181, 15182, 15186 ve 15187 Sayılı Kararları",
-    "adres": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-4.pdf",
-    "not": "doğal gaz dağıtım tarifesiyle ilgili görünmüyor"
-   }
-  ],
+  "ilgisiz": [],
   "gorulen": [
    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-1.pdf",
    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261219-7.pdf",
