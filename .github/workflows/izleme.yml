@@ -1,11 +1,14 @@
-# Gaz Takip izleme: il fiyatlarını, Resmî Gazete'yi ve BOTAŞ'ı her sabah yapay zekâ kullanmadan
+# Gaz Takip izleme: il fiyatlarını, Resmî Gazete'yi ve BOTAŞ'ı her gün yapay zekâ kullanmadan
 # kontrol eder (tools/izleme.py). Sonuç tools/izleme.json'a yazılır; Claude'un 08:59'daki günlük
 # görevi önce bu raporu okur. Ayrıntı: tools/GUNCELLEME.md
 name: Gaz Takip izleme
 
 on:
   schedule:
-    - cron: "23 3 * * *"   # her gün 06:23 (İstanbul saati), Claude'un 08:59 görevinden önce
+    # her gün 23:23 (İstanbul saati). GitHub zamanlanmış işleri saatler sonra başlatabiliyor: 17–27 Aralık 2026'da
+    # 03:23 UTC'ye kurulu iş her gün 6–7,5 saat gecikti ve Claude'un 08:59 görevinden sonraya kaldı. Bu saatte
+    # aynı gecikmeyle bile rapor sabahtan önce hazır olur.
+    - cron: "23 20 * * *"
   workflow_dispatch:
     inputs:
       kip:

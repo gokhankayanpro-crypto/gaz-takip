@@ -4,13 +4,14 @@ Uygulama fiyat ve limitleri `veri/tarife.json` dosyasından okur. Bu dosya her g
 
 İş ikiye bölünmüştür:
 
-- **İzleme betiği** (`tools/izleme.py`) her sabah 06:23'te (İstanbul) GitHub Actions'ta çalışır (`.github/workflows/izleme.yml`). Yapay zekâ kullanmaz. Sıradan ve sık işleri yapar: il sayfalarını okur, il farklarını yazar, Resmî Gazete'ye ve BOTAŞ'a bakar. Sonucu `tools/izleme.json` raporuna yazar.
+- **İzleme betiği** (`tools/izleme.py`) her gece 23:23'e (İstanbul) kuruludur ve GitHub Actions'ta çalışır (`.github/workflows/izleme.yml`). GitHub zamanlanmış işleri saatlerce geciktirebilir; rapor çoğu zaman sabaha karşı, bazen öğleden sonra gelir. Yapay zekâ kullanmaz. Sıradan ve sık işleri yapar: il sayfalarını okur, il farklarını yazar, Resmî Gazete'ye ve BOTAŞ'a bakar. Sonucu `tools/izleme.json` raporuna yazar.
 - **Claude** her sabah 08:59'da çalışır. Önce raporu okur, yalnızca raporun kendisine bıraktığı işleri ve hafif bir BOTAŞ kontrolünü yapar. Kullanım sınırını korumak için il sayfalarını sırayla taramaz, Resmî Gazete'yi gün gün aramaz.
 
 ## 0. Rapor ve bütçe (Claude önce bunu okur)
 
 - `tools/izleme.json` içindeki alanlar: `tarih` (raporun yazıldığı an, İstanbul saati), `claude_isleri` (Claude'un yapacağı işler), `botas`, `resmi_gazete`, `iller` (okunan, yenilenen, hâlâ eski ay gösteren ve okunamayan iller).
-- `tarih` bugünün tarihi değilse betik bu sabah çalışmamıştır. O gün il ve Resmî Gazete işlerini yapma, yalnızca 1. bölümdeki hafif BOTAŞ kontrolünü yap. Durumu sonuçta yaz ve Gökhan'a bildir. Betiği ve iş akışını düzeltmeye çalışma.
+- **Rapor 30 saatten eski değilse geçerlidir.** Tarihi dün olsa da `claude_isleri` listesindeki işleri yap: betik gecikince rapor bir önceki günün öğleden sonrasından kalmış olabilir. (17–27 Aralık 2026'da "tarih bugün olmalı" kuralı yüzünden bütün işler atlandı; Kars ve Ardahan'ın yeni fiyatı bu yüzden günlerce yazılmadı.) Bitirdiğin iş bir sonraki raporda kendiliğinden düşer; aynı iş yeniden görünüyorsa dosyadaki değere bak.
+- Rapor 30 saatten eskiyse betik çalışmamıştır. O gün il ve Resmî Gazete işlerini yapma, yalnızca 1. bölümdeki hafif BOTAŞ kontrolünü yap. Durumu sonuçta yaz ve Gökhan'a bildir. Betiği ve iş akışını düzeltmeye çalışma.
 - **Bütçe:** Bir günlük çalışmada en fazla 6 WebSearch (her zaman "standard" kip) ve 8 WebFetch. Bütçe biterse kalan işi yarına bırak ve sonuçta yaz. BOTAŞ zammı ya da yeni limit tablosu bulunduğunda doğrulama için bu sınır yoktur.
 
 ## 1. BOTAŞ konut fiyatı (zam kontrolü)
@@ -23,7 +24,7 @@ Uygulama fiyat ve limitleri `veri/tarife.json` dosyasından okur. Bu dosya her g
   `{"bas": "YYYY-AA-GG", "k1": 0.0, "k2": 0.0, "ind": 0.0, "kaynak": "BOTAŞ tarifesi, <tarih>"}`
 - Yeni rakamı ancak şu iki yoldan biriyle doğruladıysan yaz: BOTAŞ'ın kendi belgesi, ya da aynı değeri veren en az iki güvenilir kaynak.
 
-**Hafif kontrol (her gün).** BOTAŞ'ın sitesi GitHub'ın sunucularını reddediyor ("Erişim isteğiniz BOTAŞ politikaları gereği reddedildi" sayfası). Bu yüzden betik oraya istek atmaz; aynı bilgiyi her sabah okuduğu 81 il sayfasından alır: BOTAŞ tarife bağlantısının tarihi, limit belgesinin adresi ve ayların limit tablosu.
+**Hafif kontrol (her gün).** BOTAŞ'ın sitesi GitHub'ın sunucularını reddediyor ("Erişim isteğiniz BOTAŞ politikaları gereği reddedildi" sayfası). Bu yüzden betik oraya istek atmaz; aynı bilgiyi her gün okuduğu 81 il sayfasından alır: BOTAŞ tarife bağlantısının tarihi, limit belgesinin adresi ve ayların limit tablosu.
 
 - Raporda `botas.durum` "ayni" ise il sayfalarında yeni bir tarife, yeni bir limit belgesi ya da dosyadakinden farklı bir limit yoktur. İl sayfaları BOTAŞ'ı birkaç gün geriden izleyebilir; bu yüzden **ayın son üç günü, ilk beş günü ve pazartesileri** ayrıca tek bir standart WebSearch yap (BOTAŞ konut doğal gaz zammı ve yeni aylık limit tablosu haberi). Öteki günler bu bölümde başka bir şey yapma.
 - "yeni" ise raporun `botas` alanında ne değiştiği yazar (`tarifeler`, `yeni_limitler`, `degisen_limitler`, `yeni_limit_belgeleri`). Tam doğrulama yap.
@@ -52,7 +53,7 @@ Uygulama il fiyatını şöyle bulur: (BOTAŞ fiyatı + fark) × (1 + KDV/100). 
 
 **İl sayfalarını betik okur.**
 
-- Kaynak: `https://dogalgaztakip.com.tr/<il>-dogalgaz-kademe-limiti/`. Betik her sabah 81 sayfayı tek tek, aralarında birkaç saniye bekleyerek okur; site toplu isteği engelliyor.
+- Kaynak: `https://dogalgaztakip.com.tr/<il>-dogalgaz-kademe-limiti/`. Betik her gün 81 sayfayı tek tek, aralarında birkaç saniye bekleyerek okur; site toplu isteği engelliyor.
 - `fark.kaynak` içindeki ayı (ikinci alan, ör. "Kasım 2026") bu aydan eski olan bir ilin sayfası bu ayın fiyatını gösteriyorsa betik farkı kendisi yazar. Bunun için şu koşulların hepsi tutmalı:
   - Sayfa resmî tarife bağlantısı gösteriyor ve sayfada "fiyat notu" kutusu yok (telefon, abone faturası, EPDK kararı gibi).
   - Yukarıdaki iki kontrol tutuyor.
@@ -61,14 +62,14 @@ Uygulama il fiyatını şöyle bulur: (BOTAŞ fiyatı + fark) × (1 + KDV/100). 
   - `kontrol.py` TAMAM diyor, UYARI vermiyor ve DEĞİŞİKLİK satırları betiğin yaptığı değişikliklerle birebir aynı.
 - Betik farkı 4 ondalıkla yazar. `fark.kaynak` içine `["Şirket", "Ay Yıl", "resmi tarife adresi"]` yazar. Ayrıca `fark.varsayilan` (81 farkın ortancası), `fark.kontrol` ve `gecmis` alanlarını günceller. Kendi commit'ini atar.
 - Betik BOTAŞ fiyatına, limitlere, `fark.teyitsiz` listesine ve `kontrol` alanına dokunmaz.
-- Emin olamadığı her ili `claude_isleri` listesine `il` işi olarak bırakır. Sayfası hâlâ eski ayı gösteren illere dokunmaz; sayfa güncellenince bir sonraki sabah yakalar. Bu iller için her gün resmî tarife sayfası aramak gerekmez.
+- Emin olamadığı her ili `claude_isleri` listesine `il` işi olarak bırakır. Sayfası hâlâ eski ayı gösteren illere dokunmaz; sayfa güncellenince bir sonraki çalışmada yakalar. Bu iller için her gün resmî tarife sayfası aramak gerekmez.
 - `fark.sira` alanı artık kullanılmıyor (eski günlük sıranın kalıntısı).
 
 **Claude'un il işleri** (`claude_isleri` içinde `tur: "il"`; raporda sayfadaki fiyatlar ve neden yazar):
 
 - *Sayfa resmî tarife bağlantısı göstermiyor* (telefonla alınmış, abone faturasından hesaplanmış, EPDK kararındaki rakam): Kontroller tutuyorsa değeri yaz ve ili `fark.teyitsiz` listesine ekle. Iğdır böyle güncellendi. Kontroller tutmuyorsa dokunma.
 - *2. ile 1. kademe arası beklenenden farklı* ya da *fark 0,3–12 aralığının dışında*: Yazma. BOTAŞ fiyatı değişmiş olabilir; 1. bölüme bak.
-- *Fark beklenenden çok değişiyor*: Rakamı raporda adresi geçen resmî kaynaktan ya da ikinci bir kaynaktan doğrula. Doğrularsan yaz, doğrulayamazsan dokunma. Aynı gün birçok ilde görülürse BOTAŞ fiyatı değişmiş olabilir.
+- *Fark beklenenden çok değişiyor*: Rakamı raporda adresi geçen resmî kaynaktan ya da ikinci bir kaynaktan doğrula. Doğugaz (Kars, Ardahan) sayfası rakamları JavaScript ile getirir, WebFetch boş görür; aynı rakamlar `https://portal.dogugaz.com.tr/AybsPlus.PortalServiceKarsV2/api/PortalBase/BirimFiyatlar` adresinde (`KONUT_KADEMELI`, `BirimFiyat`, KDV hariç) yazar. Doğrularsan yaz, doğrulayamazsan dokunma. Aynı gün birçok ilde görülürse BOTAŞ fiyatı değişmiş olabilir.
 - *Şirket adı farklı*: Doğru şirketi bul; emin değilsen dokunma.
 - *Dosyada bu ayın fiyatı var ama il sayfası farklı gösteriyor*: Ay içinde bir EPDK kararı olabilir. Hangisinin güncel olduğuna şirketin resmî tarife sayfasından bak.
 
@@ -89,7 +90,7 @@ Uygulama il fiyatını şöyle bulur: (BOTAŞ fiyatı + fark) × (1 + KDV/100). 
 
 ## 4. Kaydet
 
-1. Çalışmaya başlarken depoyu güncel çek. Betik sabah kendi commit'ini atmış olabilir.
+1. Çalışmaya başlarken depoyu güncel çek. Betik gece kendi commit'ini atmış olabilir.
 2. BOTAŞ fiyatı ve il limitleri (hafif ya da tam kontrolle) doğrulandıysa `kontrol` alanını bugünün tarihine çek. Değişiklik olmasa bile çek: uygulama bu tarihten verinin taze olduğunu anlar.
 3. Bir il farkını sen yazdıysan `fark.kontrol` alanını bugüne çek ve `fark.varsayilan`ı (81 farkın ortancası) güncelle.
 4. Değişiklik olduysa `gecmis` listesine kısa bir satır ekle.

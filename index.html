@@ -1869,9 +1869,12 @@ const LK = 'gaz-takip-v1';
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
 const lsDel = k => { try { localStorage.removeItem(k); } catch (e) { } };
-const saveLocal = () => { try { localStorage.setItem(LK, JSON.stringify({ S: st.S, R: st.R, done: st.done })); st.lsOK = true; st.err = ''; } catch (e) { st.lsOK = false; st.err = 'Kaydedilemedi: telefonda yer kalmamış ya da tarayıcının kayıt izni kapalı olabilir.'; } };
+const NOSAVE = 'Kaydedilemedi: telefonda yer kalmamış ya da tarayıcının kayıt izni kapalı olabilir.';
+/* RAW: the record as this page last read or wrote it; st.fail: the last save did not go through (the next toast says so) */
+let RAW = null;
+const saveLocal = () => { const s = JSON.stringify({ S: st.S, R: st.R, done: st.done }); try { localStorage.setItem(LK, s); RAW = s; st.lsOK = true; st.err = ''; } catch (e) { st.lsOK = false; st.err = NOSAVE; } st.fail = !st.lsOK; };
 const cleanR = a => (Array.isArray(a) ? a : []).filter(okR).map(r => ({ id: String(r.id || 'l' + r.t), v: r.v, t: r.t, c: okn(r.c, 1.5e12, 2.5e12) ? r.c : 0 })).sort((a, b) => a.t - b.t);
-const loadLocal = () => { try { const o = JSON.parse(localStorage.getItem(LK) || 'null'); if (o) { st.S = tgpOf(o.S, cleanS(o.S)); st.R = cleanR(o.R); st.done = cleanDone(o.done); } st.lsOK = true; } catch (e) { st.lsOK = false; } };
+const loadLocal = () => { try { RAW = localStorage.getItem(LK); const o = JSON.parse(RAW || 'null'); if (o) { st.S = tgpOf(o.S, cleanS(o.S)); st.R = cleanR(o.R); st.done = cleanDone(o.done); } st.lsOK = true; } catch (e) { st.lsOK = false; } };
 const isSet = S => !!PROV[S.il] && okn(S.st, 1.5e12, 2.5e12) && okn(S.sv, 0, 1e7) && okn(S.et, 1.5e12, 2.5e12);
 
 /* meter counters have 5 black digits: a longer number almost always means a forgotten comma */
@@ -2073,6 +2076,7 @@ const tarFetch = async force => {
     const o = await getJSON('veri/tarife.json', 15000);
     /* never step back to an older file (a briefly stale copy from the web host) */
     if (!okTar(o) || !tarNew(o) || (tarLS && o.kontrol < TAR.kontrol)) return;
+    sync(); /* new limits change the target, which is saved below: start from the newest record */
     const old = TAR, had = tarLS, changed = JSON.stringify(old) !== JSON.stringify(o);
     const set = isSet(st.S), autoWas = set && st.S.tgp > 0;
     TAR = o; tarAt = Date.now(); tarLS = true; lsSet(TK, JSON.stringify({ at: tarAt, d: o }));
@@ -2223,8 +2227,23 @@ for (const d of document.querySelectorAll('.ays')) d.addEventListener('toggle', 
   if (y) scrollBy({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });
 
+/* the app can be open twice (home-screen app and a browser tab). What the other window saved is taken in before anything is
+   shown or saved here, so neither window writes over the other's readings; if it opened another meter, this page starts again with it */
+let CUR = '';
+const sync = () => {
+  if (!st.ready || FR || !st.lsOK) return;
+  const m = mList();
+  if (m.cur !== CUR) { try { sessionStorage.setItem('gt-msg', 'Öbür pencerede ' + mCurName() + ' sayacı açıldı'); } catch (e) { } location.reload(); return; }
+  if (lsGet(LK) === RAW) return;
+  st.S = clone(DEF); st.R = []; st.done = {}; st.sel = null; loadLocal();
+  if (isSet(st.S)) recal(st.S);
+  if (!wx || wx.il !== st.S.il) wxLoad(); else wxApply();
+  render(); if (isSet(st.S)) wxFetch();
+};
+addEventListener('storage', e => { if (FR || !st.ready) return; if (e.key === MK) renderMeters(); if (e.key === null || e.key === LK || e.key === MK) sync(); });
+for (const t of ['pageshow', 'focus']) addEventListener(t, sync);
 const boot = () => {
-  st.mode = 'local'; tarLoad(); loadLocal(); wxLoad(); st.ready = true;
+  st.mode = 'local'; tarLoad(); loadLocal(); wxLoad(); CUR = mList().cur; st.ready = true;
   if (isSet(st.S)) recal(st.S);
   if (FR) { ozetYaz(); return; }
   render();
@@ -2237,11 +2256,12 @@ const boot = () => {
 };
 addEventListener('online', () => { if (FR) return; renderSync(); wxFetch(); tarFetch(); });
 addEventListener('offline', () => { renderSync(); if (st.M && !st.M.bad && st.view !== 'kur') $('wxn').textContent = wxNote(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && st.ready && !FR) { render(); if (isSet(st.S)) wxFetch(); tarFetch(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && st.ready && !FR) { sync(); render(); if (isSet(st.S)) wxFetch(); tarFetch(); } });
 
 /* ---- interactions ---- */
 let tt = 0;
 const toast = (m, act, fn) => {
+  if (st.fail) { st.fail = false; m = NOSAVE; act = null; }
   const t = $('toast'); t.replaceChildren(el('span', null, m));
   if (act) { const b = el('button', { type: 'button', class: 'tact' }, act); b.addEventListener('click', () => { t.classList.remove('on'); fn(); }); t.append(b); }
   t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), act ? 6000 : 2600);
@@ -2313,7 +2333,7 @@ const evalAdd = () => {
   else if (t <= st.S.st) res.err = 'Okuma zamanı fatura okumasından sonra olmalı.';
   else if (!isFinite(v)) { res.err = 'Sadece rakam yaz, ör. 12345 ya da 12345,67.'; res.fix = /[.,]/.test(raw) ? commaFix(raw) : ''; }
   else if (v >= 1e5) { res.err = 'Sayaçta en fazla 5 siyah rakam olur.'; res.fix = commaFix(raw); if (res.fix) res.err += ' Virgülü unuttun mu?'; }
-  else if (p && v < p.v - 0.0005) res.err = v < 1000 && p.v >= 10000 ? 'Sayaçtaki siyah rakamların hepsini yaz, ör. ' + Math.round(p.v) + '.' : 'Bu değer önceki okumadan (' + nf(p.v, decOf(p.v)) + ') küçük; sayaç geri gitmez. Doğru sayacı okuduğundan emin ol.';
+  else if (p && v < p.v - 0.0005) res.err = v < 1000 && p.v >= 10000 ? 'Sayaçtaki siyah rakamların hepsini yaz, ör. ' + Math.round(p.v) + '.' : 'Bu değer önceki okumadan (' + nf(p.v, decOf(p.v)) + ') küçük; sayaç geri gitmez. Doğru sayacı okuduğundan emin ol. Sayacın yenisiyle değiştirildiyse Ayarlar › Sayaçlar’dan yeni sayaç ekle.';
   else if (nx && v > nx.v + 0.0005) res.err = 'Bu değer sonraki okumadan (' + nf(nx.v, decOf(nx.v)) + ') büyük olamaz.';
   else if (p) {
     const dd = (t - p.t) / D, dv = v - p.v, rate = dd > 0 ? dv / dd : 0; res.info = { dv, dd, rate };
@@ -2360,7 +2380,7 @@ $('af').addEventListener('submit', async e => {
   const id = editId, old = id ? st.R.find(x => x.id === id) : null;
   closeD($('dlg'));
   const ok = await putR(id, { v: Math.round(r.v * 1000) / 1000, t: Math.round(r.t), c: old && old.c ? old.c : Date.now() });
-  if (ok) toast(id ? 'Okuma düzeltildi' : 'Okuma kaydedildi');
+  toast(id ? 'Okuma düzeltildi' : 'Okuma kaydedildi');
   if (ok && !id) { try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) { } if ($('bandMain').dataset.s === 'ok') celebrate(); }
 });
 
@@ -3019,7 +3039,7 @@ const applyBackup = o => {
   /* the restored readings are in that backup file: it counts as the last backup */
   lsSet('gt-bk', String(okn(o.at, 1.5e12, 2.5e12) && o.at <= Date.now() ? o.at : Date.now())); lsDel(BKL);
   wxApply(); saveLocal(); render();
-  if (many) { renderMeters(); toast('Yedek yüklendi: ' + mList().list.length + ' sayaç'); }
+  if (many) { renderMeters(); toast(many === 'ok' ? 'Yedek yüklendi: ' + mList().list.length + ' sayaç' : 'Yedeğin tamamı yüklenemedi: telefonda yer kalmamış olabilir. Yedek dosyasını silme, yer açıp yeniden yükle.'); }
   if (isSet(st.S)) { wxFetch(true); if (!many) toast('Yedek yüklendi: ' + R.length + ' okuma'); }
   else toast('Yedekte dönem bilgisi eksik; kurulumu tamamla');
 };
@@ -3068,23 +3088,24 @@ const mSlot = id => { try { const o = JSON.parse(lsGet(LK + '@' + id) || 'null')
 const mCurName = () => { const m = mList(); return (m.list.find(x => x.id === m.cur) || {}).ad || 'Ev'; };
 /* put the open meter away, bring another one in, and start the page again with it */
 const mStash = id => { saveLocal(); const k = {}; for (const x of MPK) { const v = lsGet(x); if (v != null) k[x] = v; } return lsSet(LK + '@' + id, JSON.stringify({ d: lsGet(LK), k })); };
+/* false when the phone has no room for it: then nothing has changed and both records are still there */
 const mOpen = id => {
   const o = mSlot(id) || {}, k = o.k && typeof o.k === 'object' ? o.k : {};
-  if (typeof o.d === 'string') lsSet(LK, o.d); else lsDel(LK);
+  if (typeof o.d !== 'string') lsDel(LK); else if (!lsSet(LK, o.d)) return false;
   for (const x of MPK) { if (typeof k[x] === 'string') lsSet(x, k[x]); else lsDel(x); }
-  lsDel(LK + '@' + id);
+  lsDel(LK + '@' + id); return true;
 };
-const mGo = (m, msg) => { mSave(m); try { sessionStorage.setItem('gt-msg', msg); } catch (e) { } location.reload(); };
+const mGo = (m, msg) => { mSave(m); CUR = m.cur; try { sessionStorage.setItem('gt-msg', msg); } catch (e) { } location.reload(); };
 const mSwitch = id => {
   const m = mList(), to = m.list.find(x => x.id === id);
   if (!to || id === m.cur) return;
-  if (!mStash(m.cur)) { toast('Kaydedilemedi: telefonda yer kalmamış olabilir'); return; }
-  mOpen(id); m.prev = m.cur; m.cur = id;
+  if (!mStash(m.cur) || !mOpen(id)) { lsDel(LK + '@' + m.cur); toast(NOSAVE); return; }
+  m.prev = m.cur; m.cur = id;
   mGo(m, to.ad + ' sayacı açıldı');
 };
 const mAdd = ad => {
   const m = mList(), id = 'm' + Date.now().toString(36);
-  if (!mStash(m.cur)) { toast('Kaydedilemedi: telefonda yer kalmamış olabilir'); return; }
+  if (!mStash(m.cur)) { lsDel(LK + '@' + m.cur); toast(NOSAVE); return; }
   lsDel(LK); for (const x of MPK) lsDel(x);
   m.list.push({ id, ad }); m.prev = m.cur; m.cur = id;
   mGo(m, ad + ' eklendi. Bu sayacın ilini ve son faturasını gir.');
@@ -3161,14 +3182,14 @@ const mRestore = o => {
   const n = mClean(o);
   if (!n) return false;
   for (const x of mList().list) if (x.id !== mList().cur) lsDel(LK + '@' + x.id);
-  const data = o.data && typeof o.data === 'object' ? o.data : {};
+  const data = o.data && typeof o.data === 'object' ? o.data : {}; let ok = true;
   for (const x of n.list) {
     if (x.id === n.cur) continue;
     const sl = data[x.id], k = {};
     if (sl && typeof sl === 'object' && sl.k && typeof sl.k === 'object') for (const y of MPK) if (typeof sl.k[y] === 'string') k[y] = sl.k[y];
-    lsSet(LK + '@' + x.id, JSON.stringify({ d: sl && typeof sl.d === 'string' ? sl.d : null, k }));
+    ok = lsSet(LK + '@' + x.id, JSON.stringify({ d: sl && typeof sl.d === 'string' ? sl.d : null, k })) && ok;
   }
-  n.prev = ''; mSave(n); return true;
+  n.prev = ''; ok = mSave(n) && ok; CUR = n.cur; return ok ? 'ok' : 'eksik';
 };
 { let msg = ''; try { msg = sessionStorage.getItem('gt-msg') || ''; sessionStorage.removeItem('gt-msg'); } catch (e) { } if (msg) setTimeout(() => toast(msg), 700); }
 
@@ -3241,7 +3262,7 @@ if (shortcut) { try { history.replaceState(null, '', location.pathname + locatio
 
 boot();
 if (shortcut && isSet(st.S)) setTimeout(() => { if (shortcut === 'oku') openAdd(); else openBill('new'); }, 80);
-if (!FR) setInterval(() => { if (!st.ready) return; render(); if (isSet(st.S)) wxFetch(); }, 5 * 6e4);
+if (!FR) setInterval(() => { if (!st.ready) return; sync(); render(); if (isSet(st.S)) wxFetch(); }, 5 * 6e4);
 }
 </script>
 </body>
