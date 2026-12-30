@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-29 14:22",
+ "tarih": "2026-12-30 13:59",
  "aciklama": "tools/izleme.py raporu (GitHub Actions, her sabah). Claude önce bunu okur; yalnızca claude_isleri listesindekileri yapar. Ayrıntı: tools/GUNCELLEME.md",
  "claude_isleri": [
   {
@@ -44,8 +44,8 @@
  "resmi_gazete": {
   "durum": "yok",
   "gunler": [
-   "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "hatalar": [],
   "ilgisiz": [],
