@@ -75,8 +75,15 @@ const openFolds = page => page.evaluate(() => { document.querySelectorAll('detai
   b = await chromium.launch();
   const S0 = baseS(), linked = S0.past[1];                       // Nov 3 – Dec 3 bill, its last reading = this period's start, no amount
   const noLinked = baseS({ past: [S0.past[0]] });
+  const R12 = readings(10560, IST('2026-11-26T21:00:00'), [0, 6, 7, 6, 7]).map((r, i) => Object.assign(r, { id: 'p' + i })).concat(R1);   // 12 readings
+  const aw = (a, b2) => ({ a: IST(a + 'T00:00:00'), b: IST(b2 + 'T00:00:00') + DAY });
+  const pd = 8.42 / 1.02, at = r => Math.floor(pd * r * 10) / 10;   // December's daily limit for Denizli, meter m³
+  const big = { 'gt-yazi': 'b' };
+  /* ONLY=A,B runs only those parts, so the parts can run side by side */
+  const only = (process.env.ONLY || '').split(',').filter(Boolean), sec = k => !only.length || only.includes(k);
 
   /* ---------- A. "Son faturanı tam gir" ---------- */
+  if (sec('A')) {
   { const { page, errs, close } = await open(seedOf(noLinked, R1, { 'gt-kur': '', 'gt-rem': '1' }));
     ok('A kart açık, üçüncü adım görünüyor', await vis(page, 'kurC') && await vis(page, 'kc-bill') && !(await page.evaluate(() => document.getElementById('kc-bill').classList.contains('done'))));
     ok('A başlık: iki adım kaldı', (await txt(page, 'kch')) === 'İki adım kaldı', await txt(page, 'kch'));
@@ -161,8 +168,9 @@ const openFolds = page => page.evaluate(() => { document.querySelectorAll('detai
     ok('A7 yeni fatura formu açılıyor', (await txt(page, 'bh')) === 'Son faturan' && (await page.inputValue('#b-sv')) === '' && (await page.inputValue('#b-v')) === '10600');
     ok('A7 hata yok', !errs.length, errs.join(' | ')); await close(); }
 
+  }
   /* ---------- B. backup reminder ---------- */
-  const R12 = readings(10560, IST('2026-11-26T21:00:00'), [0, 6, 7, 6, 7]).map((r, i) => Object.assign(r, { id: 'p' + i })).concat(R1);   // 12 readings
+  if (sec('B')) {
   { const { page, errs, close } = await open(seedOf(baseS(), R12));
     ok('B hiç yedek yok, 12 okuma: kart görünüyor', await vis(page, 'bkC') && /Henüz yedek almadın ve 12 okuman var\./.test(await txt(page, 'bkCt')), await txt(page, 'bkCt'));
     ok('B paylaşım yoksa "Yedeği gönder" gizli, "Yedeği indir" ana düğme', !(await vis(page, 'bkCsh')) && await page.evaluate(() => document.getElementById('bkCdl').classList.contains('pri')));
@@ -206,8 +214,9 @@ const openFolds = page => page.evaluate(() => { document.querySelectorAll('detai
   { const { page, close } = await open(seedOf(baseS(), R12), { ua: IPHONE, standalone: true });
     ok('B iPhone ana ekrandan: Safari satırı yok', !(await vis(page, 'bkCi'))); await close(); }
 
+  }
   /* ---------- C. days away from home ---------- */
-  const aw = (a, b2) => ({ a: IST(a + 'T00:00:00'), b: IST(b2 + 'T00:00:00') + DAY });
+  if (sec('C')) {
   { const base = await open(seedOf(baseS(), R1)), tb0 = await table(base.page), f30 = await txt(base.page, 'f3'), up0 = await txt(base.page, 'uplan'); await base.close();
     const { page, errs, close } = await open(seedOf(baseS({ away: [aw('2026-12-20', '2026-12-24')] }), R1));
     const tb1 = await table(page);
@@ -262,8 +271,9 @@ const openFolds = page => page.evaluate(() => { document.querySelectorAll('detai
     ok('C kayıtta yarım gün tam güne çevrildi', s.S.away.length === 5 && s.S.away.some(x => x.a === IST('2026-12-25T00:00:00') && x.b === IST('2026-12-27T00:00:00')), JSON.stringify(s.S.away));
     ok('C hata yok (doğrulama)', !errs.length, errs.join(' | ')); await close(); }
 
+  }
   /* ---------- D. target choice ---------- */
-  const pd = 8.42 / 1.02, at = r => Math.floor(pd * r * 10) / 10;   // December's daily limit for Denizli, meter m³
+  if (sec('D')) {
   { const { page, errs, close } = await open(seedOf(baseS(), R1));
     await page.click('.tab[data-v=ayar]'); await bol(page, 'tgC');
     ok('D varsayılan: Limiti aşmayayım', (await checked(page, 'tgp')) === '0.97' && !(await vis(page, 'tgp-cw')));
@@ -337,8 +347,9 @@ const openFolds = page => page.evaluate(() => { document.querySelectorAll('detai
     ok('Silip yeniden kurunca alanlar varsayılan', JSON.stringify(s.S.away) === '[]' && s.S.tgp === 0.97 && s.S.tg === at(0.97), JSON.stringify({ away: s.S.away, tgp: s.S.tgp, tg: s.S.tg }));
     ok('yedek/silme hata yok', !errs.length, errs.join(' | ')); await close(); }
 
+  }
   /* ---------- E. large text ---------- */
-  const big = { 'gt-yazi': 'b' };
+  if (sec('E')) {
   { const n = await open(seedOf(baseS(), R1), { viewport: { width: 360, height: 780 } });
     const dn = await n.page.evaluate(() => { const r = document.querySelector('.drum').getBoundingClientRect(); return [r.width, r.height]; });
     await n.page.click('.tab[data-v=ayar]'); await bol(n.page, 'gorC'); await n.page.check('input[name=yazi][value=b]', { force: true }); await n.page.waitForTimeout(200);
@@ -386,6 +397,7 @@ const openFolds = page => page.evaluate(() => { document.querySelectorAll('detai
     ok('E 360 px ' + (yz ? 'büyük' : 'normal') + ' yazı ilk kurulum: taşma yok, seçenekler düzgün', await vis(page, 'v-kur') && ovOK(o) && !sw.length, JSON.stringify(o) + ' ' + sw.join(', '));
     ok('E ilk kurulum hata yok', !errs.length, errs.join(' | ')); await close(); }
 
+  }
   await b.close(); srv.close(); fs.rmSync(tmp, { recursive: true });
   for (const r of res) console.log(r[0], r[1], r[2] ? '— ' + r[2].slice(0, 240) : '');
   console.log(res.filter(r => r[0] !== 'OK  ').length ? 'SOME FAILED' : 'ALL OK');

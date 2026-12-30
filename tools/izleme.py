@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gaz Takip izleme betiği.
 
-Her sabah GitHub Actions'ta çalışır (.github/workflows/izleme.yml) ve Claude'un her gün web'de
+Her gün GitHub Actions'ta çalışır (.github/workflows/izleme.yml) ve Claude'un her gün web'de
 yaptığı sıradan kontrolleri yapay zekâ kullanmadan yapar:
 
   1. İl fiyatları: dogalgaztakip.com.tr'deki 81 il sayfasını tek tek okur. fark.kaynak'taki ayı bu
@@ -600,7 +600,7 @@ def main():
     yazilan = [] if (kuru or kayit_sorunu) else il['yenilenen']
     rapor = {
         'tarih': simdi.strftime('%Y-%m-%d %H:%M'),
-        'aciklama': 'tools/izleme.py raporu (GitHub Actions, her sabah). Claude önce bunu okur; yalnızca claude_isleri listesindekileri yapar. Ayrıntı: tools/GUNCELLEME.md',
+        'aciklama': 'tools/izleme.py raporu (GitHub Actions, her gün). Claude önce bunu okur; 30 saatten eski değilse geçerlidir; yalnızca claude_isleri listesindekileri yapar. Ayrıntı: tools/GUNCELLEME.md',
         'claude_isleri': isler,
         'botas': botas,
         'resmi_gazete': {'durum': rg['durum'], 'gunler': [g.isoformat() for g in rg_gunler], 'hatalar': rg['hatalar'],
