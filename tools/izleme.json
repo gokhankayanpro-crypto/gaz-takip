@@ -1,32 +1,7 @@
 {
- "tarih": "2026-12-30 13:59",
- "aciklama": "tools/izleme.py raporu (GitHub Actions, her sabah). Claude önce bunu okur; yalnızca claude_isleri listesindekileri yapar. Ayrıntı: tools/GUNCELLEME.md",
- "claude_isleri": [
-  {
-   "il": "Ardahan",
-   "donem": "Aralık 2026",
-   "k1": 18.78,
-   "k2": 27.63,
-   "eski_k1": 17.02,
-   "eski_fark": 3.5583,
-   "adres": "https://dogalgaztakip.com.tr/ardahan-dogalgaz-kademe-limiti/",
-   "yeni_fark": 5.025,
-   "neden": "fark beklenenden çok değişiyor (3.5583 -> 5.0250)",
-   "tur": "il"
-  },
-  {
-   "il": "Kars",
-   "donem": "Aralık 2026",
-   "k1": 18.78,
-   "k2": 27.63,
-   "eski_k1": 17.02,
-   "eski_fark": 3.5583,
-   "adres": "https://dogalgaztakip.com.tr/kars-dogalgaz-kademe-limiti/",
-   "yeni_fark": 5.025,
-   "neden": "fark beklenenden çok değişiyor (3.5583 -> 5.0250)",
-   "tur": "il"
-  }
- ],
+ "tarih": "2026-12-31 04:11",
+ "aciklama": "tools/izleme.py raporu (GitHub Actions, her gün). Claude önce bunu okur; 30 saatten eski değilse geçerlidir; yalnızca claude_isleri listesindekileri yapar. Ayrıntı: tools/GUNCELLEME.md",
+ "claude_isleri": [],
  "botas": {
   "durum": "ayni",
   "kaynak": "dogalgaztakip.com.tr il sayfaları",
@@ -44,11 +19,32 @@
  "resmi_gazete": {
   "durum": "yok",
   "gunler": [
-   "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ],
   "hatalar": [],
-  "ilgisiz": [],
+  "ilgisiz": [
+   {
+    "gun": "2026-12-31",
+    "baslik": "4760 Sayılı Özel Tüketim Vergisi Kanununa Ekli (III) Sayılı Listenin (B) Cetvelinde Yer Alan Bazı Mallara Uygulanan Özel Tüketim Vergisi Oranları ve Maktu Vergi Tutarlarının Yeniden Belirlenmesi Hakkında Karar (Karar Sayısı: 12185)",
+    "adres": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-3.pdf",
+    "ocr": true,
+    "not": "ÖTV kararı doğal gazı kapsamıyor"
+   },
+   {
+    "gun": "2026-12-31",
+    "baslik": "4760 Sayılı Özel Tüketim Vergisi Kanununa Ekli (I) Sayılı Listede Yer Alan Mallar İçin Belirlenen Maktu Vergi Tutarları Hakkında Aynı Kanunun 12 nci Maddesinin (5) Numaralı Fıkrası Hükmünün 2027 Yılı Ocak-Haziran Döneminde Uygulanmamasına Dair Karar (Karar Sayısı: 12186)",
+    "adres": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-4.pdf",
+    "ocr": true,
+    "not": "ÖTV kararı doğal gazı kapsamıyor"
+   },
+   {
+    "gun": "2026-12-31",
+    "baslik": "Enerji Piyasası Düzenleme Kurulunun 30/12/2026 Tarihli ve 15199, 15201, 15210, 15211, 15212, 15213, 15214, 15215, 15216, 15217 (1-3, 5-13), 15221, 15222, 15223, 15224 ve 15230 Sayılı Kararları",
+    "adres": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-25.pdf",
+    "not": "doğal gaz dağıtım tarifesiyle ilgili görünmüyor"
+   }
+  ],
   "gorulen": [
    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261216-1.pdf",
    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261219-7.pdf",
@@ -57,7 +53,10 @@
    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-5.pdf",
    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261225-11.htm",
    "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-3.pdf",
-   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-4.pdf"
+   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-4.pdf",
+   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-3.pdf",
+   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-4.pdf",
+   "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-25.pdf"
   ]
  },
  "iller": {
