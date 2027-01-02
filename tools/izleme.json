@@ -1,26 +1,120 @@
 {
- "tarih": "2027-01-01 04:29",
+ "tarih": "2027-01-02 04:23",
  "aciklama": "tools/izleme.py raporu (GitHub Actions, her gün). Claude önce bunu okur; 30 saatten eski değilse geçerlidir; yalnızca claude_isleri listesindekileri yapar. Ayrıntı: tools/GUNCELLEME.md",
- "claude_isleri": [],
+ "claude_isleri": [
+  {
+   "tur": "botas",
+   "aciklama": "İl sayfaları şunu gösteriyor: yeni ayların limitleri (2027-01: 81 il). Rakamlar raporun botas alanında; BOTAŞ'ın belgesiyle doğrulamadan yazma",
+   "tarifeler": [
+    "2026-04-04"
+   ],
+   "yeni_limit_belgeleri": []
+  }
+ ],
  "botas": {
-  "durum": "ayni",
+  "durum": "yeni",
   "kaynak": "dogalgaztakip.com.tr il sayfaları",
   "okunan": 81,
   "tarife": "ayni",
-  "limit": "ayni",
+  "limit": "yeni",
   "tarifeler": [
    "2026-04-04"
   ],
   "limit_belgeleri": [
    "https://www.botas.gov.tr/uploads/dosyaYoneticisi/188939-aylik-tuketim-limitleri1.pdf"
   ],
-  "yeni_limit_belgeleri": []
+  "yeni_limit_belgeleri": [],
+  "yeni_limitler": {
+   "2027-01": {
+    "Adana": 263.74,
+    "Adıyaman": 325.54,
+    "Afyonkarahisar": 303.5,
+    "Ağrı": 411.97,
+    "Aksaray": 268.33,
+    "Amasya": 303.14,
+    "Ankara": 344.73,
+    "Antalya": 221.24,
+    "Ardahan": 390.39,
+    "Artvin": 279.62,
+    "Aydın": 273.05,
+    "Balıkesir": 264.22,
+    "Bartın": 272.09,
+    "Batman": 332.9,
+    "Bayburt": 345.85,
+    "Bilecik": 292.39,
+    "Bingöl": 303.01,
+    "Bitlis": 367.22,
+    "Bolu": 304.85,
+    "Burdur": 296.73,
+    "Bursa": 273.84,
+    "Çanakkale": 256.76,
+    "Çankırı": 295.44,
+    "Çorum": 280.93,
+    "Denizli": 310.77,
+    "Diyarbakır": 396.53,
+    "Düzce": 285.93,
+    "Edirne": 291.88,
+    "Elazığ": 372.94,
+    "Erzincan": 326.06,
+    "Erzurum": 420.4,
+    "Eskişehir": 290.29,
+    "Gaziantep": 322.46,
+    "Giresun": 247.1,
+    "Gümüşhane": 332.26,
+    "Hakkari": 427.61,
+    "Hatay": 288.0,
+    "Iğdır": 391.84,
+    "Isparta": 321.02,
+    "İstanbul": 260.54,
+    "İzmir": 276.68,
+    "Kahramanmaraş": 345.77,
+    "Karabük": 277.85,
+    "Karaman": 275.47,
+    "Kars": 359.89,
+    "Kastamonu": 306.06,
+    "Kayseri": 302.33,
+    "Kırıkkale": 283.26,
+    "Kırklareli": 280.18,
+    "Kırşehir": 262.01,
+    "Kilis": 279.83,
+    "Kocaeli": 270.62,
+    "Konya": 348.34,
+    "Kütahya": 287.93,
+    "Malatya": 397.11,
+    "Manisa": 297.34,
+    "Mardin": 310.5,
+    "Mersin": 234.43,
+    "Muğla": 345.0,
+    "Muş": 413.32,
+    "Nevşehir": 296.07,
+    "Niğde": 347.66,
+    "Ordu": 242.27,
+    "Osmaniye": 274.3,
+    "Rize": 263.36,
+    "Sakarya": 263.2,
+    "Samsun": 245.12,
+    "Siirt": 331.5,
+    "Sinop": 242.46,
+    "Sivas": 311.08,
+    "Şanlıurfa": 345.07,
+    "Şırnak": 327.93,
+    "Tekirdağ": 253.0,
+    "Tokat": 296.92,
+    "Trabzon": 260.63,
+    "Tunceli": 347.6,
+    "Uşak": 292.34,
+    "Van": 381.61,
+    "Yalova": 213.06,
+    "Yozgat": 272.07,
+    "Zonguldak": 254.75
+   }
+  }
  },
  "resmi_gazete": {
   "durum": "yok",
   "gunler": [
-   "2026-12-31",
-   "2027-01-01"
+   "2027-01-01",
+   "2027-01-02"
   ],
   "hatalar": [],
   "ilgisiz": [],
@@ -40,7 +134,17 @@
  },
  "iller": {
   "okunan": 81,
-  "yenilenen": [],
+  "yenilenen": [
+   {
+    "il": "İstanbul",
+    "donem": "Ocak 2027",
+    "k1": 16.77,
+    "k2": 25.62,
+    "eski_k1": 16.64,
+    "eski_fark": 3.2417,
+    "yeni_fark": 3.35
+   }
+  ],
   "eski": [
    "Adana (Kasım 2026)",
    "Adıyaman (Aralık 2026)",
@@ -81,7 +185,6 @@
    "Hatay (Kasım 2026)",
    "Iğdır (Aralık 2026)",
    "Isparta (Kasım 2026)",
-   "İstanbul (Aralık 2026)",
    "İzmir (Kasım 2026)",
    "Kahramanmaraş (Ekim 2026)",
    "Karabük (Aralık 2026)",
